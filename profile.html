@@ -629,6 +629,8 @@
   <script src="data/collection.js"></script>
   <script src="data/codex.js"></script>
   <script src="data/coins.js"></script>
+  <script src="data/cloud_config.js"></script>
+  <script src="data/cloud.js"></script>
   <script>
     (function () {
       'use strict';
@@ -807,6 +809,8 @@
 
       /* ---------- 渲染 :: 未登录 ---------- */
       function renderLoggedOut() {
+        var ready = !!(window.BioCloud && window.BioCloud.enabled);
+
         view.innerHTML =
           '<section class="card narrow">' +
             '<div class="login-avatar">' +
@@ -814,41 +818,108 @@
                 '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5S19.5 17 19.5 21"/>' +
               '</svg>' +
             '</div>' +
-            '<h2>登录以保存积分</h2>' +
+            '<h2>' + (ready ? '登录以云同步' : '云同步未配置') + '</h2>' +
+            '<p class="hint">' + (ready
+              ? '登录后积分、生态币、图鉴碎片、装备和对局记录都会保存到云端。'
+              : '请先在 data/cloud_config.js 填入 Supabase 的 URL 和 anon key。') + '</p>' +
             '<div class="field">' +
-              '<label for="loginName">昵称</label>' +
-              '<input id="loginName" type="text" maxlength="16" placeholder="输入你的昵称，如「夜行观察员」" autocomplete="nickname">' +
+              '<label for="loginEmail">邮箱</label>' +
+              '<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="loginPassword">密码</label>' +
+              '<input id="loginPassword" type="password" placeholder="至少 6 位" autocomplete="current-password">' +
+            '</div>' +
+            '<div class="field">' +
+              '<label for="loginName">昵称（注册时填写）</label>' +
+              '<input id="loginName" type="text" maxlength="16" placeholder="注册新账号时使用" autocomplete="nickname">' +
             '</div>' +
             '<p class="hint error" id="loginError" style="display:none"></p>' +
-            '<button class="btn block" id="loginBtn">登录</button>' +
+            '<button class="btn block" id="loginBtn"' + (ready ? '' : ' disabled') + '>登录</button>' +
+            '<button class="btn ghost block" id="signupBtn"' + (ready ? '' : ' disabled') + '>注册新账号</button>' +
           '</section>';
 
+        var emailEl = document.getElementById('loginEmail');
+        var passEl = document.getElementById('loginPassword');
+        var nameEl = document.getElementById('loginName');
+        var errorEl = document.getElementById('loginError');
         var loginBtn = document.getElementById('loginBtn');
-        var loginName = document.getElementById('loginName');
-        var loginError = document.getElementById('loginError');
+        var signupBtn = document.getElementById('signupBtn');
 
-        function tryLogin() {
-          var name = loginName.value.trim();
-          if (!name) {
-            loginError.textContent = '请输入昵称';
-            loginError.style.display = 'block';
-            loginName.focus();
-            return;
-          }
-          user = { name: name, score: INITIAL_SCORE };
-          saveUser();
-          render();
-          toast('登录成功，欢迎 ' + name + '！');
+        function showError(msg) {
+          errorEl.textContent = msg;
+          errorEl.style.display = 'block';
         }
 
-        loginBtn.addEventListener('click', tryLogin);
-        loginName.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') tryLogin();
+        function clearError() {
+          errorEl.style.display = 'none';
+        }
+
+        function finish(row, email) {
+          if (row) {
+            user = {
+              name: row.name || '观察员',
+              score: typeof row.score === 'number' ? row.score : INITIAL_SCORE
+            };
+          } else {
+            user = { name: (email || '').split('@')[0] || '观察员', score: INITIAL_SCORE };
+          }
+          saveUser();
+          render();
+          toast('已登录，欢迎 ' + user.name + '！');
+        }
+
+        function busy(on) {
+          loginBtn.disabled = !on ? false : true;
+          signupBtn.disabled = !on ? false : true;
+        }
+
+        function doLogin() {
+          clearError();
+          var email = emailEl.value.trim();
+          var pass = passEl.value;
+          if (!email || !pass) { showError('请输入邮箱和密码'); return; }
+          if (!window.BioCloud || !window.BioCloud.enabled) { showError('云同步未配置'); return; }
+          busy(true);
+          window.BioCloud.signIn(email, pass)
+            .then(function () { return window.BioCloud.init(); })
+            .then(function (row) { finish(row, email); })
+            .catch(function (err) { showError(err.message || '登录失败'); })
+            .then(function () { busy(false); });
+        }
+
+        function doSignup() {
+          clearError();
+          var email = emailEl.value.trim();
+          var pass = passEl.value;
+          var name = nameEl.value.trim() || '观察员';
+          if (!email || !pass) { showError('请输入邮箱和密码'); return; }
+          if (pass.length < 6) { showError('密码至少 6 位'); return; }
+          if (!window.BioCloud || !window.BioCloud.enabled) { showError('云同步未配置'); return; }
+          busy(true);
+          window.BioCloud.signUp(email, pass, name)
+            .then(function (data) {
+              if (data && data.access_token) return window.BioCloud.init();
+              showError('注册成功，请先到邮箱确认，然后再登录');
+              return null;
+            })
+            .then(function (row) {
+              if (row === null) return;
+              if (row) finish(row, email);
+              else finish(null, email);
+            })
+            .catch(function (err) { showError(err.message || '注册失败'); })
+            .then(function () { busy(false); });
+        }
+
+        loginBtn.addEventListener('click', doLogin);
+        signupBtn.addEventListener('click', doSignup);
+        passEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') doLogin();
         });
-        loginName.addEventListener('input', function () {
-          loginError.style.display = 'none';
-        });
-        setTimeout(function () { loginName.focus(); }, 60);
+        emailEl.addEventListener('input', clearError);
+        passEl.addEventListener('input', clearError);
+        setTimeout(function () { emailEl.focus(); }, 60);
       }
 
       /* ---------- 渲染 :: 已登录 ---------- */
@@ -1032,10 +1103,24 @@
         }
 
         document.getElementById('logoutBtn').addEventListener('click', function () {
-          user = null;
-          saveUser();
-          render();
-          toast('已退出登录');
+          function done() {
+            user = null;
+            saveUser();
+            render();
+            toast('已退出登录');
+          }
+          if (window.BioCloud && window.BioCloud.enabled) {
+            window.BioCloud.signOut().then(function () {
+              ['bioguessr_coins_v1', 'bioguessr_checkin_v1', 'bioguessr_collection_v1',
+               'bioguessr_equipped_v1', 'bioguessr_history_v1', 'bioguessr_gacha_stats_v1',
+               'bioguessr_daily_v1', 'bioguessr_tree_ext_v1'].forEach(function (key) {
+                localStorage.removeItem(key);
+              });
+              done();
+            });
+          } else {
+            done();
+          }
         });
 
         document.getElementById('codexBtn').addEventListener('click', function () {
@@ -1056,6 +1141,21 @@
       /* ---------- 初始化 ---------- */
       user = loadUser();
       render();
+
+      if (window.BioCloud && window.BioCloud.enabled) {
+        window.BioCloud.onChange(function (row) {
+          if (!row) return;
+          var next = {
+            name: row.name || '观察员',
+            score: typeof row.score === 'number' ? row.score : INITIAL_SCORE
+          };
+          if (!user || user.name !== next.name || user.score !== next.score) {
+            user = next;
+            saveUser();
+            render();
+          }
+        });
+      }
 
       // 与其它标签页（如主菜单）保持登录状态同步
       window.addEventListener('storage', function (e) {

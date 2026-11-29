@@ -1,0 +1,12 @@
+# Normalize text files to LF (safe for GitHub Pages / all browsers)
+* text=auto eol=lf
+
+# Keep binary assets untouched
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary

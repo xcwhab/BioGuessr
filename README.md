@@ -172,6 +172,30 @@ python tools/upgrade_codex_images.py
 
 抽卡次数与各等级命中数记录在 `bioguessr_gacha_stats_v1`，可在弹窗里重置。
 
+## 云同步（Supabase）
+
+登录与云存档使用 Supabase 的 REST API，**不依赖任何 CDN**。
+
+1. 在 [supabase.com](https://supabase.com) 创建免费项目
+2. 打开 **SQL Editor**，运行 [supabase/schema.sql](supabase/schema.sql)
+3. **Authentication → Providers → Email**：
+   - 测试阶段可以关闭 **Confirm email**，注册后直接登录
+   - 开启的话需要先点邮件里的确认链接
+4. **Project Settings → API Keys**：
+   - 新版 Supabase 的 **Publishable key**（`sb_publishable_...`）就是原来的 anon key
+   - 也可以用 **View legacy API keys** 里的 **anon public**（`eyJ...`）
+   - 复制后填到 [data/cloud_config.js](data/cloud_config.js)
+5. 刷新 `profile.html`，用邮箱注册/登录
+
+数据模型：`public.profiles` 一行一个用户，`state jsonb` 保存积分、生态币、碎片、装备、对局记录等快照；RLS 只允许用户读写自己的行。
+
+- 首次登录：云端为空时，把当前浏览器的数据上传
+- 之后登录：以云端为准，覆盖本地缓存
+- 每次本地写入：1.2 秒防抖后同步到云端
+- 多设备：最后写入者生效
+
+> `anon key` 是公开的，可以放在前端；**不要把 `service_role` key 放进网页**。
+
 ## 注意
 
 - 图片只用 **CC0 / CC BY / CC BY-SA**；脚本会自动过滤
