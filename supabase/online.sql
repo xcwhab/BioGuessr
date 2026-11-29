@@ -470,3 +470,28 @@ grant execute on function public.init_rounds(uuid, jsonb) to authenticated;
 grant execute on function public.get_match(uuid) to authenticated;
 grant execute on function public.submit_guess(uuid, int, jsonb, text, int) to authenticated;
 grant execute on function public.ready_next(uuid, int) to authenticated;
+
+-- Server-side coin credit (also defined in schema.sql).
+create or replace function public.add_coins(p_amount int)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  new_coins int;
+begin
+  if auth.uid() is null then raise exception 'not logged in'; end if;
+  if p_amount is null or p_amount <= 0 then
+    select coins into new_coins from public.profiles where id = auth.uid();
+    return coalesce(new_coins, 0);
+  end if;
+  update public.profiles
+     set coins = coins + least(100000, p_amount)
+   where id = auth.uid()
+   returning coins into new_coins;
+  return coalesce(new_coins, 0);
+end;
+$$;
+
+grant execute on function public.add_coins(int) to authenticated;

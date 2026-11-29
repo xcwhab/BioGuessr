@@ -21,6 +21,11 @@
   function add(n) {
     var v = load() + (n || 0);
     save(v);
+    // Persist the reward server-side immediately; the debounced cloud push
+    // is too easy to lose when the player leaves the page right after a game.
+    if (window.BioCloud && typeof window.BioCloud.awardCoins === 'function') {
+      window.BioCloud.awardCoins(n || 0);
+    }
     return v;
   }
 

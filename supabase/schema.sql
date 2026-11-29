@@ -51,3 +51,32 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Server-side coin credit. The client calls this immediately after a reward
+-- so closing the page before the debounced cloud push cannot lose coins.
+create or replace function public.add_coins(p_amount int)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  new_coins int;
+begin
+  if auth.uid() is null then raise exception 'not logged in'; end if;
+
+  if p_amount is null or p_amount <= 0 then
+    select coins into new_coins from public.profiles where id = auth.uid();
+    return coalesce(new_coins, 0);
+  end if;
+
+  update public.profiles
+     set coins = coins + least(100000, p_amount)
+   where id = auth.uid()
+   returning coins into new_coins;
+
+  return coalesce(new_coins, 0);
+end;
+$$;
+
+grant execute on function public.add_coins(int) to authenticated;
