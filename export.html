@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 导出动态属</title>
+<style>
+  :root { --bg:#f4f2ec; --paper:#fff; --ink:#16160f; --muted:#6f6d63; --line:#16160f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; display:grid; place-items:center; min-height:100vh; }
+  .card { width:min(520px, calc(100vw - 32px)); background:var(--paper); border:2.5px solid var(--line); border-radius:16px; padding:28px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:20px; }
+  p { margin:0 0 20px; font-size:14px; color:var(--muted); line-height:1.7; }
+  button { border:2.5px solid var(--line); background:var(--ink); color:#f4f2ec; border-radius:10px; padding:12px 18px; font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  a { display:inline-block; margin-top:16px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>导出动态新增的属</h1>
+    <p id="info">读取浏览器缓存…</p>
+    <button id="download" disabled>下载 tree_ext.json</button>
+    <br>
+    <a href="index.html">返回主菜单</a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'bioguessr_tree_ext_v1';
+      var info = document.getElementById('info');
+      var btn = document.getElementById('download');
+      var data = null;
+
+      try {
+        var raw = localStorage.getItem(KEY);
+        data = raw ? JSON.parse(raw) : null;
+      } catch (e) { data = null; }
+
+      var families = data ? Object.keys(data) : [];
+      var count = 0;
+      families.forEach(function (f) { count += (data[f] || []).length; });
+
+      if (!count) {
+        info.textContent = '还没有动态新增的属。进入空的科后会自动加载并缓存到这里。';
+        return;
+      }
+
+      info.textContent = '共 ' + families.length + ' 个科、' + count + ' 个属。';
+
+      btn.disabled = false;
+      btn.addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'tree_ext.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+    })();
+  </script>
+</body>
+</html>

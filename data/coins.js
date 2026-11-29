@@ -1,0 +1,65 @@
+/* Eco-coin wallet + daily check-in, shared by profile, gacha and the games. */
+(function () {
+  'use strict';
+
+  var KEY = 'bioguessr_coins_v1';
+  var CHECK = 'bioguessr_checkin_v1';
+  var DAILY = 50;
+  var COST = 50;
+
+  function load() {
+    try {
+      var n = parseInt(localStorage.getItem(KEY) || '0', 10);
+      return isNaN(n) || n < 0 ? 0 : n;
+    } catch (e) { return 0; }
+  }
+
+  function save(n) {
+    try { localStorage.setItem(KEY, String(Math.max(0, n | 0))); } catch (e) { /* ignore */ }
+  }
+
+  function add(n) {
+    var v = load() + (n || 0);
+    save(v);
+    return v;
+  }
+
+  function spend(n) {
+    var v = load();
+    if (v < n) return false;
+    save(v - n);
+    return true;
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' +
+           ('0' + (d.getMonth() + 1)).slice(-2) + '-' +
+           ('0' + d.getDate()).slice(-2);
+  }
+
+  function checkedToday() {
+    try { return localStorage.getItem(CHECK) === today(); } catch (e) { return false; }
+  }
+
+  function checkin() {
+    if (checkedToday()) return { ok: false, reason: 'done', coins: load() };
+    add(DAILY);
+    try { localStorage.setItem(CHECK, today()); } catch (e) { /* ignore */ }
+    return { ok: true, coins: load() };
+  }
+
+  window.BioCoins = {
+    KEY: KEY,
+    CHECK: CHECK,
+    DAILY: DAILY,
+    COST: COST,
+    load: load,
+    save: save,
+    add: add,
+    spend: spend,
+    today: today,
+    checkedToday: checkedToday,
+    checkin: checkin
+  };
+})();

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 图鉴</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 2.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+
+  .title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .tab {
+    border: 2px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .14s ease, color .14s ease, transform .14s ease;
+  }
+  .tab:hover { transform: translateY(-1px); }
+  .tab.active { background: var(--ink); color: #f4f2ec; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card.tier1 {
+    border-color: #3f6fb5;
+    box-shadow: 0 0 0 2px #3f6fb5, 0 0 24px rgba(63, 111, 181, .75), 0 0 48px rgba(63, 111, 181, .35);
+  }
+  .card.tier2 {
+    border-color: #3a7d5c;
+    box-shadow: 0 0 0 2px #3a7d5c, 0 0 22px rgba(58, 125, 92, .65), 0 0 44px rgba(58, 125, 92, .3);
+  }
+  .card.locked img,
+  .card.locked .noimg { filter: grayscale(1); opacity: .5; }
+
+  .card .frag {
+    position: absolute;
+    left: 8px;
+    bottom: 42px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(22, 22, 15, .8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .card .frag.lv { background: #c99a1f; color: #16160f; font-size: 10px; }
+
+  .card img {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card .noimg {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    color: #c2bfb2;
+    font-size: 34px;
+  }
+
+  .card .name {
+    padding: 7px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1.5px solid #e2ded1;
+  }
+
+  .card.empty {
+    border-style: dashed;
+    border-color: #c9c6b9;
+    display: grid;
+    place-items: center;
+    color: #c2bfb2;
+    font-size: 42px;
+    font-weight: 300;
+  }
+  .card.empty.tier1 { border-color: #3f6fb5; box-shadow: 0 0 18px rgba(63,111,181,.35); }
+  .card.empty.tier2 { border-color: #3a7d5c; box-shadow: 0 0 16px rgba(58,125,92,.3); }
+
+  @media (max-width: 700px) {
+    .app { padding: 16px 14px 28px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { font-size: 32px; }
+    .title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="profile.html">← 返回</a>
+      <div class="title">图鉴</div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="图鉴分类"></nav>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script src="data/collection.js"></script>
+  <script src="data/codex.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var FALLBACK = [
+        { key: 'animal1', label: '国家一级保护动物', slots: [] },
+        { key: 'animal2', label: '国家二级保护动物', slots: [] },
+        { key: 'plant1', label: '国家一级保护植物', slots: [] },
+        { key: 'plant2', label: '国家二级保护植物', slots: [] }
+      ];
+      var CATEGORIES = (window.CODEX_DATA && window.CODEX_DATA.categories) || FALLBACK;
+      var SLOTS = 20;
+      var NEED = 10;
+      var active = 0;
+
+      var tabsEl = document.getElementById('tabs');
+      var gridEl = document.getElementById('grid');
+
+      function slotsOf(cat) {
+        var arr = (cat.slots || []).slice(0, SLOTS);
+        while (arr.length < SLOTS) arr.push(null);
+        return arr;
+      }
+
+      function tierOf(cat) {
+        return cat.key === 'animal1' || cat.key === 'plant1' ? 1 : 2;
+      }
+
+      function slotId(slot) {
+        return (slot && slot.sci ? slot.sci : '').toLowerCase();
+      }
+
+      function cardHTML(slot, tier) {
+        if (!slot || !slot.name) {
+          return '<div class="card empty tier' + tier + '">?</div>';
+        }
+        var id = slotId(slot);
+        var frag = window.BioCollection ? window.BioCollection.frag(id) : 0;
+        var owned = frag >= NEED;
+        var badge;
+        if (owned) {
+          var lv = window.BioCollection ? window.BioCollection.level(id) : 0;
+          var ov = window.BioCollection ? window.BioCollection.overflow(id) : 0;
+          badge = '<span class="frag lv">Lv.' + lv + ' · ' + ov + '/10</span>';
+        } else {
+          badge = '<span class="frag">' + frag + ' / ' + NEED + '</span>';
+        }
+        var media = slot.img
+          ? '<img src="' + slot.img + '" alt="" loading="lazy">'
+          : '<div class="noimg">?</div>';
+        return '<div class="card tier' + tier + (owned ? '' : ' locked') +
+               '" title="' + (slot.sci || '') + '">' + media +
+               badge +
+               '<div class="name">' + slot.name + '</div></div>';
+      }
+
+      function render() {
+        tabsEl.innerHTML = CATEGORIES.map(function (cat, i) {
+          return '<button class="tab' + (i === active ? ' active' : '') +
+                 '" data-i="' + i + '">' + cat.label + '</button>';
+        }).join('');
+        var cat = CATEGORIES[active];
+        var tier = tierOf(cat);
+        gridEl.innerHTML = slotsOf(cat).map(function (slot) {
+          return cardHTML(slot, tier);
+        }).join('');
+      }
+
+      tabsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.tab');
+        if (!btn) return;
+        active = parseInt(btn.getAttribute('data-i'), 10) || 0;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

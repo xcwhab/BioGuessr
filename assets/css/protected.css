@@ -1,0 +1,163 @@
+/* 保护物种：图片框沿用图鉴卡牌的分级发光，结算时展示碎片进度。 */
+
+.stage.is-protected {
+  border-color: #3f6fb5;
+}
+
+.stage.is-protected.tier1 {
+  border-color: #3f6fb5;
+  box-shadow: 0 0 0 2px #3f6fb5,
+              0 0 24px rgba(63, 111, 181, .8),
+              0 0 50px rgba(63, 111, 181, .4);
+  animation: protectGlow1 2.6s ease-in-out infinite;
+}
+
+.stage.is-protected.tier2 {
+  border-color: #3a7d5c;
+  box-shadow: 0 0 0 2px #3a7d5c,
+              0 0 22px rgba(58, 125, 92, .75),
+              0 0 46px rgba(58, 125, 92, .35);
+  animation: protectGlow2 2.6s ease-in-out infinite;
+}
+
+@keyframes protectGlow1 {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #3f6fb5,
+                0 0 16px rgba(63, 111, 181, .55),
+                0 0 34px rgba(63, 111, 181, .24);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #3f6fb5,
+                0 0 32px rgba(63, 111, 181, .95),
+                0 0 62px rgba(63, 111, 181, .5);
+  }
+}
+
+@keyframes protectGlow2 {
+  0%, 100% {
+    box-shadow: 0 0 0 2px #3a7d5c,
+                0 0 15px rgba(58, 125, 92, .5),
+                0 0 32px rgba(58, 125, 92, .22);
+  }
+  50% {
+    box-shadow: 0 0 0 2px #3a7d5c,
+                0 0 28px rgba(58, 125, 92, .88),
+                0 0 56px rgba(58, 125, 92, .44);
+  }
+}
+
+/* ---------- 结算：卡牌碎片奖励 ---------- */
+.protect-award {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 2px;
+  padding: 10px 12px;
+  border: 2px solid #3f6fb5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 16px rgba(63, 111, 181, .22);
+  text-align: left;
+  animation: protectAwardIn .34s ease both;
+}
+
+.protect-award[hidden] { display: none !important; }
+
+.protect-award .pa-img[hidden] { display: none !important; }
+
+.protect-award.tier2 {
+  border-color: #3a7d5c;
+  box-shadow: 0 0 15px rgba(58, 125, 92, .2);
+}
+
+@keyframes protectAwardIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.protect-award .pa-img {
+  display: block;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1.5px solid #3f6fb5;
+  flex: none;
+  background: #e9e7df;
+}
+
+.protect-award.tier2 .pa-img { border-color: #3a7d5c; }
+
+.protect-award .pa-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.protect-award .pa-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.protect-award .pa-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #3f6fb5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.protect-award.tier2 .pa-tag { color: #2f6b4c; }
+
+.protect-award .pa-count {
+  font-size: 13.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.protect-award .pa-count strong {
+  font-size: 17px;
+  color: #c99a1f;
+}
+
+.protect-award .pa-bar {
+  display: block;
+  height: 5px;
+  margin-top: 7px;
+  background: #e9e6dc;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.protect-award .pa-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #3f6fb5;
+  transition: width .5s ease;
+}
+
+.protect-award.tier2 .pa-fill { background: #3a7d5c; }
+
+.protect-award.is-owned .pa-count { color: #c99a1f; }
+.protect-award.is-owned .pa-fill { background: #c99a1f; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage.is-protected.tier1,
+  .stage.is-protected.tier2,
+  .protect-award {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .protect-award { gap: 10px; padding: 9px 10px; }
+  .protect-award .pa-img { width: 42px; height: 56px; }
+  .protect-award .pa-count { font-size: 12.5px; }
+}

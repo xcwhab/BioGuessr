@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 双人同屏</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+    --amber: #c8862f;
+    --amber-bg: #f8e7cd;
+    --green-bg: #dcefe3;
+  }
+
+  * { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  html, body { margin: 0; padding: 0; height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .game {
+    max-width: 1460px;
+    margin: 0 auto;
+    height: 100vh;
+    padding: 18px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .game-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex: none;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 2.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+
+  .round {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .board {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr) 300px;
+    gap: 16px;
+  }
+
+  /* ---------- 左右选择器 ---------- */
+  .selector {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+  }
+  .selector.locked { background: #fbfaf6; }
+  .selector.deny { animation: deny .3s ease; }
+  .selector.left { --side: #c8862f; --side-ink: #a86d20; }
+  .selector.right { --side: #4a6cae; --side-ink: #3d5c9e; }
+
+  @keyframes deny {
+    0%, 100% { transform: none; }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .sel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 13px;
+    border-bottom: 2px solid var(--line);
+    flex: none;
+  }
+
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--side, var(--ink));
+    flex: none;
+  }
+
+  .status {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #dcd8cc;
+    color: var(--muted);
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .status.locked {
+    background: var(--side, var(--accent));
+    border-color: var(--side, var(--accent));
+    color: #fff;
+  }
+
+  .hp {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1.5px solid #dcd8cc;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .hp.low { color: #b3453f; border-color: #c98b86; }
+
+  .winner {
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px;
+    padding: 9px 13px;
+    border-bottom: 2px solid #e6e3d9;
+    font-size: 12px;
+    line-height: 1.7;
+    max-height: 80px;
+    overflow-y: auto;
+    flex: none;
+  }
+
+  .crumb { color: var(--muted); padding: 0 2px; }
+  .crumb.current { color: var(--ink); font-weight: 800; }
+  .crumb-sep { color: #cbc7ba; font-size: 11px; }
+
+  .options {
+    list-style: none;
+    margin: 0;
+    padding: 9px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+
+  .options .empty {
+    padding: 14px 10px;
+    color: #8a8779;
+    font-size: 13px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: #f7f5ef;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: default;
+    transition: background .1s ease, border-color .1s ease, transform .1s ease;
+  }
+  .option.active {
+    background: #fff;
+    border-color: var(--side, var(--line));
+    transform: translateX(2px);
+    box-shadow: 0 2px 0 rgba(20,20,15,.06);
+  }
+  .option .opt-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .option .rank {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    border: 1.5px solid #dcd8cc;
+    border-radius: 5px;
+    padding: 0 5px;
+    flex: none;
+  }
+
+  .selector.locked .options { opacity: .55; }
+  .selector.locked .option.active { border-color: var(--side, var(--accent)); }
+
+  .sel-foot {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 9px 12px 10px;
+    border-top: 2px solid var(--line);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  .sel-species { padding: 8px 12px 0; }
+  .sp-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  .sp-input::placeholder { color: #a9a698; }
+  .sp-input:focus {
+    outline: none;
+    border-color: #c8862f;
+    box-shadow: 0 0 0 3px rgba(200,134,47,.16);
+  }
+
+  .key { display: inline-flex; align-items: center; gap: 3px; }
+
+  kbd {
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    min-width: 16px;
+    height: 17px;
+    padding: 0 4px;
+    display: inline-grid;
+    place-items: center;
+    border: 1.5px solid #cfccbe;
+    border-bottom-width: 2.5px;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--ink);
+  }
+
+  /* ---------- 中间图片 ---------- */
+  .stage {
+    position: relative;
+    min-height: 0;
+    border: 2.5px solid var(--line);
+    border-radius: 14px;
+    background: #e7e4da;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(8, 8, 6, .88);
+    display: none;
+    place-items: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: grid; }
+  .lightbox img {
+    max-width: 94vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .5);
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 24px;
+    color: #f4f2ec;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stage .fallback {
+    font-size: 120px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .credit {
+    position: absolute;
+    right: 9px;
+    bottom: 8px;
+    font-size: 10px;
+    letter-spacing: 0.2px;
+    color: rgba(20,20,15,.62);
+    background: rgba(255,255,255,.72);
+    border-radius: 5px;
+    padding: 2px 6px;
+    pointer-events: none;
+  }
+
+  /* 倒计时 */
+  .countdown {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 226px;
+    background: rgba(255,255,255,.95);
+    border: 2px solid var(--line);
+    border-radius: 11px;
+    padding: 8px 12px 9px;
+    box-shadow: 0 8px 22px rgba(20,20,15,.18);
+    display: none;
+    z-index: 2;
+  }
+  .countdown.show { display: block; }
+
+  .cd-text {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .cd-track {
+    height: 4px;
+    margin-top: 6px;
+    background: #e6e3d9;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .cd-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--amber);
+    border-radius: 999px;
+    transition: width .9s linear, background .2s ease;
+  }
+  .cd-fill.urgent { background: #b3453f; }
+
+  /* ---------- 结算 ---------- */
+  .result {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,20,15,.5);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  .result.open { opacity: 1; pointer-events: auto; }
+
+  .result-card {
+    width: min(860px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 26px;
+    text-align: center;
+    box-shadow: 0 26px 70px rgba(0,0,0,.3);
+    transform: translateY(10px);
+    transition: transform .18s ease;
+  }
+  .result.open .result-card { transform: none; }
+
+  .result-kicker {
+    margin: 0 0 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  .result-card h2 { margin: 0; font-size: 26px; letter-spacing: 1px; }
+
+  .sci {
+    margin: 4px 0 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .duo-scores {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0 0;
+  }
+
+  .duo-score {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .duo-score .name {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .duo-score strong {
+    font-size: 24px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .duo-score.zero strong { color: #b3453f; }
+  .duo-score.gold strong { color: #c99a1f; }
+  .duo-score.left { border-color: #c8862f; }
+  .duo-score.right { border-color: #4a6cae; }
+  .duo-score.left .name { color: #a86d20; }
+  .duo-score.right .name { color: #3d5c9e; }
+
+  /* 三方分类路径图 */
+  .tree { margin: 14px 0 0; padding: 2px 0 0; }
+  .tree svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tree text { font-family: inherit; }
+
+  .svg-label-lca {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    fill: #6f6d63;
+  }
+  .svg-label-lane {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    paint-order: stroke;
+    stroke: #fbfaf6;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+  .svg-label-lane.left { fill: #a86d20; }
+  .svg-label-lane.right { fill: #3d5c9e; }
+  .svg-label-lane.answer { fill: #2f6b4c; }
+
+  .submit {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border: 2.5px solid var(--line);
+    border-radius: 11px;
+    background: var(--ink);
+    color: #f4f2ec;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform .13s ease, box-shadow .13s ease;
+  }
+  .submit:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(20,20,15,.18); }
+
+  .result-back {
+    margin-top: 10px;
+    width: 100%;
+    padding: 15px 18px;
+    border: 2.5px solid var(--line);
+    border-radius: 11px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .13s ease, color .13s ease;
+  }
+  .result-back:hover { background: var(--ink); color: #fbfaf6; }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 1180px) {
+    .board { grid-template-columns: 262px minmax(0, 1fr) 262px; }
+  }
+
+  @media (max-width: 1024px) {
+    html, body { overflow: auto; }
+    .game { height: auto; min-height: 100vh; padding: 14px 14px 20px; }
+    .board {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: minmax(210px, 34vh) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .stage { grid-column: 1 / -1; grid-row: 1; }
+    #selLeft { grid-column: 1; grid-row: 2; }
+    #selRight { grid-column: 2; grid-row: 2; }
+    .options { max-height: 40vh; }
+    .stage .fallback { font-size: 90px; }
+  }
+</style>
+<link rel="stylesheet" href="assets/css/protected.css">
+</head>
+<body>
+  <div class="game">
+    <header class="game-bar">
+      <a class="back" href="index.html">← 返回</a>
+      <div class="round" id="roundLabel">第 1 题</div>
+    </header>
+
+    <main class="board">
+      <section class="selector left" id="selLeft" aria-label="玩家 1 分类选择">
+        <div class="sel-head">
+          <span class="player"><span class="dot"></span>玩家 1</span>
+          <span class="hp" id="hpLeft">1500</span>
+          <span class="status" id="statusLeft">选择中</span>
+        </div>
+        <div class="breadcrumb" id="crumbLeft"></div>
+        <ul class="options" id="optsLeft" role="listbox" aria-label="玩家 1 可选分类"></ul>
+        <div class="sel-species" id="spWrapLeft" hidden>
+          <input class="sp-input" id="spLeft" type="text" placeholder="种名（可选，+200）" autocomplete="off">
+        </div>
+        <div class="sel-foot">
+          <span class="key"><kbd>W</kbd><kbd>S</kbd>选择</span>
+          <span class="key"><kbd>A</kbd><kbd>D</kbd>层级</span>
+          <span class="key"><kbd>空格</kbd>确定</span>
+        </div>
+      </section>
+
+      <section class="stage" id="stage" aria-label="待猜图片">
+        <img id="stageImg" alt="待猜图片">
+        <span class="fallback" id="stageFallback" hidden>❓</span>
+        <span class="credit" id="stageCredit"></span>
+        <div class="countdown" id="countdown">
+          <div class="cd-text" id="cdText"></div>
+          <div class="cd-track"><div class="cd-fill" id="cdFill"></div></div>
+        </div>
+      </section>
+
+      <section class="selector right" id="selRight" aria-label="玩家 2 分类选择">
+        <div class="sel-head">
+          <span class="player"><span class="dot"></span>玩家 2</span>
+          <span class="hp" id="hpRight">1500</span>
+          <span class="status" id="statusRight">选择中</span>
+        </div>
+        <div class="breadcrumb" id="crumbRight"></div>
+        <ul class="options" id="optsRight" role="listbox" aria-label="玩家 2 可选分类"></ul>
+        <div class="sel-species" id="spWrapRight" hidden>
+          <input class="sp-input" id="spRight" type="text" placeholder="种名（可选，+200）" autocomplete="off">
+        </div>
+        <div class="sel-foot">
+          <span class="key"><kbd>↑</kbd><kbd>↓</kbd>选择</span>
+          <span class="key"><kbd>←</kbd><kbd>→</kbd>层级</span>
+          <span class="key"><kbd>Enter</kbd>确定</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="result" id="result" role="dialog" aria-modal="true" aria-label="本回合结算">
+    <div class="result-card">
+      <p class="result-kicker">答案</p>
+      <h2 id="resName"></h2>
+      <p class="sci" id="resSci"></p>
+      <div class="duo-scores">
+        <div class="duo-score left" id="scoreBoxLeft">
+          <span class="name" id="nameLeft">玩家 1</span>
+          <strong id="scoreLeft">+0</strong>
+        </div>
+        <div class="duo-score right" id="scoreBoxRight">
+          <span class="name" id="nameRight">玩家 2</span>
+          <strong id="scoreRight">+0</strong>
+        </div>
+      </div>
+      <p class="winner" id="winnerLine" hidden></p>
+      <div class="protect-award" id="protectAward" hidden>
+        <img class="pa-img" alt="">
+        <div class="pa-body">
+          <div class="pa-top">
+            <span class="pa-tag"></span>
+            <span class="pa-count"></span>
+          </div>
+          <span class="pa-bar"><span class="pa-fill"></span></span>
+        </div>
+      </div>
+      <div class="tree" id="resTree"></div>
+      <button class="submit" id="nextBtn">下一题</button>
+      <button class="result-back" id="menuBtn">返回主菜单</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">✕</span>
+    <img id="lightboxImg" alt="大图">
+  </div>
+
+  <script src="data/tree.js"></script>
+  <script src="data/tree_ext.js"></script>
+  <script src="data/collection.js"></script>
+  <script src="data/coins.js"></script>
+  <script src="data/name_sort.js"></script>
+  <script src="data/codex.js"></script>
+  <script src="data/protected.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DATA = window.BIOGUESSR_DATA;
+      if (!DATA || !DATA.tree || !DATA.species) {
+        document.body.innerHTML =
+          '<p style="padding:40px;font-family:sans-serif">缺少 data/tree.js，请先运行 tools/build_tree.py</p>';
+        return;
+      }
+
+      var TREE = DATA.tree;
+      var SPECIES = DATA.species;
+      var COUNTDOWN_SECONDS = 15;
+
+      if (window.BioTreeExt) window.BioTreeExt.load(TREE);
+
+      /* ---------------- 分类工具 ---------------- */
+      var CHILDREN = Object.create(null);
+      CHILDREN.root = [];
+      Object.keys(TREE).forEach(function (id) {
+        var parent = TREE[id].parent;
+        if (parent === null || parent === undefined) CHILDREN.root.push(id);
+        else (CHILDREN[parent] || (CHILDREN[parent] = [])).push(id);
+      });
+
+      function sortChildren() {
+        if (!window.BioNameSort) return;
+        Object.keys(CHILDREN).forEach(function (key) {
+          CHILDREN[key].sort(function (a, b) {
+            return window.BioNameSort.compare(TREE[a].name, TREE[b].name);
+          });
+        });
+      }
+      sortChildren();
+
+      function rebuildChildren() {
+        CHILDREN = Object.create(null);
+        CHILDREN.root = [];
+        Object.keys(TREE).forEach(function (id) {
+          var parent = TREE[id].parent;
+          if (parent === null || parent === undefined) CHILDREN.root.push(id);
+          else (CHILDREN[parent] || (CHILDREN[parent] = [])).push(id);
+        });
+        sortChildren();
+      }
+
+      function childrenOf(id) { return CHILDREN[id] || []; }
+
+      function lineageIds(id) {
+        var out = [];
+        var cur = id;
+        while (cur && cur !== 'root') {
+          out.unshift(cur);
+          cur = TREE[cur].parent;
+        }
+        return out;
+      }
+
+      function answerLineageIds(sp) {
+        return lineageIds(sp.genus).concat(['species:' + sp.id]);
+      }
+
+      function nodeName(id) {
+        if (id === 'root') return '生物';
+        if (id.indexOf('species:') === 0) {
+          var sid = id.slice(8);
+          for (var i = 0; i < SPECIES.length; i++) {
+            if (SPECIES[i].id === sid) return SPECIES[i].name;
+          }
+          return id;
+        }
+        return TREE[id] ? TREE[id].name : id;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      /* ---------------- 状态 ---------------- */
+      function newPlayer(side) {
+        return { side: side, current: 'root', index: 0, locked: false, guess: null, auto: false };
+      }
+
+      var MAX_HP = 1500;
+
+      var state = {
+        answer: null,
+        round: 0,
+        over: false,
+        hp: { left: MAX_HP, right: MAX_HP },
+        matchOver: false,
+        total: { left: 0, right: 0 },
+        matchLog: [],
+        recentAnswers: [],
+        loadingFamily: null,
+        coinAwarded: false,
+        roundImage: '',
+        players: { left: newPlayer('left'), right: newPlayer('right') },
+        cd: { active: false, who: null, remaining: 0, handle: null }
+      };
+
+      var els = {
+        roundLabel: document.getElementById('roundLabel'),
+        stage: document.getElementById('stage'),
+        stageImg: document.getElementById('stageImg'),
+        stageCredit: document.getElementById('stageCredit'),
+        stageFallback: document.getElementById('stageFallback'),
+        countdown: document.getElementById('countdown'),
+        cdText: document.getElementById('cdText'),
+        cdFill: document.getElementById('cdFill'),
+        result: document.getElementById('result'),
+        resName: document.getElementById('resName'),
+        resSci: document.getElementById('resSci'),
+        resTree: document.getElementById('resTree'),
+        protectAward: document.getElementById('protectAward'),
+        scoreBoxLeft: document.getElementById('scoreBoxLeft'),
+        scoreBoxRight: document.getElementById('scoreBoxRight'),
+        nameLeft: document.getElementById('nameLeft'),
+        nameRight: document.getElementById('nameRight'),
+        scoreLeft: document.getElementById('scoreLeft'),
+        scoreRight: document.getElementById('scoreRight'),
+        hpLeft: document.getElementById('hpLeft'),
+        hpRight: document.getElementById('hpRight'),
+        winnerLine: document.getElementById('winnerLine'),
+        nextBtn: document.getElementById('nextBtn'),
+        menuBtn: document.getElementById('menuBtn'),
+        sides: {
+          left: {
+            root: document.getElementById('selLeft'),
+            status: document.getElementById('statusLeft'),
+            crumb: document.getElementById('crumbLeft'),
+            opts: document.getElementById('optsLeft'),
+            spWrap: document.getElementById('spWrapLeft'),
+            spInput: document.getElementById('spLeft')
+          },
+          right: {
+            root: document.getElementById('selRight'),
+            status: document.getElementById('statusRight'),
+            crumb: document.getElementById('crumbRight'),
+            opts: document.getElementById('optsRight'),
+            spWrap: document.getElementById('spWrapRight'),
+            spInput: document.getElementById('spRight')
+          }
+        }
+      };
+
+      /* ---------------- 渲染：选择器 ---------------- */
+      function renderSide(side) {
+        var p = state.players[side];
+        var ui = els.sides[side];
+
+        ui.root.classList.toggle('locked', p.locked);
+        ui.status.textContent = p.locked ? '已确定' : '选择中';
+        ui.status.classList.toggle('locked', p.locked);
+
+        var trail = p.current === 'root' ? [] : lineageIds(p.current);
+        var crumb = '<span class="crumb' + (p.current === 'root' ? ' current' : '') + '">生物</span>';
+        trail.forEach(function (id) {
+          crumb += '<span class="crumb-sep">›</span>' +
+                   '<span class="crumb' + (id === p.current ? ' current' : '') + '">' +
+                   escapeHtml(TREE[id].name) + '</span>';
+        });
+        ui.crumb.innerHTML = crumb;
+
+        var kids = childrenOf(p.current);
+        if (!kids.length) {
+          ui.opts.innerHTML = '<li class="empty">已到最低层级</li>';
+          return;
+        }
+        if (p.index >= kids.length) p.index = 0;
+
+        ui.opts.innerHTML = kids.map(function (id, i) {
+          return '<li><button type="button" tabindex="-1" class="option' +
+                 (i === p.index ? ' active' : '') + '" role="option" aria-selected="' +
+                 (i === p.index ? 'true' : 'false') + '" data-id="' + id + '">' +
+                 '<span class="opt-name">' + escapeHtml(TREE[id].name) + '</span>' +
+                 '<span class="rank">' + TREE[id].rank + '</span>' +
+                 '</button></li>';
+        }).join('');
+
+        var active = ui.opts.querySelector('.option.active');
+        if (active) ensureVisible(ui.opts, active);
+
+        var sel = selectedId(p);
+        var genusMode = sel && TREE[sel] && TREE[sel].rank === '属';
+        if (ui.spWrap) ui.spWrap.hidden = !genusMode;
+        if (ui.spInput) ui.spInput.disabled = p.locked;
+      }
+
+      function ensureVisible(box, el) {
+        var li = el.closest('li') || el;
+        var top = li.offsetTop;
+        var bottom = top + li.offsetHeight;
+        if (top < box.scrollTop) box.scrollTop = top;
+        else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+      }
+
+      /* ---------------- 渲染：图片与倒计时 ---------------- */
+      function renderStage(sp) {
+        els.stageImg.hidden = false;
+        els.stageFallback.hidden = true;
+        els.stageImg.src = state.roundImage || sp.img;
+        els.stageCredit.textContent = sp.credit;
+        if (window.BioProtected) window.BioProtected.applyStage(els.stage, sp.sci);
+      }
+
+      function renderHp() {
+        if (els.hpLeft) {
+          els.hpLeft.textContent = state.hp.left;
+          els.hpLeft.classList.toggle('low', state.hp.left <= 600);
+        }
+        if (els.hpRight) {
+          els.hpRight.textContent = state.hp.right;
+          els.hpRight.classList.toggle('low', state.hp.right <= 600);
+        }
+      }
+
+      function renderCountdown() {
+        var cd = state.cd;
+        els.countdown.classList.toggle('show', cd.active);
+        if (!cd.active) return;
+        els.cdText.textContent =
+          (cd.who === 'left' ? '玩家 1' : '玩家 2') + ' · ' + cd.remaining + ' 秒后自动提交';
+        els.cdFill.style.width = Math.max(0, (cd.remaining / COUNTDOWN_SECONDS) * 100) + '%';
+        els.cdFill.classList.toggle('urgent', cd.remaining <= 5);
+      }
+
+      /* ---------------- 操作 ---------------- */
+      function selectedId(p) {
+        var kids = childrenOf(p.current);
+        if (kids.length) return kids[Math.min(p.index, kids.length - 1)];
+        return p.current === 'root' ? null : p.current;
+      }
+
+      function move(p, delta) {
+        if (p.locked || state.over) return;
+        var kids = childrenOf(p.current);
+        if (kids.length < 2) return;
+        p.index = (p.index + delta + kids.length) % kids.length;
+        renderSide(p.side);
+      }
+
+      function back(p) {
+        if (p.locked || state.over) return;
+        if (p.current === 'root') return;
+        var parent = TREE[p.current].parent || 'root';
+        var siblings = childrenOf(parent);
+        var at = siblings.indexOf(p.current);
+        p.current = parent;
+        p.index = at < 0 ? 0 : at;
+        renderSide(p.side);
+      }
+
+      function into(p) {
+        if (p.locked || state.over) return;
+        var kids = childrenOf(p.current);
+        if (!kids.length) return;
+        p.current = kids[Math.min(p.index, kids.length - 1)];
+        p.index = 0;
+        renderSide(p.side);
+        maybeLoadGenera(p);
+      }
+
+      function maybeLoadGenera(p) {
+        if (!window.BioTreeExt) return;
+        var id = p.current;
+        if (!id || id === 'root' || !TREE[id] || TREE[id].rank !== '科') return;
+        if (childrenOf(id).length) return;
+        if (state.loadingFamily === id) return;
+        state.loadingFamily = id;
+        var ui = els.sides[p.side];
+        ui.opts.innerHTML = '<li class="empty">正在加载属…</li>';
+        window.BioTreeExt.fetchGenera(TREE, id, function (added) {
+          state.loadingFamily = null;
+          if (added && added.length) rebuildChildren();
+          if (p.current === id) renderSide(p.side);
+        });
+      }
+
+      function deny(p) {
+        var root = els.sides[p.side].root;
+        root.classList.remove('deny');
+        void root.offsetWidth;
+        root.classList.add('deny');
+        setTimeout(function () { root.classList.remove('deny'); }, 340);
+      }
+
+      function confirm(side) {
+        var p = state.players[side];
+        if (p.locked || state.over) return;
+
+        var guess = selectedId(p);
+        if (!guess) { deny(p); return; }
+
+        var ui = els.sides[side];
+        var isGenus = TREE[guess] && TREE[guess].rank === '属';
+        p.speciesGuess = (isGenus && ui.spInput) ? ui.spInput.value.trim() : '';
+
+        p.locked = true;
+        p.guess = guess;
+        p.auto = false;
+        p.finishedAt = Date.now();
+        renderSide(side);
+
+        var other = side === 'left' ? 'right' : 'left';
+        if (state.players[other].locked) { resolve(); return; }
+        startCountdown(other);
+      }
+
+      /* ---------------- 倒计时 ---------------- */
+      function startCountdown(who) {
+        var cd = state.cd;
+        cd.who = who;
+        cd.remaining = COUNTDOWN_SECONDS;
+        cd.active = true;
+        clearInterval(cd.handle);
+        renderCountdown();
+        cd.handle = setInterval(function () {
+          cd.remaining -= 1;
+          if (cd.remaining <= 0) autoConfirm(who);
+          else renderCountdown();
+        }, 1000);
+      }
+
+      function stopCountdown() {
+        clearInterval(state.cd.handle);
+        state.cd.active = false;
+        state.cd.handle = null;
+        state.cd.who = null;
+        renderCountdown();
+      }
+
+      function autoConfirm(who) {
+        var p = state.players[who];
+        if (p.locked || state.over) return;
+
+        var guess = selectedId(p) || 'root';
+        p.locked = true;
+        p.guess = guess;
+        p.speciesGuess = '';
+        p.auto = true;
+        p.finishedAt = Date.now();
+        renderSide(who);
+        resolve();
+      }
+
+      /* ---------------- 结算 ---------------- */
+      function scoringIds(ids) {
+        return ids.filter(function (id) { return id.indexOf('syn:') !== 0; });
+      }
+
+      // 与单人模式一致：界=1 … 属=6，几何曲线 100 → 1000
+      function baseScoreForLevels(levels) {
+        if (levels <= 0) return 0;
+        if (levels >= 6) return 1000;
+        return Math.round(100 * Math.pow(10, (levels - 1) / 5));
+      }
+
+      // 25 秒内满分，60 秒线性衰减到一半
+      function timeFactor(seconds) {
+        if (seconds <= 25) return 1;
+        if (seconds >= 60) return 0.5;
+        return 1 - 0.5 * (seconds - 25) / 35;
+      }
+
+      function speciesMatches(sp, text) {
+        var t = (text || '').trim().toLowerCase();
+        if (!t) return false;
+        if (t === (sp.name || '').toLowerCase()) return true;
+        if (t === (sp.sci || '').toLowerCase()) return true;
+        var parts = (sp.sci || '').split(' ');
+        if (parts.length > 1 && t === parts[parts.length - 1].toLowerCase()) return true;
+        return false;
+      }
+
+      function evaluate(guess, sp, elapsedSeconds, speciesGuess) {
+        var ids = guess && guess !== 'root' ? lineageIds(guess) : [];
+        var ans = answerLineageIds(sp);
+        var guessScoreIds = scoringIds(ids);
+        var ansScoreIds = scoringIds(ans);
+        var shared = 0;
+        while (shared < guessScoreIds.length && shared < ansScoreIds.length &&
+               guessScoreIds[shared] === ansScoreIds[shared]) shared++;
+
+        var hitGenus = guess === sp.genus;
+        var speciesHit = hitGenus && speciesMatches(sp, speciesGuess);
+        var base = hitGenus ? 1000 : baseScoreForLevels(shared);
+        var score = Math.round(base * timeFactor(elapsedSeconds)) + (speciesHit ? 200 : 0);
+        return {
+          ids: ids,
+          shared: shared,
+          speciesHit: speciesHit,
+          score: score
+        };
+      }
+
+      function resolve() {
+        if (state.over) return;
+        stopCountdown();
+        state.over = true;
+
+        var sp = state.answer;
+        var leftElapsed = (state.players.left.finishedAt - state.roundStart) / 1000;
+        var rightElapsed = (state.players.right.finishedAt - state.roundStart) / 1000;
+        var left = evaluate(state.players.left.guess, sp, leftElapsed, state.players.left.speciesGuess);
+        var right = evaluate(state.players.right.guess, sp, rightElapsed, state.players.right.speciesGuess);
+        state.total.left += left.score;
+        state.total.right += right.score;
+
+        els.resName.textContent = sp.name;
+        els.resSci.textContent = sp.sci;
+        els.scoreLeft.textContent = '+' + left.score;
+        els.scoreRight.textContent = '+' + right.score;
+        els.scoreBoxLeft.classList.toggle('zero', left.score === 0);
+        els.scoreBoxRight.classList.toggle('zero', right.score === 0);
+        els.scoreBoxLeft.classList.toggle('gold', left.speciesHit);
+        els.scoreBoxRight.classList.toggle('gold', right.speciesHit);
+        els.nameLeft.textContent = '玩家 1' + (state.players.left.auto ? ' · 超时' : '');
+        els.nameRight.textContent = '玩家 2' + (state.players.right.auto ? ' · 超时' : '');
+
+        var damage = Math.abs(left.score - right.score);
+        if (left.score < right.score) state.hp.left = Math.max(0, state.hp.left - damage);
+        else if (right.score < left.score) state.hp.right = Math.max(0, state.hp.right - damage);
+        renderHp();
+
+        var matchOver = state.hp.left <= 0 || state.hp.right <= 0;
+        state.matchOver = matchOver;
+        if (matchOver && !state.coinAwarded && window.BioCoins) {
+          state.coinAwarded = true;
+          window.BioCoins.add(50);
+        }
+        els.winnerLine.hidden = !matchOver;
+        if (matchOver) {
+          els.winnerLine.textContent =
+            state.hp.left <= 0 && state.hp.right <= 0 ? '平局' :
+            (state.hp.left <= 0 ? '玩家 2 获胜' : '玩家 1 获胜');
+          els.nextBtn.textContent = '再来一局';
+        } else {
+          els.nextBtn.textContent = '下一题';
+        }
+
+        els.resTree.innerHTML = buildTreeSVG(left.ids, answerLineageIds(sp), right.ids,
+          { left: left.speciesHit, right: right.speciesHit });
+
+        var protect = window.BioProtected ? window.BioProtected.award(sp.sci) : null;
+        if (window.BioProtected) window.BioProtected.paintAward(els.protectAward, protect);
+
+        state.matchLog.push({
+          name: sp.name,
+          sci: sp.sci,
+          img: sp.img,
+          leftScore: left.score,
+          rightScore: right.score,
+          leftSpeciesHit: left.speciesHit,
+          rightSpeciesHit: right.speciesHit,
+          leftElapsed: Math.round(leftElapsed),
+          rightElapsed: Math.round(rightElapsed),
+          svg: els.resTree.innerHTML,
+          hpLeft: state.hp.left,
+          hpRight: state.hp.right
+        });
+        if (matchOver) saveDuoMatch();
+
+        els.result.classList.add('open');
+      }
+
+      function saveDuoMatch() {
+        try {
+          var rec = {
+            ts: Date.now(),
+            mode: 'duo',
+            winner: els.winnerLine.textContent,
+            left: { score: state.total.left, hp: state.hp.left },
+            right: { score: state.total.right, hp: state.hp.right },
+            rounds: state.matchLog.slice()
+          };
+          var key = 'bioguessr_history_v1';
+          var list = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(list)) list = [];
+          list.unshift(rec);
+          localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
+        } catch (e) { /* ignore */ }
+      }
+
+      /* ---------------- 分类路径图（共享主干 + 分层分叉） ---------------- */
+      var SVG_W = 760;
+      var LANE_X = { left: 150, answer: 380, right: 610 };
+      var NODE_W = 136, NODE_H = 32;
+      var ROOT_Y = 40, LANE_TOP = 148, LEVEL_H = 46, FORK_Y = 132;
+
+      var TONES = {
+        root:       { fill: '#ffffff', stroke: '#16160f', sw: 2.4, text: '#16160f' },
+        left:       { fill: '#f8e7cd', stroke: '#c8862f', sw: 2, text: '#16160f' },
+        right:      { fill: '#e4eaf7', stroke: '#4a6cae', sw: 2, text: '#16160f' },
+        answer:     { fill: '#dcefe3', stroke: '#3a7d5c', sw: 2, text: '#16160f' },
+        ghostLeft:  { fill: 'none', stroke: '#c8862f', sw: 1.8, text: '#a86d20', dash: true },
+        ghostRight: { fill: 'none', stroke: '#4a6cae', sw: 1.8, text: '#3d5c9e', dash: true }
+      };
+
+      function escXml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function svgNode(cx, y, label, tone) {
+        var t = TONES[tone];
+        return '<rect x="' + (cx - NODE_W / 2) + '" y="' + y + '" width="' + NODE_W +
+               '" height="' + NODE_H + '" rx="9" fill="' + t.fill + '" stroke="' + t.stroke +
+               '" stroke-width="' + t.sw + '"' + (t.dash ? ' stroke-dasharray="5 4"' : '') + '/>' +
+               '<text x="' + cx + '" y="' + (y + NODE_H / 2 + 5) + '" text-anchor="middle" ' +
+               'font-size="13.5" font-weight="700" fill="' + t.text + '">' + escXml(label) + '</text>';
+      }
+
+      function svgEdge(x1, y1, x2, y2, midY, dashed) {
+        var d = x1 === x2
+          ? 'M' + x1 + ' ' + y1 + ' V' + y2
+          : 'M' + x1 + ' ' + y1 + ' V' + midY + ' H' + x2 + ' V' + y2;
+        return '<path d="' + d + '" fill="none" stroke="#16160f" stroke-width="2" ' +
+               'stroke-linejoin="round"' + (dashed ? ' stroke-dasharray="5 4"' : '') + '/>';
+      }
+
+      function glowDefs() {
+        return '<defs><filter id="hitGlow" x="-50%" y="-50%" width="200%" height="200%">' +
+               '<feGaussianBlur stdDeviation="6" result="blur"/>' +
+               '<feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/>' +
+               '<feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+      }
+
+      function ringAt(cx, y, w, h, color, off) {
+        return '<rect x="' + (cx - w / 2 - off) + '" y="' + (y - off) + '" width="' + (w + off * 2) +
+               '" height="' + (h + off * 2) + '" rx="' + (10 + off) + '" fill="none" stroke="' + color +
+               '" stroke-width="3" filter="url(#hitGlow)"/>';
+      }
+
+      function speciesBadgeSVG(name, rings) {
+        var W = SVG_W, H = 160;
+        var w = 220, h = 40, cx = LANE_X.answer, y = 58;
+        var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="种名命中">' + glowDefs() +
+                '<g filter="url(#hitGlow)">';
+        rings.forEach(function (color, idx) {
+          var off = 6 + idx * 6;
+          s += '<rect x="' + (cx - w / 2 - off) + '" y="' + (y - off) + '" width="' + (w + off * 2) +
+               '" height="' + (h + off * 2) + '" rx="' + (12 + off) + '" fill="none" stroke="' + color +
+               '" stroke-width="3"/>';
+        });
+        s += '</g>';
+        s += '<rect x="' + (cx - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h +
+             '" rx="10" fill="#dcefe3" stroke="#3a7d5c" stroke-width="2"/>';
+        s += '<text x="' + cx + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-family="inherit" ' +
+             'font-size="14.5" font-weight="700" fill="#16160f">' + escXml(name) + '</text>';
+        s += '</svg>';
+        return s;
+      }
+
+      function buildTreeSVG(leftIds, ansIds, rightIds, hits) {
+        hits = hits || {};
+
+        // Both players hit the species: only the species card with both rings.
+        if (hits.left && hits.right) {
+          return speciesBadgeSVG(nodeName(ansIds[ansIds.length - 1]), ['#c8862f', '#4a6cae']);
+        }
+
+        // 三者的最近公共祖先作为主干起点
+        var n = 0;
+        while (n < leftIds.length && n < ansIds.length && n < rightIds.length &&
+               leftIds[n] === ansIds[n] && ansIds[n] === rightIds[n]) n++;
+        var lcaId = n ? leftIds[n - 1] : 'root';
+        var spine = ansIds.slice(n);
+
+        // 玩家与正确答案的最深共同节点决定分叉高度
+        function branchOf(ids) {
+          var shared = 0;
+          while (shared < ids.length && shared < ansIds.length &&
+                 ids[shared] === ansIds[shared]) shared++;
+          return { row: shared - n, rest: ids.slice(shared) };
+        }
+        var leftBranch = branchOf(leftIds);
+        var rightBranch = branchOf(rightIds);
+
+        function rowY(row) {
+          return row <= 0 ? ROOT_Y : LANE_TOP + (row - 1) * LEVEL_H;
+        }
+
+        var lastRow = Math.max(spine.length, 1);
+        [leftBranch, rightBranch].forEach(function (b) {
+          var end = b.rest.length ? b.row + b.rest.length : b.row;
+          if (end > lastRow) lastRow = end;
+        });
+        var H = LANE_TOP + (lastRow - 1) * LEVEL_H + NODE_H + 26;
+
+        var s = '<svg viewBox="0 0 ' + SVG_W + ' ' + H + '" role="img" aria-label="双人分类路径图">';
+        if (hits.left || hits.right) s += glowDefs();
+
+        s += '<text class="svg-label-lca" x="' + LANE_X.answer + '" y="24" text-anchor="middle">最近公共祖先</text>';
+        s += svgNode(LANE_X.answer, ROOT_Y, nodeName(lcaId), 'root');
+
+        // 主干：正确答案的分类链只画一次
+        s += svgEdge(LANE_X.answer, ROOT_Y + NODE_H, LANE_X.answer, LANE_TOP, 0, false);
+        spine.forEach(function (id, k) {
+          var y = LANE_TOP + k * LEVEL_H;
+          if (k > 0) s += svgEdge(LANE_X.answer, y - LEVEL_H + NODE_H, LANE_X.answer, y, 0, false);
+          s += svgNode(LANE_X.answer, y, nodeName(id), 'answer');
+        });
+
+        function drawSide(side, b) {
+          var cx = LANE_X[side];
+          var tone = side === 'left' ? 'left' : 'right';
+          var ghostTone = side === 'left' ? 'ghostLeft' : 'ghostRight';
+          var inward = side === 'left' ? 1 : -1;
+          var out = '';
+
+          if (!b.rest.length) {
+            // 玩家恰好停在主干上的某个分类：同一行向外伸出虚线
+            var gy = rowY(b.row);
+            var lineY = gy + NODE_H / 2;
+            var fromX = LANE_X.answer - inward * (NODE_W / 2);
+            var toX = cx + inward * (NODE_W / 2);
+            out += '<path d="M' + fromX + ' ' + lineY + ' H' + toX + '" fill="none" ' +
+                   'stroke="#16160f" stroke-width="2" stroke-dasharray="5 4"/>';
+            out += svgNode(cx, gy, '停在此处', ghostTone);
+            return out;
+          }
+
+          var firstY = rowY(b.row + 1);
+          if (b.row === 0) {
+            out += '<path d="M' + LANE_X.answer + ' ' + (ROOT_Y + NODE_H) + ' V' + FORK_Y +
+                   ' H' + cx + ' V' + firstY + '" fill="none" stroke="#16160f" ' +
+                   'stroke-width="2" stroke-linejoin="round"/>';
+          } else {
+            var fromX2 = LANE_X.answer + (side === 'left' ? -1 : 1) * (NODE_W / 2);
+            var baseY = rowY(b.row);
+            out += '<path d="M' + fromX2 + ' ' + (baseY + NODE_H / 2) + ' H' + cx +
+                   ' V' + firstY + '" fill="none" stroke="#16160f" ' +
+                   'stroke-width="2" stroke-linejoin="round"/>';
+          }
+
+          b.rest.forEach(function (id, k) {
+            var y = rowY(b.row + k + 1);
+            if (k > 0) out += svgEdge(cx, y - LEVEL_H + NODE_H, cx, y, 0, false);
+            out += svgNode(cx, y, nodeName(id), tone);
+          });
+          return out;
+        }
+
+        if (!hits.left) s += drawSide('left', leftBranch);
+        if (!hits.right) s += drawSide('right', rightBranch);
+
+        if (hits.left || hits.right) {
+          var spY = LANE_TOP + (spine.length - 1) * LEVEL_H;
+          s += ringAt(LANE_X.answer, spY, NODE_W, NODE_H, hits.left ? '#c8862f' : '#4a6cae', 5);
+        }
+
+        s += '</svg>';
+        return s;
+      }
+
+      /* ---------------- 回合 ---------------- */
+      function pickRoundImage(sp) {
+        var list = (sp.imgs && sp.imgs.length) ? sp.imgs : [sp.img];
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function pickAnswer() {
+        var pool = [];
+        for (var i = 0; i < SPECIES.length; i++) {
+          if (SPECIES[i].img) pool.push(SPECIES[i]);
+        }
+        if (!pool.length) pool = SPECIES;
+        var recent = state.recentAnswers;
+        var cand = pool.filter(function (s) { return recent.indexOf(s.id) === -1; });
+        if (!cand.length) cand = pool;
+        var sp = cand[Math.floor(Math.random() * cand.length)];
+        recent.push(sp.id);
+        while (recent.length > 10) recent.shift();
+        return sp;
+      }
+
+      function nextRound() {
+        if (state.matchOver) {
+          state.hp.left = MAX_HP;
+          state.hp.right = MAX_HP;
+          state.matchOver = false;
+          state.total = { left: 0, right: 0 };
+          state.matchLog = [];
+          state.coinAwarded = false;
+        }
+        startRound();
+      }
+
+      function startRound() {
+        stopCountdown();
+        state.round += 1;
+        state.over = false;
+        state.players.left = newPlayer('left');
+        state.players.right = newPlayer('right');
+        state.answer = pickAnswer();
+        state.roundImage = pickRoundImage(state.answer);
+        if (els.protectAward) els.protectAward.hidden = true;
+        state.roundStart = Date.now();
+
+        els.result.classList.remove('open');
+        els.roundLabel.textContent = '第 ' + state.round + ' 题';
+        els.winnerLine.hidden = true;
+        els.nextBtn.textContent = '下一题';
+        renderHp();
+        els.nameLeft.textContent = '玩家 1';
+        els.nameRight.textContent = '玩家 2';
+        renderSide('left');
+        renderSide('right');
+        renderStage(state.answer);
+      }
+
+      /* ---------------- 输入 ---------------- */
+      function doAction(side, action) {
+        var p = state.players[side];
+        if (action === 'up') move(p, -1);
+        else if (action === 'down') move(p, 1);
+        else if (action === 'back') back(p);
+        else if (action === 'into') into(p);
+        else if (action === 'confirm') confirm(side);
+      }
+
+      ['left', 'right'].forEach(function (side) {
+        var inp = els.sides[side].spInput;
+        if (inp) {
+          inp.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              confirm(side);
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tgt = e.target;
+        if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA')) return;
+
+        if (state.over) {
+          if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
+            e.preventDefault();
+            nextRound();
+          }
+          return;
+        }
+
+        var code = e.code;
+        var side = null;
+        var action = null;
+
+        if (code === 'KeyW' || code === 'KeyS' || code === 'KeyA' || code === 'KeyD' || code === 'Space') {
+          side = 'left';
+        } else if (code === 'ArrowUp' || code === 'ArrowDown' || code === 'ArrowLeft' ||
+                   code === 'ArrowRight' || code === 'Enter' || code === 'NumpadEnter') {
+          side = 'right';
+        }
+        if (!side) return;
+
+        switch (code) {
+          case 'KeyW': case 'ArrowUp': action = 'up'; break;
+          case 'KeyS': case 'ArrowDown': action = 'down'; break;
+          case 'KeyA': case 'ArrowLeft': action = 'back'; break;
+          case 'KeyD': case 'ArrowRight': action = 'into'; break;
+          case 'Space': case 'Enter': case 'NumpadEnter': action = 'confirm'; break;
+        }
+
+        e.preventDefault();
+        if (action === 'confirm' && e.repeat) return;
+        doAction(side, action);
+      });
+
+      els.nextBtn.addEventListener('click', nextRound);
+      els.menuBtn.addEventListener('click', function () { location.href = 'index.html'; });
+
+      els.stageImg.addEventListener('error', function () {
+        els.stageImg.hidden = true;
+        els.stageFallback.hidden = false;
+      });
+
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightboxImg');
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove('open');
+      }
+      els.stageImg.addEventListener('click', function () {
+        if (!els.stageImg.src || els.stageImg.hidden) return;
+        lightboxImg.src = els.stageImg.src;
+        lightbox.classList.add('open');
+      });
+      if (lightbox) lightbox.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      /* ---------------- 启动 ---------------- */
+      startRound();
+    })();
+  </script>
+</body>
+</html>

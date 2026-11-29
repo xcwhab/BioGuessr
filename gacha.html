@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 抽卡</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+
+  .app { max-width: 760px; margin: 0 auto; padding: 24px 28px 48px; }
+  .topbar { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 2.5px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 999px; padding: 8px 16px; font-family: inherit;
+    font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+  .top-right { text-align: right; }
+  .title { font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+  .balance { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .5px; }
+  .balance strong { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .grant {
+    border: 0;
+    background: none;
+    padding: 0 0 0 4px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: #c99a1f;
+    cursor: pointer;
+  }
+  .grant:hover { text-decoration: underline; }
+
+  .stage { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+  .draw-slot {
+    width: 300px;
+    aspect-ratio: 3 / 4;
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .draw-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .draw-slot .placeholder { color: #b9b6a8; font-size: 14px; font-weight: 700; }
+  .draw-slot .draw-name {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 12px 10px 10px;
+    background: linear-gradient(transparent, rgba(0,0,0,.7));
+    color: #fff; font-weight: 800; text-align: center; font-size: 16px;
+  }
+  .draw-slot.tier1 {
+    border-color: #3f6fb5;
+    box-shadow: 0 0 0 4px #3f6fb5, 0 0 48px rgba(63, 111, 181, .95), 0 0 96px rgba(63, 111, 181, .55);
+  }
+  .draw-slot.tier2 {
+    border-color: #3a7d5c;
+    box-shadow: 0 0 0 4px #3a7d5c, 0 0 42px rgba(58, 125, 92, .85), 0 0 86px rgba(58, 125, 92, .45);
+  }
+
+  .results {
+    width: 100%;
+    max-width: 680px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .result-card {
+    position: relative;
+    border: 2px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .result-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .result-card .rc-name {
+    padding: 4px 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-top: 1px solid #e2ded1;
+  }
+  .result-card .rc-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: rgba(22,22,15,.8);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .result-card .rc-badge.full { background: #c99a1f; color: #16160f; }
+  .result-card.tier1 { border-color: #3f6fb5; box-shadow: 0 0 0 2px rgba(63,111,181,.45), 0 0 20px rgba(63, 111, 181, .8); }
+  .result-card.tier2 { border-color: #3a7d5c; box-shadow: 0 0 0 2px rgba(58,125,92,.4), 0 0 18px rgba(58, 125, 92, .7); }
+
+  .draw-status { min-height: 22px; font-size: 15px; font-weight: 800; }
+
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .draw-btn {
+    border: 2.5px solid var(--line);
+    background: var(--ink);
+    color: #f4f2ec;
+    border-radius: 12px;
+    padding: 13px 28px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .draw-btn.multi { background: var(--paper); color: var(--ink); }
+  .draw-btn:hover { transform: translateY(-2px); }
+  .draw-btn:active { transform: translateY(0); }
+
+  .hint { margin: 0; color: var(--muted); font-size: 13px; text-align: center; line-height: 1.7; }
+
+  .rates-link {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .rates {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(10, 10, 8, .72);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+  .rates[hidden] { display: none; }
+  .rates-panel {
+    width: min(540px, 100%);
+    max-height: 84vh;
+    overflow: auto;
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .rates-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .rates-head h2 { margin: 0; font-size: 17px; }
+  .rates-close { border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  .rates-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .rates-table th, .rates-table td { padding: 8px 6px; border-bottom: 1px solid #e2ded1; text-align: left; }
+  .rates-table th { color: var(--muted); font-size: 12px; letter-spacing: 1px; }
+  .rates-table td:last-child, .rates-table th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .rates-stats { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.8; white-space: pre-line; }
+  .rates-reset {
+    margin-top: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .gold-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 42%,
+      rgba(255, 228, 150, .95) 0%,
+      rgba(255, 203, 80, .5) 22%,
+      rgba(255, 190, 60, .2) 40%,
+      transparent 62%);
+  }
+  .gold-flash.on { animation: goldFlash 1.3s ease-out; }
+  @keyframes goldFlash {
+    0% { opacity: 0; transform: scale(.55); }
+    18% { opacity: 1; transform: scale(1); }
+    55% { opacity: .85; }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+
+  .gold-rays {
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    width: 140vmax;
+    height: 140vmax;
+    z-index: 59;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg,
+      rgba(255, 218, 120, .34) 0deg 6deg,
+      transparent 6deg 16deg);
+  }
+  .gold-rays.on { animation: goldRays 1.4s ease-out; }
+  @keyframes goldRays {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.25) rotate(55deg); }
+  }
+
+  @media (max-width: 560px) {
+    .results { grid-template-columns: repeat(3, 1fr); }
+    .draw-btn { padding: 12px 18px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="index.html">← 返回</a>
+      <div class="top-right">
+        <div class="title">抽卡</div>
+        <div class="balance">生态币 <strong id="coinValue">0</strong><button class="grant" id="grantBtn">+1亿</button></div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="draw-slot" id="drawSlot"><span class="placeholder">点击下方按钮抽卡</span></div>
+      <div class="results" id="results" hidden></div>
+      <div class="draw-status" id="drawStatus"></div>
+
+      <div class="actions">
+        <button class="draw-btn" id="drawBtn">50生态币/次</button>
+        <button class="draw-btn multi" id="draw10Btn">500生态币/10抽</button>
+      </div>
+
+      <p class="hint">1% 概率直接获得整卡，其余获得随机碎片；集齐 10 个碎片解锁图鉴。</p>
+      <button class="rates-link" id="ratesBtn">概率表 / 抽卡记录</button>
+      <a class="back" href="codex.html">查看图鉴</a>
+    </main>
+  </div>
+
+  <div class="gold-flash" id="goldFlash"></div>
+  <div class="gold-rays" id="goldRays"></div>
+
+  <div class="rates" id="ratesModal" hidden>
+    <div class="rates-panel">
+      <div class="rates-head">
+        <h2>概率表</h2>
+        <button class="rates-close" id="ratesClose">✕</button>
+      </div>
+      <table class="rates-table" id="ratesTable"></table>
+      <p class="rates-stats" id="ratesStats"></p>
+      <button class="rates-reset" id="ratesReset">重置抽卡记录</button>
+    </div>
+  </div>
+
+  <script src="data/coins.js"></script>
+  <script src="data/collection.js"></script>
+  <script src="data/gacha_rates.js"></script>
+  <script src="data/codex.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var NEED = 10;
+      var COST = 50;
+      var CATEGORIES = (window.CODEX_DATA && window.CODEX_DATA.categories) || [];
+      var slotEl = document.getElementById('drawSlot');
+      var resultsEl = document.getElementById('results');
+      var statusEl = document.getElementById('drawStatus');
+      var coinEl = document.getElementById('coinValue');
+      var btn = document.getElementById('drawBtn');
+      var btn10 = document.getElementById('draw10Btn');
+      var grantBtn = document.getElementById('grantBtn');
+      var flashEl = document.getElementById('goldFlash');
+      var raysEl = document.getElementById('goldRays');
+
+      function goldBurst() {
+        [flashEl, raysEl].forEach(function (el) {
+          if (!el) return;
+          el.classList.remove('on');
+          void el.offsetWidth;
+          el.classList.add('on');
+        });
+      }
+
+      var RATES = window.GACHA_RATES || {
+        fullRate: 0.01,
+        tiers: [
+          { tier: 1, label: '一级保护', fullWeight: 35, fragmentWeight: 35 },
+          { tier: 2, label: '二级保护', fullWeight: 65, fragmentWeight: 65 }
+        ]
+      };
+      var STATS_KEY = 'bioguessr_gacha_stats_v1';
+
+      var pool = [];
+      var byTier = {};
+      CATEGORIES.forEach(function (cat) {
+        var tier = (cat.key === 'animal1' || cat.key === 'plant1') ? 1 : 2;
+        (cat.slots || []).forEach(function (slot) {
+          if (!slot || !slot.name || !slot.img) return;
+          pool.push({
+            key: (slot.sci || '').toLowerCase(),
+            name: slot.name,
+            img: slot.img,
+            tier: tier
+          });
+        });
+      });
+      pool.forEach(function (sp) {
+        (byTier[sp.tier] || (byTier[sp.tier] = [])).push(sp);
+      });
+
+      function loadStats() {
+        try {
+          var s = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+          if (!s || typeof s !== 'object') throw new Error('empty');
+          s.total = s.total || 0;
+          s.full = s.full || 0;
+          s.fragment = s.fragment || 0;
+          s.tiers = s.tiers || {};
+          return s;
+        } catch (e) {
+          return { total: 0, full: 0, fragment: 0, tiers: {} };
+        }
+      }
+
+      function saveStats(s) {
+        try { localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
+      }
+
+      function logDraw(full, tier) {
+        var s = loadStats();
+        s.total += 1;
+        s[full ? 'full' : 'fragment'] += 1;
+        var key = String(tier);
+        s.tiers[key] = s.tiers[key] || { full: 0, fragment: 0 };
+        s.tiers[key][full ? 'full' : 'fragment'] += 1;
+        saveStats(s);
+      }
+
+      function pickTier(mode) {
+        var tiers = RATES.tiers.filter(function (t) {
+          return byTier[t.tier] && byTier[t.tier].length;
+        });
+        if (!tiers.length) return { tier: 2, label: '二级保护' };
+        var total = 0;
+        tiers.forEach(function (t) {
+          total += mode === 'full' ? t.fullWeight : t.fragmentWeight;
+        });
+        var r = Math.random() * total;
+        for (var i = 0; i < tiers.length; i++) {
+          var w = mode === 'full' ? tiers[i].fullWeight : tiers[i].fragmentWeight;
+          if (r < w) return tiers[i];
+          r -= w;
+        }
+        return tiers[tiers.length - 1];
+      }
+
+      function renderCoins() {
+        coinEl.textContent = window.BioCoins ? window.BioCoins.load() : 0;
+      }
+
+      function pickOne() {
+        var full = Math.random() < RATES.fullRate;
+        var tier = pickTier(full ? 'full' : 'fragment');
+        var list = byTier[tier.tier] || pool;
+        var sp = list[Math.floor(Math.random() * list.length)];
+        var n;
+        if (full) {
+          window.BioCollection.unlock(sp.key);
+          n = NEED;
+        } else {
+          n = window.BioCollection.add(sp.key, 1);
+        }
+        logDraw(full, tier.tier);
+        return { sp: sp, full: full, n: n };
+      }
+
+      function pct(x) {
+        return (x * 100).toFixed(2) + '%';
+      }
+
+      function effective(mode, tier) {
+        var total = 0;
+        RATES.tiers.forEach(function (t) {
+          total += mode === 'full' ? t.fullWeight : t.fragmentWeight;
+        });
+        if (!total) return 0;
+        var w = mode === 'full' ? tier.fullWeight : tier.fragmentWeight;
+        var base = mode === 'full' ? RATES.fullRate : 1 - RATES.fullRate;
+        return base * w / total;
+      }
+
+      function renderRates() {
+        var rows = '<tr><th>结果</th><th>等级</th><th>概率</th></tr>';
+        ['full', 'fragment'].forEach(function (mode) {
+          RATES.tiers.forEach(function (t) {
+            rows += '<tr><td>' + (mode === 'full' ? '整卡' : '碎片') + '</td><td>' +
+                    t.label + '</td><td>' + pct(effective(mode, t)) + '</td></tr>';
+          });
+        });
+        document.getElementById('ratesTable').innerHTML = rows;
+
+        var s = loadStats();
+        var lines = ['已抽 ' + s.total + ' 次 · 整卡 ' + s.full + ' · 碎片 ' + s.fragment];
+        RATES.tiers.forEach(function (t) {
+          var st = s.tiers[String(t.tier)] || { full: 0, fragment: 0 };
+          lines.push(t.label + '：整卡 ' + st.full + ' / 碎片 ' + st.fragment);
+        });
+        document.getElementById('ratesStats').textContent = lines.join('\n');
+      }
+
+      function showOne(r) {
+        resultsEl.hidden = true;
+        slotEl.hidden = false;
+        slotEl.className = 'draw-slot tier' + r.sp.tier;
+        slotEl.innerHTML = '<img src="' + r.sp.img + '" alt="">' +
+                           '<div class="draw-name">' + r.sp.name + '</div>';
+        if (r.full) {
+          statusEl.textContent = '整卡获得！';
+          goldBurst();
+        } else if (r.n < NEED) {
+          statusEl.textContent = '碎片 +1 · ' + r.n + ' / ' + NEED;
+        } else {
+          var lv = window.BioCollection ? window.BioCollection.level(r.sp.key) : 0;
+          var ov = window.BioCollection ? window.BioCollection.overflow(r.sp.key) : 0;
+          statusEl.textContent = '碎片 +1 · Lv.' + lv + '（' + ov + ' / 10）';
+        }
+      }
+
+      function showTen(list) {
+        slotEl.hidden = true;
+        resultsEl.hidden = false;
+        resultsEl.innerHTML = list.map(function (r) {
+          return '<div class="result-card tier' + r.sp.tier + '">' +
+                   '<img src="' + r.sp.img + '" alt="">' +
+                   '<span class="rc-badge' + (r.full ? ' full' : '') + '">' +
+                     (r.full ? '整卡' : '+1') +
+                   '</span>' +
+                   '<div class="rc-name">' + r.sp.name + '</div>' +
+                 '</div>';
+        }).join('');
+        var fulls = list.filter(function (r) { return r.full; }).length;
+        statusEl.textContent = '10 连抽完成 · 整卡 ' + fulls + ' 张';
+        if (fulls) goldBurst();
+      }
+
+      function drawOne() {
+        if (!pool.length) { statusEl.textContent = '图鉴数据为空'; return; }
+        if (!window.BioCoins || !window.BioCoins.spend(COST)) {
+          statusEl.textContent = '生态币不足，需要 50';
+          return;
+        }
+        renderCoins();
+        showOne(pickOne());
+      }
+
+      function drawTen() {
+        if (!pool.length) { statusEl.textContent = '图鉴数据为空'; return; }
+        if (!window.BioCoins || !window.BioCoins.spend(COST * 10)) {
+          statusEl.textContent = '生态币不足，需要 500';
+          return;
+        }
+        renderCoins();
+        var list = [];
+        for (var i = 0; i < 10; i++) list.push(pickOne());
+        showTen(list);
+      }
+
+      btn.addEventListener('click', drawOne);
+      btn10.addEventListener('click', drawTen);
+      if (grantBtn) {
+        grantBtn.addEventListener('click', function () {
+          if (!window.BioCoins) return;
+          window.BioCoins.save(100000000);
+          renderCoins();
+          statusEl.textContent = '已充值 100,000,000 生态币';
+        });
+      }
+
+      var ratesModal = document.getElementById('ratesModal');
+      document.getElementById('ratesBtn').addEventListener('click', function () {
+        renderRates();
+        ratesModal.hidden = false;
+      });
+      document.getElementById('ratesClose').addEventListener('click', function () {
+        ratesModal.hidden = true;
+      });
+      ratesModal.addEventListener('click', function (e) {
+        if (e.target === ratesModal) ratesModal.hidden = true;
+      });
+      document.getElementById('ratesReset').addEventListener('click', function () {
+        try { localStorage.removeItem(STATS_KEY); } catch (e) { /* ignore */ }
+        renderRates();
+      });
+
+      renderCoins();
+    })();
+  </script>
+</body>
+</html>

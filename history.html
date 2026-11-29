@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 对局记录</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+    --amber: #c8862f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 24px 28px 48px;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 2.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s ease, color .15s ease;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+
+  .title { font-size: 20px; font-weight: 800; letter-spacing: 2px; }
+
+  .card {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .history-empty { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .match-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1.5px solid #e6e2d6;
+  }
+  .match-row:first-of-type { border-top: none; }
+  .match-date { flex: 1; font-size: 13px; color: var(--muted); }
+  .match-mode {
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1.5px solid #d8d4c7;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    color: var(--muted);
+  }
+  .match-total { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .match-btn {
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .14s ease, color .14s ease;
+  }
+  .match-btn:hover { background: var(--ink); color: #f4f2ec; }
+
+  .replay-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,20,15,.5);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  .replay-overlay.open { opacity: 1; pointer-events: auto; }
+  .replay-card {
+    width: min(920px, 96vw);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    padding: 28px 28px 32px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  }
+  .replay-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .replay-close:hover { background: var(--ink); color: #fbfaf6; }
+  .replay-title { margin: 0 0 4px; font-size: 20px; }
+  .replay-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .replay-rounds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .round-btn {
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .round-btn.active { background: var(--ink); color: #f4f2ec; }
+  .replay-detail img {
+    width: 100%;
+    max-height: 56vh;
+    min-height: 220px;
+    object-fit: contain;
+    display: block;
+    background: #e7e4da;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+  .replay-noimg {
+    height: 220px;
+    display: grid;
+    place-items: center;
+    background: #e7e4da;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    color: #b9b6a8;
+    font-size: 42px;
+  }
+  .replay-name { margin: 12px 0 2px; font-size: 18px; font-weight: 800; }
+  .replay-sci { margin: 0 0 8px; font-size: 13px; font-style: italic; color: var(--muted); }
+  .replay-tree svg { display: block; width: 100%; height: auto; }
+  .replay-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fbfaf6;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .replay-link:hover { opacity: .9; }
+  .svg-label-lca { font-size: 10px; font-weight: 800; letter-spacing: 2px; fill: #6f6d63; }
+  .svg-label-lane { font-size: 10.5px; font-weight: 800; letter-spacing: 1.5px; }
+  .svg-label-lane.guess { fill: #a86d20; }
+  .svg-label-lane.answer { fill: #2f6b4c; }
+  .replay-tree text { font-family: inherit; }
+  .gold { color: #c99a1f; }
+
+  @media (max-width: 700px) {
+    .app { padding: 16px 14px 28px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="profile.html">← 返回</a>
+      <div class="title">对局记录</div>
+    </header>
+
+    <section class="card" id="list"></section>
+  </div>
+
+  <div class="replay-overlay" id="replayOverlay">
+    <div class="replay-card">
+      <button class="replay-close" id="replayClose" aria-label="关闭">×</button>
+      <h2 class="replay-title" id="replayTitle"></h2>
+      <p class="replay-sub" id="replaySub"></p>
+      <div class="replay-rounds" id="replayRounds"></div>
+      <div id="replayDetail"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var HISTORY_KEY = 'bioguessr_history_v1';
+
+      var listEl = document.getElementById('list');
+      var overlay = document.getElementById('replayOverlay');
+      var titleEl = document.getElementById('replayTitle');
+      var subEl = document.getElementById('replaySub');
+      var roundsEl = document.getElementById('replayRounds');
+      var detailEl = document.getElementById('replayDetail');
+      var match = null;
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function loadHistory() {
+        try {
+          var list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+          return Array.isArray(list) ? list : [];
+        } catch (e) { return []; }
+      }
+
+      function formatDate(ts) {
+        var d = new Date(ts);
+        function p(n) { return n < 10 ? '0' + n : '' + n; }
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+               ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function wikiUrl(r) {
+        if (/[\u4e00-\u9fa5]/.test(r.name || '')) {
+          return 'https://baike.baidu.com/item/' + encodeURIComponent(r.name);
+        }
+        return 'https://www.inaturalist.org/taxa/search?q=' + encodeURIComponent(r.sci || r.name || '');
+      }
+
+      function modeOf(m) {
+        if (!m) return 'single';
+        if (m.mode === 'duo' || m.mode === 'daily' || m.mode === 'single') return m.mode;
+        return (m.left || m.right) ? 'duo' : 'single';
+      }
+
+      function modeLabel(mode) {
+        return mode === 'duo' ? '双人' : mode === 'daily' ? '每日挑战' : '单人';
+      }
+
+      function hpRatio(m) {
+        var l = m.left && typeof m.left.hp === 'number' ? m.left.hp : null;
+        var r = m.right && typeof m.right.hp === 'number' ? m.right.hp : null;
+        return (l === null || r === null) ? '' : l + ' : ' + r;
+      }
+
+      function renderList() {
+        var history = loadHistory();
+        if (!history.length) {
+          listEl.innerHTML = '<p class="history-empty">还没有完成的对局</p>';
+          return;
+        }
+        listEl.innerHTML = history.map(function (m, i) {
+          var mode = modeOf(m);
+          var summary;
+          if (mode === 'duo') {
+            var hp = hpRatio(m);
+            summary = hp
+              ? '剩余血量 ' + hp
+              : '玩家 1 ' + ((m.left && m.left.score) || 0) + ' : ' +
+                ((m.right && m.right.score) || 0) + ' 玩家 2';
+          } else {
+            summary = (m.total || 0) + ' 分';
+          }
+          return '<div class="match-row">' +
+            '<span class="match-date">' + formatDate(m.ts) + '</span>' +
+            '<span class="match-mode">' + modeLabel(mode) + '</span>' +
+            '<span class="match-total">' + summary + '</span>' +
+            '<button class="match-btn" data-i="' + i + '">复盘</button>' +
+            '</div>';
+        }).join('');
+      }
+
+      function openReplay(m) {
+        if (!m) return;
+        match = m;
+        var mode = modeOf(m);
+        titleEl.textContent = '对局复盘';
+
+        var sub = formatDate(m.ts) + ' · ' + modeLabel(mode);
+        if (mode === 'duo') {
+          var hp = hpRatio(m);
+          sub += hp
+            ? ' · 剩余血量 ' + hp
+            : ' · 玩家 1 ' + ((m.left && m.left.score) || 0) + ' : ' +
+              ((m.right && m.right.score) || 0) + ' 玩家 2';
+        } else {
+          sub += ' · 总分 ' + (m.total || 0);
+        }
+        subEl.textContent = sub;
+
+        var rounds = Array.isArray(m.rounds) ? m.rounds : [];
+        roundsEl.innerHTML = rounds.map(function (r, i) {
+          var label;
+          if (mode === 'duo') {
+            var l = typeof r.hpLeft === 'number' ? r.hpLeft : '?';
+            var rr = typeof r.hpRight === 'number' ? r.hpRight : '?';
+            label = '第 ' + (i + 1) + ' 题 · HP ' + l + ' : ' + rr;
+          } else {
+            label = '第 ' + (i + 1) + ' 题 · ' + (r.score || 0) + ' 分';
+          }
+          return '<button class="round-btn' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' +
+                 label + '</button>';
+        }).join('');
+
+        if (!rounds.length) {
+          detailEl.innerHTML = '<p class="history-empty">这局没有保存题目记录（可能是旧版本对局）。</p>';
+        } else {
+          renderRound(0);
+        }
+        overlay.classList.add('open');
+      }
+
+      function renderRound(i) {
+        try {
+          var rounds = (match && Array.isArray(match.rounds)) ? match.rounds : [];
+          var r = rounds[i];
+          if (!r) { detailEl.innerHTML = ''; return; }
+          var mode = modeOf(match);
+          var btns = roundsEl.querySelectorAll('.round-btn');
+          for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('active', k === i);
+
+          var secs = Math.round(r.elapsed || 0);
+          var time = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
+          var body;
+          if (mode === 'duo') {
+            body =
+              '<p class="replay-sub">玩家 1 ' +
+                '<strong class="' + (r.leftSpeciesHit ? 'gold' : '') + '">+' + (r.leftScore || 0) + '</strong>' +
+                ' · 玩家 2 ' +
+                '<strong class="' + (r.rightSpeciesHit ? 'gold' : '') + '">+' + (r.rightScore || 0) + '</strong>' +
+              '</p>' +
+              '<p class="replay-sub">剩余血量：' +
+                (typeof r.hpLeft === 'number' ? r.hpLeft : 0) + ' / ' +
+                (typeof r.hpRight === 'number' ? r.hpRight : 0) + '</p>';
+          } else {
+            body =
+              '<p class="replay-sub">得分 ' + (r.score || 0) + ' · 用时 ' + time + '</p>' +
+              (r.speciesHit ? '<p class="replay-sub">种名命中 +200</p>' : '');
+          }
+
+          var media = r.img
+            ? '<img src="' + escapeHtml(r.img) + '" alt="" onerror="this.style.display=\'none\'">'
+            : '<div class="replay-noimg">?</div>';
+
+          detailEl.innerHTML =
+            media +
+            '<p class="replay-name">' + escapeHtml(r.name || '') + '</p>' +
+            '<p class="replay-sci">' + escapeHtml(r.sci || '') + '</p>' +
+            body +
+            '<div class="replay-tree">' + (r.svg || '') + '</div>' +
+            '<a class="replay-link" href="' + wikiUrl(r) + '" target="_blank" rel="noopener">查看百科</a>';
+        } catch (e) {
+          detailEl.innerHTML = '<p class="history-empty">这局记录损坏，无法显示</p>';
+        }
+      }
+
+      function closeReplay() {
+        overlay.classList.remove('open');
+        match = null;
+      }
+
+      listEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.match-btn');
+        if (!btn) return;
+        var history = loadHistory();
+        openReplay(history[parseInt(btn.getAttribute('data-i'), 10) || 0]);
+      });
+
+      roundsEl.addEventListener('click', function (e) {
+        var b = e.target.closest('.round-btn');
+        if (b) renderRound(parseInt(b.getAttribute('data-i'), 10) || 0);
+      });
+
+      document.getElementById('replayClose').addEventListener('click', closeReplay);
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeReplay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeReplay();
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

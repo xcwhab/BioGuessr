@@ -1,0 +1,508 @@
+window.CODEX_DATA = {
+ "categories": [
+  {
+   "key": "animal1",
+   "label": "国家一级保护动物",
+   "slots": [
+    {
+     "name": "大熊猫",
+     "sci": "Ailuropoda melanoleuca",
+     "img": "assets/images/a1_ailuropoda_melanoleuca__pool1.jpg",
+     "credit": "cc0"
+    },
+    {
+     "name": "川金丝猴",
+     "sci": "Rhinopithecus roxellana",
+     "img": "assets/images/a1_rhinopithecus_roxellana__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "滇金丝猴",
+     "sci": "Rhinopithecus bieti",
+     "img": "assets/images/a1_rhinopithecus_bieti__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "虎",
+     "sci": "Panthera tigris",
+     "img": "assets/images/tiger__cand1.jpg",
+     "credit": "Morten Ross · CC BY"
+    },
+    {
+     "name": "雪豹",
+     "sci": "Panthera uncia",
+     "img": "assets/images/a1_panthera_uncia__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "金钱豹",
+     "sci": "Panthera pardus",
+     "img": "assets/images/a1_panthera_pardus__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "云豹",
+     "sci": "Neofelis nebulosa",
+     "img": "assets/images/a1_neofelis_nebulosa__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "亚洲象",
+     "sci": "Elephas maximus",
+     "img": "assets/images/a1_elephas_maximus__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "藏羚",
+     "sci": "Pantholops hodgsonii",
+     "img": "assets/images/a1_pantholops_hodgsonii__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "朱鹮",
+     "sci": "Nipponia nippon",
+     "img": "assets/images/a1_nipponia_nippon__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "丹顶鹤",
+     "sci": "Grus japonensis",
+     "img": "assets/images/a1_grus_japonensis__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "黑颈鹤",
+     "sci": "Grus nigricollis",
+     "img": "assets/images/a1_grus_nigricollis__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "绿孔雀",
+     "sci": "Pavo muticus",
+     "img": "assets/images/a1_pavo_muticus__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "褐马鸡",
+     "sci": "Crossoptilon mantchuricum",
+     "img": "assets/images/a1_crossoptilon_mantchuricum__pool1.jpg",
+     "credit": "cc0"
+    },
+    {
+     "name": "中华秋沙鸭",
+     "sci": "Mergus squamatus",
+     "img": "assets/images/a1_mergus_squamatus__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "扬子鳄",
+     "sci": "Alligator sinensis",
+     "img": "assets/images/a1_alligator_sinensis__pool1.jpg",
+     "credit": "cc0"
+    },
+    {
+     "name": "中华鲟",
+     "sci": "Acipenser sinensis",
+     "img": "assets/images/a1_acipenser_sinensis__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "长江江豚",
+     "sci": "Neophocaena asiaeorientalis",
+     "img": "assets/images/a1_neophocaena_asiaeorientalis__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "穿山甲",
+     "sci": "Manis pentadactyla",
+     "img": "assets/images/a1_manis_pentadactyla__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "金斑喙凤蝶",
+     "sci": "Teinopalpus aureus",
+     "img": "assets/images/a1_teinopalpus_aureus__pool1.jpg",
+     "credit": "cc0"
+    }
+   ]
+  },
+  {
+   "key": "animal2",
+   "label": "国家二级保护动物",
+   "slots": [
+    {
+     "name": "猞猁",
+     "sci": "Lynx lynx",
+     "img": "assets/images/lynx_lynx__codex1.jpg",
+     "credit": "ayden · CC BY"
+    },
+    {
+     "name": "灰鹤",
+     "sci": "Grus grus",
+     "img": "assets/images/grus_grus__codex1.jpg",
+     "credit": "מינוזיג - MinoZig · CC BY-SA"
+    },
+    {
+     "name": "鸳鸯",
+     "sci": "Aix galericulata",
+     "img": "assets/images/aix_galericulata__codex1.jpg",
+     "credit": "Alexis Lours · CC BY"
+    },
+    {
+     "name": "白琵鹭",
+     "sci": "Platalea leucorodia",
+     "img": "assets/images/platalea_leucorodia__codex1.jpg",
+     "credit": "Paolo Zucca · CC BY"
+    },
+    {
+     "name": "大天鹅",
+     "sci": "Cygnus cygnus",
+     "img": "assets/images/cygnus_cygnus__codex1.jpg",
+     "credit": "Austin 0201 · CC BY"
+    },
+    {
+     "name": "棕熊",
+     "sci": "Ursus arctos",
+     "img": "assets/images/ursus_arctos__codex1.jpg",
+     "credit": "Nathan Ruser · CC BY"
+    },
+    {
+     "name": "水獭",
+     "sci": "Lutra lutra",
+     "img": "assets/images/lutra_lutra__codex1.jpg",
+     "credit": "Diego González Dopico · CC BY"
+    },
+    {
+     "name": "猕猴",
+     "sci": "Macaca mulatta",
+     "img": "assets/images/macaca_mulatta__codex1.jpg",
+     "credit": "Donald Hobern · CC BY"
+    },
+    {
+     "name": "兔狲",
+     "sci": "Otocolobus manul",
+     "img": "assets/images/otocolobus_manul__codex1.jpg",
+     "credit": "Sara Navarro · CC BY"
+    },
+    {
+     "name": "小熊猫",
+     "sci": "Ailurus fulgens",
+     "img": "assets/images/ailurus_fulgens__codex1.jpg",
+     "credit": "S.Brickman · CC BY-SA"
+    },
+    {
+     "name": "虎纹蛙",
+     "sci": "Hoplobatrachus rugulosus",
+     "img": "assets/images/hoplobatrachus_rugulosus__codex1.jpg",
+     "credit": "Cheryl Stinchcomb · CC BY"
+    },
+    {
+     "name": "白鹇",
+     "sci": "Lophura nycthemera",
+     "img": "assets/images/lophura_nycthemera__codex1.jpg",
+     "credit": "Cheryl Stinchcomb · CC BY"
+    },
+    {
+     "name": "豹猫",
+     "sci": "Prionailurus bengalensis",
+     "img": "assets/images/prionailurus_bengalensis__codex1.jpg",
+     "credit": "Utain Pummarin · CC BY"
+    },
+    {
+     "name": "黄喉貂",
+     "sci": "Martes flavigula",
+     "img": "assets/images/martes_flavigula__codex1.jpg",
+     "credit": "Pramod CL · CC BY"
+    },
+    {
+     "name": "豺",
+     "sci": "Cuon alpinus",
+     "img": "assets/images/cuon_alpinus__codex1.jpg",
+     "credit": "Ramesh Shenai · CC BY"
+    },
+    {
+     "name": "黑熊",
+     "sci": "Ursus thibetanus",
+     "img": "assets/images/ursus_thibetanus__codex1.jpg",
+     "credit": "Dr. Raju Kasambe · CC BY-SA"
+    },
+    {
+     "name": "岩羊",
+     "sci": "Pseudois nayaur",
+     "img": "assets/images/pseudois_nayaur__codex1.jpg",
+     "credit": "Biray Pinar · CC BY"
+    },
+    {
+     "name": "藏酋猴",
+     "sci": "Macaca thibetana",
+     "img": "assets/images/macaca_thibetana__codex1.jpg",
+     "credit": "Sheelagh Halsey · CC BY"
+    },
+    {
+     "name": "白冠长尾雉",
+     "sci": "Syrmaticus reevesii",
+     "img": "assets/images/syrmaticus_reevesii__codex1.jpg",
+     "credit": "Jon Sullivan · CC BY"
+    },
+    {
+     "name": "金猫",
+     "sci": "Catopuma temminckii",
+     "img": "assets/images/catopuma_temminckii__codex1.jpg",
+     "credit": "Karen Stout · CC BY-SA"
+    }
+   ]
+  },
+  {
+   "key": "plant1",
+   "label": "国家一级保护植物",
+   "slots": [
+    {
+     "name": "银杏",
+     "sci": "Ginkgo biloba",
+     "img": "assets/images/ginkgo__cand1.jpg",
+     "credit": "Summit Metro Parks · CC BY"
+    },
+    {
+     "name": "水杉",
+     "sci": "Metasequoia glyptostroboides",
+     "img": "assets/images/p1_metasequoia_glyptostroboides__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "珙桐",
+     "sci": "Davidia involucrata",
+     "img": "assets/images/p1_davidia_involucrata__pool1.jpg",
+     "credit": "cc0"
+    },
+    {
+     "name": "苏铁",
+     "sci": "Cycas revoluta",
+     "img": "assets/images/p1_cycas_revoluta__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "台湾杉",
+     "sci": "Taiwania cryptomerioides",
+     "img": "assets/images/p1_taiwania_cryptomerioides__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "伯乐树",
+     "sci": "Bretschneidera sinensis",
+     "img": "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
+     "credit": "cc0"
+    },
+    {
+     "name": "红豆杉",
+     "sci": "Taxus chinensis",
+     "img": "assets/images/p1_taxus_chinensis__codex1.jpg",
+     "credit": "Matt Benjamin · CC BY"
+    },
+    {
+     "name": "水松",
+     "sci": "Glyptostrobus pensilis",
+     "img": "assets/images/p1_glyptostrobus_pensilis__codex1.jpg",
+     "credit": "Andrew Conboy · CC BY"
+    },
+    {
+     "name": "人参",
+     "sci": "Panax ginseng",
+     "img": "assets/images/p1_panax_ginseng__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "普陀鹅耳枥",
+     "sci": "Carpinus putoensis",
+     "img": "assets/images/p1_carpinus_putoensis__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "望天树",
+     "sci": "Parashorea chinensis",
+     "img": "assets/images/p1_parashorea_chinensis__codex1.jpg",
+     "credit": "Jiao Sun (孙娇) · CC BY"
+    },
+    {
+     "name": "金花茶",
+     "sci": "Camellia nitidissima",
+     "img": "",
+     "credit": ""
+    },
+    {
+     "name": "银杉",
+     "sci": "Cathaya argyrophylla",
+     "img": "assets/images/p1_cathaya_argyrophylla__pool1.jpg",
+     "credit": "cc-by"
+    },
+    {
+     "name": "杏黄兜兰",
+     "sci": "Paphiopedilum armeniacum",
+     "img": "assets/images/p1_paphiopedilum_armeniacum__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "天目铁木",
+     "sci": "Ostrya rehderiana",
+     "img": "assets/images/p1_ostrya_rehderiana__codex1.jpg",
+     "credit": "王天明 · CC BY"
+    },
+    {
+     "name": "巨柏",
+     "sci": "Cupressus gigantea",
+     "img": "assets/images/p1_cupressus_gigantea__pool1.jpg",
+     "credit": "cc-by-sa"
+    },
+    {
+     "name": "华盖木",
+     "sci": "Magnolia sinica",
+     "img": "assets/images/p1_manglietiastrum_sinicum__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "百山祖冷杉",
+     "sci": "Abies beshanzuensis",
+     "img": "",
+     "credit": ""
+    },
+    {
+     "name": "崖柏",
+     "sci": "Thuja sutchuenensis",
+     "img": "",
+     "credit": ""
+    },
+    {
+     "name": "荷叶铁线蕨",
+     "sci": "Adiantum reniforme",
+     "img": "assets/images/p1_adiantum_reniforme__pool1.jpg",
+     "credit": "cc-by"
+    }
+   ]
+  },
+  {
+   "key": "plant2",
+   "label": "国家二级保护植物",
+   "slots": [
+    {
+     "name": "樟",
+     "sci": "Cinnamomum camphora",
+     "img": "assets/images/cinnamomum_camphora__codex1.jpg",
+     "credit": "Greg Tasney · CC BY-SA"
+    },
+    {
+     "name": "莲",
+     "sci": "Nelumbo nucifera",
+     "img": "assets/images/nelumbo_nucifera__codex1.jpg",
+     "credit": "Surabhi Srivastava · CC BY"
+    },
+    {
+     "name": "连香树",
+     "sci": "Cercidiphyllum japonicum",
+     "img": "assets/images/cercidiphyllum_japonicum__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "桫椤",
+     "sci": "Alsophila spinulosa",
+     "img": "assets/images/alsophila_spinulosa__codex1.jpg",
+     "credit": "黃美滿 · CC BY"
+    },
+    {
+     "name": "水蕨",
+     "sci": "Ceratopteris thalictroides",
+     "img": "assets/images/ceratopteris_thalictroides__codex1.jpg",
+     "credit": "Татьяна Максимова · CC BY"
+    },
+    {
+     "name": "红椿",
+     "sci": "Toona ciliata",
+     "img": "assets/images/toona_ciliata__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "铁杉",
+     "sci": "Tsuga chinensis",
+     "img": "assets/images/tsuga_chinensis__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "土沉香",
+     "sci": "Aquilaria sinensis",
+     "img": "assets/images/aquilaria_sinensis__codex1.jpg",
+     "credit": "阿橋 HQ · CC BY-SA"
+    },
+    {
+     "name": "金毛狗",
+     "sci": "Cibotium barometz",
+     "img": "assets/images/cibotium_barometz__codex1.jpg",
+     "credit": "Jacy Chen · CC BY"
+    },
+    {
+     "name": "鹅掌楸",
+     "sci": "Liriodendron chinense",
+     "img": "assets/images/liriodendron_chinense__codex1.jpg",
+     "credit": "Kenpei · CC BY-SA"
+    },
+    {
+     "name": "杜仲",
+     "sci": "Eucommia ulmoides",
+     "img": "assets/images/eucommia_ulmoides__codex1.jpg",
+     "credit": "Kristine Paulus · CC BY"
+    },
+    {
+     "name": "伯乐树",
+     "sci": "Bretschneidera sinensis",
+     "img": "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "金钱松",
+     "sci": "Pseudolarix amabilis",
+     "img": "assets/images/pseudolarix_amabilis__codex1.jpg",
+     "credit": "Krzysztof Ziarnek, Kenraiz · CC BY-SA"
+    },
+    {
+     "name": "降香",
+     "sci": "Dalbergia odorifera",
+     "img": "assets/images/dalbergia_odorifera__codex1.jpg",
+     "credit": "Trilius Ngian · CC BY"
+    },
+    {
+     "name": "夏蜡梅",
+     "sci": "Calycanthus chinensis",
+     "img": "assets/images/calycanthus_chinensis__codex1.jpg",
+     "credit": "Leonora Enking · CC BY-SA"
+    },
+    {
+     "name": "凹叶厚朴",
+     "sci": "Magnolia officinalis",
+     "img": "assets/images/magnolia_officinalis__codex1.jpg",
+     "credit": "Wendy Cutler · CC BY"
+    },
+    {
+     "name": "观光木",
+     "sci": "Michelia odora",
+     "img": "assets/images/michelia_odora__codex1.jpg",
+     "credit": "Yj · CC BY"
+    },
+    {
+     "name": "水青树",
+     "sci": "Tetracentron sinense",
+     "img": "assets/images/tetracentron_sinense__codex1.jpg",
+     "credit": "CC0"
+    },
+    {
+     "name": "黄杉",
+     "sci": "Pseudotsuga sinensis",
+     "img": "assets/images/pseudotsuga_sinensis__codex1.jpg",
+     "credit": "Themodoccypress · CC BY-SA"
+    },
+    {
+     "name": "麦吊云杉",
+     "sci": "Picea brachytyla",
+     "img": "assets/images/picea_brachytyla__codex1.jpg",
+     "credit": "Syrio · CC BY-SA"
+    }
+   ]
+  }
+ ]
+};

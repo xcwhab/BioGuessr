@@ -1,0 +1,180 @@
+# BioGuessr（生物版图寻）
+
+看物种照片，猜它的分类；按玩家猜测与正确答案的最近公共祖先（LCA）计分。
+
+纯静态页面，无后端；用户、积分、生态币、图鉴碎片、装备都存在浏览器 localStorage。
+
+## 快速开始
+
+直接用浏览器打开 `index.html` 即可。如果浏览器限制本地文件，也可以起一个静态服务器：
+
+```bash
+python -m http.server 8000
+# 然后访问 http://localhost:8000
+```
+
+## 目录
+
+```
+index.html          主菜单
+guess.html          单人 / 每日挑战 / 通用答题页
+duo.html            双人同屏（血量、结算树、大图）
+gacha.html          抽卡（生态币、整卡金光）
+codex.html          图鉴（等级、边框、解锁进度）
+profile.html        个人中心（积分、生态币、签到、装备）
+history.html        对局复盘
+export.html         导出动态新增的属
+grant.html          测试用：一键发放 1 亿生态币
+
+data/
+  tree.js           游戏用分类树 + 物种（构建产物）
+  species.json      题库物种列表
+  taxonomy.json     界→属 backbone
+  taxonomy_cache.json  爬 backbone 的断点缓存（可删）
+  codex.js          图鉴数据
+  codex_species.json 图鉴物种源列表
+  coins.js          生态币 / 签到
+  collection.js     碎片 / 等级
+  gacha_rates.js    抽卡概率表（可扩展等级）
+  tree_ext.js       动态加载空科的属
+
+assets/images/      题库图片 + manifest.json
+assets/codex/       图鉴兜底小图 + manifest.json
+
+tools/              数据构建脚本（见下）
+```
+
+## 题库流水线
+
+### 推荐入口：download_plus.py
+
+按“属”批量建库，避免逐物种查询；下载完成后自动增量建树。
+
+```bash
+# 随机挑 3 个属，每属最多 2 个种，每种 2 张图
+python tools/download_plus.py --random-genera 3 --per-genus 2
+
+# 指定属
+python tools/download_plus.py --genera "Lutra,Martes,Meles"
+
+# 从文件读属名（每行一个）
+python tools/download_plus.py --genera-file genera.txt
+
+# 只预览，不下载不写文件
+python tools/download_plus.py --genera "Lutra" --dry-run
+```
+
+也可以双击 `download_plus.bat`（默认随机 3 个属、每属 2 种）。
+
+它会做这些事：
+
+1. 解析属名（优先用 `taxonomy.json` 里的属 id，没有再查 iNat）
+2. 一次 `/taxa?parent_id=<属>` 拿到该属全部物种
+3. 按观测数从高到低选前 `--per-genus` 个
+4. 只保留 CC0 / CC BY / CC BY-SA 图片
+5. 并发下载图片（默认 4 线程）
+6. 每成功一个物种就原子写入：
+   - `data/species.json`
+   - `assets/images/manifest.json`
+   - `data/species_candidates.json`（进度）
+7. 结束后自动增量建树，写入 `data/tree.js`
+
+### 参数
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `--genera` | – | 逗号分隔的属名 |
+| `--genera-file` | – | 每行一个属名的文件 |
+| `--random-genera` | 0 | 随机选 N 个属 |
+| `--per-genus` | 2 | 每个属取几个种 |
+| `--min-obs` | 30 | 物种最低观测数 |
+| `--count` | 2 | 每个物种下载几张图 |
+| `--size` | medium | large / medium / small |
+| `--workers` | 4 | 图片并发下载数 |
+| `--rate` | 1.5 | API 每秒请求数 |
+| `--limit` | 0 | 本次最多新增几个物种（0 = 不限） |
+| `--dry-run` | – | 只预览 |
+| `--retry-failed` | – | 重试之前失败的物种 |
+| `--no-build` | – | 不自动建树 |
+
+### 断点续跑
+
+进度记录在 `data/species_candidates.json`：
+
+- `done`：已成功，后续跳过
+- `failed`：无授权图 / 下载失败，默认跳过；加 `--retry-failed` 重试
+
+中断后直接重新运行同一条命令即可。
+
+### 建树是增量的
+
+`build_tree.py` 默认读取现有 `data/tree.js`：
+
+- 已有物种直接保留，不再查询
+- 新物种的属已在树里 → 0 次 API 调用
+- 属不在树里 → 只查一次该属的祖先链
+
+只有需要从 backbone 完全重建时才用：
+
+```bash
+python tools/build_tree.py --full
+```
+
+## 其他工具
+
+| 脚本 | 用途 |
+|---|---|
+| `tools/fetch_pool.py` | 给“已有物种”补图（如保护物种补到 3 张） |
+| `tools/build_tree.py` | 增量建树；`--full` 全量重建 |
+| `tools/build_taxonomy.py` | 重建界→属 backbone（很慢，通常不需要） |
+| `tools/fetch_codex.py` | 下载图鉴图片 |
+| `tools/build_codex.py` | 从图鉴 manifest 生成 `data/codex.js` |
+| `tools/sync_tree_images.py` | 只更新图片路径，不重建树 |
+| `tools/upgrade_codex_images.py` | 把图鉴卡面换成题库高清图 |
+| `tools/merge_tree_ext.py` | 把 `export.html` 导出的动态属并进正式树 |
+
+## 常用任务
+
+**加新物种**
+
+```bash
+python tools/download_plus.py --genera "Lutra" --per-genus 2
+```
+
+**给已有物种补图**
+
+```bash
+python tools/fetch_pool.py --count 3 --size medium
+```
+
+**只更新图片路径（不重建树）**
+
+```bash
+python tools/sync_tree_images.py
+```
+
+**图鉴换高清图**
+
+```bash
+python tools/upgrade_codex_images.py
+```
+
+## 抽卡概率
+
+概率表在 `data/gacha_rates.js`，抽卡页右上角「概率表 / 抽卡记录」可查看实时统计。
+
+| 结果 | 等级 | 概率 |
+|---|---|---|
+| 整卡 | 一级保护 | 0.35% |
+| 整卡 | 二级保护 | 0.65% |
+| 碎片 | 一级保护 | 34.65% |
+| 碎片 | 二级保护 | 64.35% |
+
+抽卡次数与各等级命中数记录在 `bioguessr_gacha_stats_v1`，可在弹窗里重置。
+
+## 注意
+
+- 图片只用 **CC0 / CC BY / CC BY-SA**；脚本会自动过滤
+- `data/taxonomy_cache.json` 约 3.7MB，只是 backbone 的断点缓存；不打算重建 backbone 时可以删
+- 大批量下载前建议先 `--dry-run` 看选题
+- 改动数据前可先备份 `data/` 和 `assets/`

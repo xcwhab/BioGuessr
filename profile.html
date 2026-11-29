@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 个人中心</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 32px 56px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #f4f2ec;
+    display: grid;
+    place-items: center;
+  }
+  .brand-mark svg { width: 20px; height: 20px; }
+
+  .brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ---------- 页头 ---------- */
+  .page-head { margin-bottom: 24px; }
+
+  .page-head h1 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.15;
+  }
+
+  /* ---------- 卡片 ---------- */
+  .card {
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: 0 2px 0 rgba(20,20,15,.04);
+  }
+
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .card.narrow h2 { margin-bottom: 22px; }
+
+  .card.narrow {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ---------- 登录态 :: 未登录 ---------- */
+  .login-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 4px auto 20px;
+    border-radius: 50%;
+    border: 2px dashed #b9b6a9;
+    display: grid;
+    place-items: center;
+    color: #a9a698;
+    background: #fff;
+  }
+  .login-avatar svg { width: 36px; height: 36px; }
+
+  .field { margin-bottom: 16px; text-align: left; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    transition: box-shadow .15s ease, border-color .15s ease;
+  }
+  .field input::placeholder { color: #a9a698; }
+  .field input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(58,125,92,.20);
+    border-color: var(--accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border: 2.5px solid var(--line);
+    border-radius: 11px;
+    background: var(--ink);
+    color: #fbfaf6;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .14s ease, box-shadow .14s ease, background .14s ease, color .14s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(20,20,15,.18); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .btn.block { display: flex; width: 100%; }
+
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn.ghost:hover { background: var(--ink); color: #fbfaf6; }
+
+  .hint {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .hint.error { color: #b3453f; font-weight: 700; }
+
+  /* ---------- 登录态 :: 已登录 ---------- */
+  .profile-avatar {
+    width: 84px;
+    height: 84px;
+    margin: 2px auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .profile-card { text-align: center; }
+
+  .profile-name {
+    margin: 0 0 4px;
+    font-size: 23px;
+    font-weight: 800;
+    word-break: break-all;
+    line-height: 1.25;
+  }
+
+  .profile-tag {
+    margin: 0 0 22px;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+
+  .score-box {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .score-box .label {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+  }
+  .score-box strong {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .score-row { display: flex; gap: 10px; margin-bottom: 18px; }
+  .score-row .score-box { flex: 1; margin-bottom: 0; padding: 16px 18px; min-width: 0; }
+  .score-row .score-box strong { flex: 1; min-width: 0; text-align: right; font-size: 26px; }
+  .score-row .score-box .label { flex: none; white-space: nowrap; font-size: 12.5px; letter-spacing: 0.5px; }
+
+  .profile-actions { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ---------- 卡牌仓库 ---------- */
+  .warehouse-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .warehouse-head h2 { margin: 0; }
+  .warehouse-count {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .warehouse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .slot {
+    aspect-ratio: 3 / 4;
+    border: 2px dashed #c9c6b9;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: #c2bfb2;
+    background: #fff;
+    font-size: 24px;
+    font-weight: 300;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .slot:hover { border-color: var(--ink); color: var(--ink); background: #fffdf8; }
+
+  .slot.filled {
+    border-style: solid;
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .slot.filled img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot.filled .slot-name {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 4px 3px;
+    background: rgba(0, 0, 0, .62);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slot.filled .slot-lv {
+    position: absolute; top: 4px; right: 4px;
+    padding: 1px 4px;
+    border-radius: 999px;
+    background: #c99a1f;
+    color: #16160f;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .slot.tier1 { border-color: #3f6fb5; box-shadow: 0 0 12px rgba(63, 111, 181, .55); }
+  .slot.tier2 { border-color: #3a7d5c; box-shadow: 0 0 10px rgba(58, 125, 92, .45); }
+
+  .equip-bonus {
+    margin: 12px 0 0;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .equip-bonus strong { color: #c99a1f; font-size: 16px; }
+
+  .picker {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(10, 10, 8, .72);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+  }
+  .picker[hidden] { display: none; }
+  .picker-panel {
+    width: min(680px, 100%);
+    max-height: 84vh;
+    overflow: auto;
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .picker-head h2 { margin: 0; font-size: 16px; }
+  .picker-right { display: flex; align-items: center; gap: 10px; }
+  .picker-sort { display: flex; gap: 4px; }
+  .sort-btn {
+    border: 1.5px solid #d8d4c7;
+    background: #fff;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sort-btn.active { background: var(--ink); color: #f4f2ec; border-color: var(--ink); }
+  .picker-close { border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  .picker-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .pick-card {
+    position: relative;
+    border: 2px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .pick-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+  .pick-card .pick-name {
+    display: block;
+    padding: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pick-card .pick-lv {
+    position: absolute; top: 4px; right: 4px;
+    padding: 1px 4px;
+    border-radius: 999px;
+    background: #c99a1f;
+    color: #16160f;
+    font-size: 9px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pick-card.tier1 { border-color: #3f6fb5; }
+  .pick-card.tier2 { border-color: #3a7d5c; }
+
+  .warehouse-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 16px 6px;
+  }
+  .warehouse-empty .face { color: #a9a698; line-height: 1; }
+  .warehouse-empty .face svg { width: 30px; height: 30px; display: block; }
+  .warehouse-empty p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* ---------- 对局记录 ---------- */
+  .history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .history-head h2 { margin: 0; }
+  .history-empty { margin: 0; font-size: 14px; color: var(--muted); }
+  .match-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1.5px solid #e6e2d6;
+  }
+  .match-row:first-of-type { border-top: none; }
+  .match-date { flex: 1; font-size: 13px; color: var(--muted); }
+  .match-total { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .match-btn {
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .14s ease, color .14s ease;
+  }
+  .match-btn:hover { background: var(--ink); color: #f4f2ec; }
+
+  /* ---------- 复盘弹层 ---------- */
+  .replay-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20,20,15,.5);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  .replay-overlay.open { opacity: 1; pointer-events: auto; }
+  .replay-card {
+    width: min(720px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #fbfaf6;
+    border: 2.5px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 24px 28px;
+    position: relative;
+    box-shadow: 0 24px 60px rgba(0,0,0,.25);
+  }
+  .replay-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .replay-close:hover { background: var(--ink); color: #fbfaf6; }
+  .replay-title { margin: 0 0 4px; font-size: 20px; }
+  .replay-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+  .replay-rounds { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .round-btn {
+    border: 2px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .round-btn.active { background: var(--ink); color: #f4f2ec; }
+  .replay-detail img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+    background: #e7e4da;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+  }
+  .replay-name { margin: 12px 0 2px; font-size: 18px; font-weight: 800; }
+  .replay-sci { margin: 0 0 8px; font-size: 13px; font-style: italic; color: var(--muted); }
+  .replay-tree svg { display: block; width: 100%; height: auto; }
+  .replay-link {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 16px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: var(--ink);
+    color: #fbfaf6;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .replay-link:hover { opacity: .9; }
+  .svg-label-lca { font-size: 10px; font-weight: 800; letter-spacing: 2px; fill: #6f6d63; }
+  .svg-label-lane { font-size: 10.5px; font-weight: 800; letter-spacing: 1.5px; }
+  .svg-label-lane.guess { fill: #a86d20; }
+  .svg-label-lane.answer { fill: #2f6b4c; }
+  .replay-tree text { font-family: inherit; }
+
+  /* ---------- 提示条 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 42px;
+    transform: translate(-50%, 18px);
+    background: var(--ink);
+    color: #f4f2ec;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+    z-index: 100;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .profile-card { text-align: left; }
+    .profile-avatar { margin-left: 0; }
+  }
+
+  @media (max-width: 760px) {
+    .app { padding: 20px 18px 40px; }
+    .topbar { margin-bottom: 30px; }
+    .page-head h1 { font-size: 28px; }
+    .layout { grid-template-columns: 1fr; }
+    .card { padding: 22px 20px; }
+    .profile-card { text-align: left; }
+    .profile-avatar { margin-left: 0; }
+    .warehouse-grid { grid-template-columns: repeat(2, 1fr); }
+    .brand { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="BioGuessr 主菜单">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19c0-8 6-13 14-13 0 8-5 14-13 14"/>
+            <path d="M5 19c3-3 6-4 9-4"/>
+          </svg>
+        </span>
+        <span>BioGuessr<small>看图猜物种</small></span>
+      </a>
+    </header>
+
+    <main>
+      <div class="page-head">
+        <h1>个人中心</h1>
+      </div>
+
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div class="replay-overlay" id="replayOverlay">
+    <div class="replay-card">
+      <button class="replay-close" id="replayClose" aria-label="关闭">×</button>
+      <h2 class="replay-title" id="replayTitle"></h2>
+      <p class="replay-sub" id="replaySub"></p>
+      <div class="replay-rounds" id="replayRounds"></div>
+      <div id="replayDetail"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/collection.js"></script>
+  <script src="data/codex.js"></script>
+  <script src="data/coins.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bioguessr_user_v1';
+      var INITIAL_SCORE = 1000;
+      var PALETTE = ['#3a7d5c', '#b06a3b', '#5b6fb0', '#8a5ca8', '#a8455e', '#3f8a8a'];
+      var CARD_SLOTS = 4;
+      var EQUIP_KEY = 'bioguessr_equipped_v1';
+      var pickerSort = 'level';
+
+      var CARD_MAP = (function () {
+        var map = {};
+        var cats = (window.CODEX_DATA && window.CODEX_DATA.categories) || [];
+        cats.forEach(function (cat) {
+          var tier = (cat.key === 'animal1' || cat.key === 'plant1') ? 1 : 2;
+          (cat.slots || []).forEach(function (slot) {
+            if (!slot || !slot.name || !slot.img) return;
+            var key = (slot.sci || '').toLowerCase();
+            if (!key) return;
+            map[key] = { key: key, name: slot.name, img: slot.img, tier: tier };
+          });
+        });
+        return map;
+      })();
+
+      function loadEquipped() {
+        try {
+          var arr = JSON.parse(localStorage.getItem(EQUIP_KEY) || '[]');
+          if (!Array.isArray(arr)) return [];
+          return arr.filter(function (k) { return CARD_MAP[k]; }).slice(0, CARD_SLOTS);
+        } catch (e) { return []; }
+      }
+
+      function saveEquipped(arr) {
+        try {
+          localStorage.setItem(EQUIP_KEY, JSON.stringify(arr.slice(0, CARD_SLOTS)));
+        } catch (e) { /* ignore */ }
+      }
+
+      function numberSize(n) {
+        var len = String(n == null ? 0 : n).length;
+        return len <= 4 ? 26 : len <= 6 ? 22 : len <= 8 ? 18 : 15;
+      }
+
+      var user = null; // { name, score }
+
+      var view = document.getElementById('view');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      var replayOverlay = document.getElementById('replayOverlay');
+      var replayTitle = document.getElementById('replayTitle');
+      var replaySub = document.getElementById('replaySub');
+      var replayRounds = document.getElementById('replayRounds');
+      var replayDetail = document.getElementById('replayDetail');
+
+      /* ---------- 工具 ---------- */
+      function loadUser() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.name !== 'string') return null;
+          return {
+            name: parsed.name,
+            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveUser() {
+        try {
+          if (user) localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch (e) { /* 忽略存储失败（如隐私模式） */ }
+      }
+
+      function colorFor(name) {
+        var h = 0;
+        for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+        return PALETTE[h % PALETTE.length];
+      }
+
+      function initialOf(name) {
+        var chars = Array.from(name.trim());
+        return chars.length ? chars[0].toUpperCase() : '?';
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* ---------- 对局记录 / 复盘 ---------- */
+      var replayMatch = null;
+
+      function loadHistory() {
+        try {
+          var list = JSON.parse(localStorage.getItem('bioguessr_history_v1') || '[]');
+          return Array.isArray(list) ? list : [];
+        } catch (e) { return []; }
+      }
+
+      function formatDate(ts) {
+        var d = new Date(ts);
+        function p(n) { return n < 10 ? '0' + n : '' + n; }
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+               ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function wikiUrl(r) {
+        if (/[\u4e00-\u9fa5]/.test(r.name || '')) {
+          return 'https://baike.baidu.com/item/' + encodeURIComponent(r.name);
+        }
+        return 'https://www.inaturalist.org/taxa/search?q=' + encodeURIComponent(r.sci || r.name || '');
+      }
+
+      function openReplay(match) {
+        if (!match) return;
+        replayMatch = match;
+        replayTitle.textContent = '对局复盘';
+        replaySub.textContent = formatDate(match.ts) + ' · 总分 ' + (match.total || 0);
+        replayRounds.innerHTML = (match.rounds || []).map(function (r, i) {
+          return '<button class="round-btn' + (i === 0 ? ' active' : '') + '" data-i="' + i + '">' +
+                 '第 ' + (i + 1) + ' 题 · ' + (r.score || 0) + ' 分</button>';
+        }).join('');
+        renderReplayRound(0);
+        replayOverlay.classList.add('open');
+      }
+
+      function renderReplayRound(i) {
+        var rounds = (replayMatch && replayMatch.rounds) || [];
+        var r = rounds[i];
+        if (!r) { replayDetail.innerHTML = ''; return; }
+        var btns = replayRounds.querySelectorAll('.round-btn');
+        for (var k = 0; k < btns.length; k++) btns[k].classList.toggle('active', k === i);
+        var secs = Math.round(r.elapsed || 0);
+        var time = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
+        replayDetail.innerHTML =
+          '<img src="' + escapeHtml(r.img || '') + '" alt="">' +
+          '<p class="replay-name">' + escapeHtml(r.name || '') + '</p>' +
+          '<p class="replay-sci">' + escapeHtml(r.sci || '') + '</p>' +
+          '<p class="replay-sub">得分 ' + (r.score || 0) + ' · 用时 ' + time + '</p>' +
+          (r.speciesHit ? '<p class="replay-sub">种名命中 +200</p>' : '') +
+          '<div class="replay-tree">' + (r.svg || '') + '</div>' +
+          '<a class="replay-link" href="' + wikiUrl(r) + '" target="_blank" rel="noopener">查看百科</a>';
+      }
+
+      function closeReplay() {
+        replayOverlay.classList.remove('open');
+        replayMatch = null;
+      }
+
+      replayRounds.addEventListener('click', function (e) {
+        var b = e.target.closest('.round-btn');
+        if (b) renderReplayRound(parseInt(b.getAttribute('data-i'), 10) || 0);
+      });
+      document.getElementById('replayClose').addEventListener('click', closeReplay);
+      replayOverlay.addEventListener('click', function (e) {
+        if (e.target === replayOverlay) closeReplay();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && replayOverlay.classList.contains('open')) closeReplay();
+      });
+
+      /* ---------- 渲染 :: 未登录 ---------- */
+      function renderLoggedOut() {
+        view.innerHTML =
+          '<section class="card narrow">' +
+            '<div class="login-avatar">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+                '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5S19.5 17 19.5 21"/>' +
+              '</svg>' +
+            '</div>' +
+            '<h2>登录以保存积分</h2>' +
+            '<div class="field">' +
+              '<label for="loginName">昵称</label>' +
+              '<input id="loginName" type="text" maxlength="16" placeholder="输入你的昵称，如「夜行观察员」" autocomplete="nickname">' +
+            '</div>' +
+            '<p class="hint error" id="loginError" style="display:none"></p>' +
+            '<button class="btn block" id="loginBtn">登录</button>' +
+          '</section>';
+
+        var loginBtn = document.getElementById('loginBtn');
+        var loginName = document.getElementById('loginName');
+        var loginError = document.getElementById('loginError');
+
+        function tryLogin() {
+          var name = loginName.value.trim();
+          if (!name) {
+            loginError.textContent = '请输入昵称';
+            loginError.style.display = 'block';
+            loginName.focus();
+            return;
+          }
+          user = { name: name, score: INITIAL_SCORE };
+          saveUser();
+          render();
+          toast('登录成功，欢迎 ' + name + '！');
+        }
+
+        loginBtn.addEventListener('click', tryLogin);
+        loginName.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') tryLogin();
+        });
+        loginName.addEventListener('input', function () {
+          loginError.style.display = 'none';
+        });
+        setTimeout(function () { loginName.focus(); }, 60);
+      }
+
+      /* ---------- 渲染 :: 已登录 ---------- */
+      function renderLoggedIn() {
+        var equipped = loadEquipped();
+        var slots = '';
+        for (var i = 0; i < CARD_SLOTS; i++) {
+          var key = equipped[i] || '';
+          var card = key ? CARD_MAP[key] : null;
+          if (card) {
+            var lv = window.BioCollection ? window.BioCollection.level(key) : 0;
+            var ov = window.BioCollection ? window.BioCollection.overflow(key) : 0;
+            slots += '<button class="slot filled tier' + card.tier + '" data-slot="' + i + '" data-key="' + key + '">' +
+                       '<img src="' + card.img + '" alt="">' +
+                       '<span class="slot-name">' + card.name + '</span>' +
+                       '<span class="slot-lv">Lv.' + lv + ' · ' + ov + '/10</span>' +
+                     '</button>';
+          } else {
+            slots += '<button class="slot" data-slot="' + i + '">＋</button>';
+          }
+        }
+
+        var bonus = equipped.reduce(function (sum, k) {
+          return sum + (window.BioCollection ? window.BioCollection.level(k) : 0);
+        }, 0);
+
+        var coins = window.BioCoins ? window.BioCoins.load() : 0;
+        var checked = window.BioCoins ? window.BioCoins.checkedToday() : false;
+
+        view.innerHTML =
+          '<div class="layout">' +
+            '<section class="card profile-card">' +
+              '<div class="profile-avatar" style="background:' + colorFor(user.name) + '">' +
+                escapeHtml(initialOf(user.name)) +
+              '</div>' +
+              '<p class="profile-name">' + escapeHtml(user.name) + '</p>' +
+              '<p class="profile-tag">观察员</p>' +
+              '<div class="score-row">' +
+                '<div class="score-box"><span class="label">积分</span><strong id="scoreValue" style="font-size:' + numberSize(user.score) + 'px">' + user.score + '</strong></div>' +
+                '<div class="score-box"><span class="label">生态币</span><strong id="coinValue" style="font-size:' + numberSize(coins) + 'px">' + coins + '</strong></div>' +
+              '</div>' +
+              '<div class="profile-actions">' +
+                '<button class="btn block" id="checkinBtn"' + (checked ? ' disabled' : '') + '>' +
+                  (checked ? '今日已签到' : '每日签到 +50') +
+                '</button>' +
+                '<button class="btn block" id="historyBtn">对局记录</button>' +
+                '<button class="btn ghost block" id="logoutBtn">退出登录</button>' +
+              '</div>' +
+            '</section>' +
+
+            '<section class="card">' +
+              '<div class="warehouse-head">' +
+                '<h2>卡牌仓库</h2>' +
+                '<span class="warehouse-count">' + equipped.length + ' / ' + CARD_SLOTS + '</span>' +
+              '</div>' +
+              '<div class="warehouse-grid" id="warehouseGrid">' + slots + '</div>' +
+              '<p class="equip-bonus">在线匹配伤害加成 <strong>+' + bonus + '</strong></p>' +
+              (equipped.length ? '' :
+                '<div class="warehouse-empty">' +
+                  '<span class="face">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+                      '<rect x="7.5" y="3" width="12.5" height="15" rx="2.4"/>' +
+                      '<rect x="4" y="7.5" width="12.5" height="13.5" rx="2.4"/>' +
+                    '</svg>' +
+                  '</span>' +
+                  '<p>点击槽位装备卡牌</p>' +
+                '</div>') +
+              '<button class="btn block" id="codexBtn" style="margin-top:18px">图鉴</button>' +
+              '<button class="btn ghost block" id="goGachaBtn" style="margin-top:10px">去抽卡</button>' +
+              '<div class="picker" id="picker" hidden>' +
+                '<div class="picker-panel">' +
+                  '<div class="picker-head">' +
+                    '<h2>选择要装备的卡牌</h2>' +
+                    '<div class="picker-right">' +
+                      '<div class="picker-sort">' +
+                        '<button class="sort-btn' + (pickerSort === 'level' ? ' active' : '') + '" data-sort="level">按等级</button>' +
+                        '<button class="sort-btn' + (pickerSort === 'rarity' ? ' active' : '') + '" data-sort="rarity">按稀有度</button>' +
+                      '</div>' +
+                      '<button class="picker-close" id="pickerClose">✕</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="picker-grid" id="pickerGrid"></div>' +
+                '</div>' +
+              '</div>' +
+            '</section>' +
+          '</div>';
+
+        var picker = document.getElementById('picker');
+        var pickerGrid = document.getElementById('pickerGrid');
+
+        function openPicker() {
+          if (!window.BioCollection) return;
+          var eq = loadEquipped();
+          var owned = Object.keys(CARD_MAP).filter(function (k) {
+            return window.BioCollection.owned(k) && eq.indexOf(k) === -1;
+          });
+          owned.sort(function (a, b) {
+            var ca = CARD_MAP[a];
+            var cb = CARD_MAP[b];
+            if (pickerSort === 'rarity' && ca.tier !== cb.tier) return ca.tier - cb.tier;
+            var la = window.BioCollection.level(a);
+            var lb = window.BioCollection.level(b);
+            if (la !== lb) return lb - la;
+            return ca.name.localeCompare(cb.name, 'zh-CN');
+          });
+          if (!owned.length) {
+            toast('还没有已解锁的卡牌，去抽卡或收集碎片吧');
+            return;
+          }
+          pickerGrid.innerHTML = owned.map(function (k) {
+            var c = CARD_MAP[k];
+            var lv = window.BioCollection.level(k);
+            var ov = window.BioCollection.overflow(k);
+            return '<button class="pick-card tier' + c.tier + '" data-key="' + k + '">' +
+                     '<img src="' + c.img + '" alt="">' +
+                     '<span class="pick-name">' + c.name + '</span>' +
+                     '<span class="pick-lv">Lv.' + lv + ' · ' + ov + '/10</span>' +
+                   '</button>';
+          }).join('');
+          picker.hidden = false;
+        }
+
+        document.getElementById('warehouseGrid').addEventListener('click', function (e) {
+          var slot = e.target.closest('.slot');
+          if (!slot) return;
+          var key = slot.getAttribute('data-key');
+          if (key) {
+            saveEquipped(loadEquipped().filter(function (k) { return k !== key; }));
+            render();
+            return;
+          }
+          openPicker();
+        });
+
+        pickerGrid.addEventListener('click', function (e) {
+          var card = e.target.closest('.pick-card');
+          if (!card) return;
+          var key = card.getAttribute('data-key');
+          var eq = loadEquipped();
+          if (eq.indexOf(key) === -1 && eq.length < CARD_SLOTS) {
+            eq.push(key);
+            saveEquipped(eq);
+          }
+          picker.hidden = true;
+          render();
+        });
+
+        picker.querySelectorAll('.sort-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            pickerSort = btn.getAttribute('data-sort') || 'level';
+            picker.querySelectorAll('.sort-btn').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            openPicker();
+          });
+        });
+
+        document.getElementById('pickerClose').addEventListener('click', function () {
+          picker.hidden = true;
+        });
+        picker.addEventListener('click', function (e) {
+          if (e.target === picker) picker.hidden = true;
+        });
+
+        document.getElementById('historyBtn').addEventListener('click', function () {
+          location.href = 'history.html';
+        });
+
+        var checkinBtn = document.getElementById('checkinBtn');
+        if (checkinBtn) {
+          checkinBtn.addEventListener('click', function () {
+            if (!window.BioCoins) return;
+            var r = window.BioCoins.checkin();
+            if (!r.ok) {
+              toast('今天已经签到过了');
+              return;
+            }
+            toast('签到成功，生态币 +50');
+            render();
+          });
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+          user = null;
+          saveUser();
+          render();
+          toast('已退出登录');
+        });
+
+        document.getElementById('codexBtn').addEventListener('click', function () {
+          location.href = 'codex.html';
+        });
+
+        document.getElementById('goGachaBtn').addEventListener('click', function () {
+          location.href = 'gacha.html';
+        });
+      }
+
+      /* ---------- 渲染入口 ---------- */
+      function render() {
+        if (user) renderLoggedIn();
+        else renderLoggedOut();
+      }
+
+      /* ---------- 初始化 ---------- */
+      user = loadUser();
+      render();
+
+      // 与其它标签页（如主菜单）保持登录状态同步
+      window.addEventListener('storage', function (e) {
+        if (e.key !== STORAGE_KEY && e.key !== null) return;
+        user = loadUser();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

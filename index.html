@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 生物版看图猜物种</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --paper: #ffffff;
+    --ink: #16160f;
+    --muted: #6f6d63;
+    --line: #16160f;
+    --accent: #3a7d5c;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+                 "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 32px 48px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 54px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.2px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #f4f2ec;
+    display: grid;
+    place-items: center;
+  }
+  .brand-mark svg { width: 20px; height: 20px; }
+
+  .brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2.5px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 6px 16px 6px 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+  }
+  .profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(20,20,15,.14);
+  }
+  .profile-btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .profile-btn-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--line);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #e9e7df;
+  }
+  .profile-btn-avatar svg { width: 20px; height: 20px; }
+  .profile-btn-avatar.is-initial {
+    border-color: transparent;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .profile-btn-name { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- 主菜单 ---------- */
+  .menu {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .menu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+    min-height: 186px;
+    padding: 26px 30px;
+    border: 2.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    color: var(--ink);    font-family: inherit;
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  }
+  .menu-card:hover {
+    background: var(--ink);
+    color: #f4f2ec;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(20,20,15,.20);
+  }
+  .menu-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .card-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+  }
+  .card-icon svg { width: 30px; height: 30px; }
+
+  .card-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .menu-card.wide { grid-column: 1 / -1; min-height: 120px; }
+
+  /* ---------- 提示条 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 42px;
+    transform: translate(-50%, 18px);
+    background: var(--ink);
+    color: #f4f2ec;
+    padding: 13px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+    z-index: 100;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width: 640px) {
+    .app { padding: 20px 18px 36px; }
+    .topbar { margin-bottom: 32px; }
+    .menu { grid-template-columns: 1fr; gap: 16px; }
+    .menu-card { min-height: 150px; padding: 22px 24px; }
+    .card-title { font-size: 26px; }
+    .brand { font-size: 19px; }
+    .profile-btn-name { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19c0-8 6-13 14-13 0 8-5 14-13 14"/>
+            <path d="M5 19c3-3 6-4 9-4"/>
+          </svg>
+        </span>
+        <span>BioGuessr<small>看图猜物种</small></span>
+      </div>
+
+      <a class="profile-btn" id="profileBtn" href="profile.html" aria-label="打开个人中心">
+        <span class="profile-btn-avatar" id="profileBtnAvatar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.8"/>
+            <path d="M4.5 21c0-4 3.4-6.5 7.5-6.5S19.5 17 19.5 21"/>
+          </svg>
+        </span>
+        <span class="profile-btn-name" id="profileBtnName">个人中心</span>
+      </a>
+    </header>
+
+    <main class="menu">
+      <button class="menu-card" data-action="duo">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8" r="3.2"/>
+            <path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/>
+            <circle cx="17.2" cy="9.2" r="2.4"/>
+            <path d="M17.2 14.2c2.4 0 4.2 1.7 4.2 4.2"/>
+          </svg>
+        </span>
+        <span class="card-title">双人同屏</span>
+      </button>
+
+      <button class="menu-card" data-action="online">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M3.5 12h17"/>
+            <path d="M12 3.5c2.7 2.6 2.7 14.4 0 17"/>
+            <path d="M12 3.5c-2.7 2.6-2.7 14.4 0 17"/>
+          </svg>
+        </span>
+        <span class="card-title">在线匹配</span>
+      </button>
+
+      <button class="menu-card" data-action="gacha">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7.5" y="3" width="12.5" height="15" rx="2.4"/>
+            <rect x="4" y="7.5" width="12.5" height="13.5" rx="2.4"/>
+            <path d="M10.8 10.5h4.2M10.8 13.2h2.6"/>
+          </svg>
+        </span>
+        <span class="card-title">抽卡</span>
+      </button>
+
+      <button class="menu-card" data-action="single">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.6"/>
+            <path d="M5 21c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/>
+          </svg>
+        </span>
+        <span class="card-title">单人模式</span>
+      </button>
+
+      <button class="menu-card wide" data-action="daily">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+            <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+            <path d="M12 12.5v3.2l2 1.2"/>
+          </svg>
+        </span>
+        <span class="card-title">每日挑战</span>
+      </button>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'bioguessr_user_v1';
+      var INITIAL_SCORE = 1000;
+      var PALETTE = ['#3a7d5c', '#b06a3b', '#5b6fb0', '#8a5ca8', '#a8455e', '#3f8a8a'];
+
+      var user = null; // { name, score }
+
+      var profileBtnAvatar = document.getElementById('profileBtnAvatar');
+      var profileBtnName = document.getElementById('profileBtnName');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      /* ---------- 工具 ---------- */
+      function loadUser() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed.name !== 'string') return null;
+          return {
+            name: parsed.name,
+            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE
+          };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function colorFor(name) {
+        var h = 0;
+        for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+        return PALETTE[h % PALETTE.length];
+      }
+
+      function initialOf(name) {
+        var chars = Array.from(name.trim());
+        return chars.length ? chars[0].toUpperCase() : '?';
+      }
+
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* ---------- 渲染 ---------- */
+      function renderProfileBtn() {
+        if (user) {
+          profileBtnAvatar.classList.add('is-initial');
+          profileBtnAvatar.style.background = colorFor(user.name);
+          profileBtnAvatar.textContent = initialOf(user.name);
+          profileBtnName.textContent = user.name;
+        } else {
+          profileBtnAvatar.classList.remove('is-initial');
+          profileBtnAvatar.style.background = '';
+          profileBtnAvatar.innerHTML =
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5S19.5 17 19.5 21"/></svg>';
+          profileBtnName.textContent = '个人中心';
+        }
+      }
+
+      /* ---------- 事件绑定 ---------- */
+      document.querySelectorAll('.menu-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var action = card.getAttribute('data-action');
+          if (action === 'duo') { location.href = 'duo.html'; return; }
+          if (action === 'single') { location.href = 'guess.html?mode=single'; return; }
+          if (action === 'daily') { location.href = 'guess.html?mode=daily'; return; }
+          if (action === 'gacha') { location.href = 'gacha.html'; return; }
+          var label = { online: '在线匹配', gacha: '抽卡' }[action] || '该功能';
+          toast('「' + label + '」功能开发中');
+        });
+      });
+
+      // 在其它标签页（个人中心）登录或退出后，回到这里能立即看到最新状态
+      window.addEventListener('storage', function (e) {
+        if (e.key !== STORAGE_KEY && e.key !== null) return;
+        user = loadUser();
+        renderProfileBtn();
+      });
+
+      /* ---------- 初始化 ---------- */
+      user = loadUser();
+      renderProfileBtn();
+    })();
+  </script>
+</body>
+</html>

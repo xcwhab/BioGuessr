@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 生态币到账</title>
+<style>
+  :root { --bg:#f4f2ec; --paper:#fff; --ink:#16160f; --muted:#6f6d63; --line:#16160f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    display: grid; place-items: center; min-height: 100vh;
+  }
+  .card {
+    width: min(460px, calc(100vw - 32px));
+    background: var(--paper);
+    border: 2.5px solid var(--line);
+    border-radius: 16px;
+    padding: 30px 26px;
+    text-align: center;
+  }
+  h1 { margin: 0 0 10px; font-size: 20px; }
+  p { margin: 0 0 8px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .amount { font-size: 26px; font-weight: 800; color: #c99a1f; margin: 6px 0 14px; }
+  .links { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  a {
+    display: inline-block; padding: 10px 18px;
+    border: 2.5px solid var(--line); border-radius: 10px;
+    color: var(--ink); text-decoration: none; font-weight: 800; font-size: 14px;
+    background: var(--paper);
+  }
+  a.primary { background: var(--ink); color: #f4f2ec; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>生态币已到账</h1>
+    <div class="amount" id="amount">100,000,000</div>
+    <p>这笔生态币已写入当前浏览器，打开抽卡页即可使用。</p>
+    <div class="links">
+      <a class="primary" href="gacha.html">去抽卡</a>
+      <a href="index.html">返回主菜单</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var KEY = 'bioguessr_coins_v1';
+      var AMOUNT = 100000000;
+      try {
+        localStorage.setItem(KEY, String(AMOUNT));
+      } catch (e) { /* ignore */ }
+      document.getElementById('amount').textContent = AMOUNT.toLocaleString('en-US');
+    })();
+  </script>
+</body>
+</html>
