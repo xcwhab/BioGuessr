@@ -5,8 +5,13 @@ create table if not exists public.match_queue (
   user_id uuid primary key references auth.users (id) on delete cascade,
   name text,
   uid bigint,
-  created_at timestamptz not null default now()
+  rating int not null default 1000,
+  created_at timestamptz not null default now(),
+  last_seen timestamptz not null default now()
 );
+
+alter table public.match_queue add column if not exists rating int not null default 1000;
+alter table public.match_queue add column if not exists last_seen timestamptz not null default now();
 
 create table if not exists public.matches (
   id uuid primary key default gen_random_uuid(),
@@ -50,6 +55,8 @@ create table if not exists public.match_rounds (
   p2_score int,
   p1_bonus int default 0,
   p2_bonus int default 0,
+  p1_hp_after int,
+  p2_hp_after int,
   p1_hit boolean default false,
   p2_hit boolean default false,
   p1_done boolean default false,
@@ -63,6 +70,8 @@ create table if not exists public.match_rounds (
 
 alter table public.match_rounds add column if not exists p1_bonus int default 0;
 alter table public.match_rounds add column if not exists p2_bonus int default 0;
+alter table public.match_rounds add column if not exists p1_hp_after int;
+alter table public.match_rounds add column if not exists p2_hp_after int;
 
 -- Existing ratings are clamped to the 800-2400 range.
 update public.profiles set score = greatest(800, least(2400, score));
@@ -74,7 +83,8 @@ revoke all on public.match_queue from anon, authenticated;
 revoke all on public.matches from anon, authenticated;
 revoke all on public.match_rounds from anon, authenticated;
 
--- Join the queue; pair with the oldest waiting player if possible.
+-- Rating-aware queue. The acceptable rating gap starts at ±80 and grows by
+-- +20 every 10s of waiting, capped at ±600.
 create or replace function public.join_queue(p_name text, p_uid bigint)
 returns jsonb
 language plpgsql
@@ -83,6 +93,9 @@ set search_path = public
 as $$
 declare
   me uuid := auth.uid();
+  my_rating int := 1000;
+  my_wait numeric := 0;
+  my_tol numeric;
   other public.match_queue;
   m public.matches;
   existing uuid;
@@ -99,23 +112,46 @@ begin
     return jsonb_build_object('match_id', existing, 'waiting', false);
   end if;
 
-  delete from public.match_queue where created_at < now() - interval '60 seconds';
+  delete from public.match_queue where last_seen < now() - interval '120 seconds';
 
-  select * into other from public.match_queue
-   where user_id <> me order by created_at limit 1 for update;
+  select coalesce(score, 1000) into my_rating from public.profiles where id = me;
+  my_rating := coalesce(my_rating, 1000);
+
+  select extract(epoch from (now() - created_at)) into my_wait
+    from public.match_queue where user_id = me;
+  my_wait := coalesce(my_wait, 0);
+  my_tol := least(600, 80 + 20 * floor(my_wait / 10));
+
+  select * into other
+    from public.match_queue q
+   where q.user_id <> me
+     and abs(q.rating - my_rating) <= greatest(
+       my_tol,
+       least(600, 80 + 20 * floor(extract(epoch from (now() - q.created_at)) / 10))
+     )
+   order by abs(q.rating - my_rating) asc, q.created_at asc
+   limit 1
+   for update;
 
   if other.user_id is not null then
     insert into public.matches (p1, p2, p1_name, p2_name, p1_uid, p2_uid, status)
     values (other.user_id, me, other.name, p_name, other.uid, p_uid, 'playing')
     returning * into m;
     delete from public.match_queue where user_id in (me, other.user_id);
-    return jsonb_build_object('match_id', m.id, 'waiting', false, 'initiator', true);
+    return jsonb_build_object(
+      'match_id', m.id, 'waiting', false, 'initiator', true, 'gap', my_tol
+    );
   end if;
 
-  insert into public.match_queue (user_id, name, uid)
-  values (me, p_name, p_uid)
-  on conflict (user_id) do update set name = excluded.name, uid = excluded.uid, created_at = now();
-  return jsonb_build_object('waiting', true);
+  insert into public.match_queue (user_id, name, uid, rating, last_seen)
+  values (me, p_name, p_uid, my_rating, now())
+  on conflict (user_id) do update
+    set name = excluded.name,
+        uid = excluded.uid,
+        rating = excluded.rating,
+        last_seen = now();
+
+  return jsonb_build_object('waiting', true, 'gap', my_tol, 'waited', floor(my_wait));
 end;
 $$;
 
@@ -224,15 +260,18 @@ begin
         else 'draw' end,
       'rounds', (
         select jsonb_agg(jsonb_build_object(
-          'round', x.round, 'name', x.name, 'sci', x.sci, 'img', x.img,
+          'round', x.round, 'name', x.name, 'sci', x.sci, 'img', x.img, 'path', x.path,
           'p1_score', x.p1_score, 'p2_score', x.p2_score,
+          'p1_bonus', x.p1_bonus, 'p2_bonus', x.p2_bonus,
+          'p1_hp_after', x.p1_hp_after, 'p2_hp_after', x.p2_hp_after,
           'p1_guess', x.p1_guess, 'p2_guess', x.p2_guess,
           'p1_species', x.p1_species, 'p2_species', x.p2_species,
           'p1_hit', x.p1_hit, 'p2_hit', x.p2_hit,
           'p1_ready', x.p1_ready, 'p2_ready', x.p2_ready,
           'revealed', x.revealed
         ) order by x.round)
-        from public.match_rounds x where x.match_id = p_match
+        from public.match_rounds x
+        where x.match_id = p_match and x.revealed
       )
     );
   end if;
@@ -304,7 +343,7 @@ begin
   end if;
 
   if shared >= 6 then base := 1000;
-  elsif shared >= 1 then base := (round(100 * power(10, (shared - 1) / 5.0)))::int;
+  elsif shared >= 1 then base := 100 + (shared - 1) * 180;
   else base := 0;
   end if;
 
@@ -360,7 +399,11 @@ begin
     update public.match_rounds set revealed = true where match_id = p_match and round = p_round;
 
     select * into m from public.matches where id = p_match;
-    if m.p1_hp <= 0 or m.p2_hp <= 0 or m.round >= 5 then
+    update public.match_rounds
+       set p1_hp_after = m.p1_hp, p2_hp_after = m.p2_hp
+     where match_id = p_match and round = p_round;
+
+    if m.p1_hp <= 0 or m.p2_hp <= 0 or m.round >= 40 then
       winner := case
         when m.p1_hp > m.p2_hp then 'p1'
         when m.p2_hp > m.p1_hp then 'p2'

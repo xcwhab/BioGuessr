@@ -1030,7 +1030,7 @@
       function baseScoreForLevels(levels) {
         if (levels <= 0) return 0;
         if (levels >= 6) return 1000;
-        return Math.round(100 * Math.pow(10, (levels - 1) / 5));
+        return 100 + (levels - 1) * 180;
       }
 
       // 25 秒内满分，60 秒线性衰减到一半
