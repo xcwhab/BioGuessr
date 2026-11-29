@@ -227,10 +227,19 @@
   }
 
   .profile-tag {
-    margin: 0 0 22px;
+    margin: 0 0 6px;
     font-size: 11.5px;
     letter-spacing: 1.5px;
     color: var(--muted);
+  }
+
+  .profile-uid {
+    margin: 0 0 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
   }
 
   .score-box {
@@ -697,7 +706,8 @@
           if (!parsed || typeof parsed.name !== 'string') return null;
           return {
             name: parsed.name,
-            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE
+            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE,
+            uid: typeof parsed.uid === 'number' ? parsed.uid : null
           };
         } catch (e) {
           return null;
@@ -859,10 +869,11 @@
           if (row) {
             user = {
               name: row.name || '观察员',
-              score: typeof row.score === 'number' ? row.score : INITIAL_SCORE
+              score: typeof row.score === 'number' ? row.score : INITIAL_SCORE,
+              uid: row.uid !== undefined && row.uid !== null ? row.uid : null
             };
           } else {
-            user = { name: (email || '').split('@')[0] || '观察员', score: INITIAL_SCORE };
+            user = { name: (email || '').split('@')[0] || '观察员', score: INITIAL_SCORE, uid: null };
           }
           saveUser();
           render();
@@ -957,6 +968,7 @@
               '</div>' +
               '<p class="profile-name">' + escapeHtml(user.name) + '</p>' +
               '<p class="profile-tag">观察员</p>' +
+              (user.uid ? '<p class="profile-uid">UID ' + escapeHtml(String(user.uid)) + '</p>' : '') +
               '<div class="score-row">' +
                 '<div class="score-box"><span class="label">积分</span><strong id="scoreValue" style="font-size:' + numberSize(user.score) + 'px">' + user.score + '</strong></div>' +
                 '<div class="score-box"><span class="label">生态币</span><strong id="coinValue" style="font-size:' + numberSize(coins) + 'px">' + coins + '</strong></div>' +
@@ -1147,7 +1159,8 @@
           if (!row) return;
           var next = {
             name: row.name || '观察员',
-            score: typeof row.score === 'number' ? row.score : INITIAL_SCORE
+            score: typeof row.score === 'number' ? row.score : INITIAL_SCORE,
+            uid: row.uid !== undefined && row.uid !== null ? row.uid : null
           };
           if (!user || user.name !== next.name || user.score !== next.score) {
             user = next;

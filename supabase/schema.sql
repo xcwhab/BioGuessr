@@ -9,6 +9,18 @@ create table if not exists public.profiles (
   updated_at timestamptz not null default now()
 );
 
+-- Human-friendly 8-digit user id (shown in the profile, used for matchmaking).
+create sequence if not exists public.profile_uid_seq start 10000001;
+
+alter table public.profiles add column if not exists uid bigint;
+update public.profiles set uid = nextval('public.profile_uid_seq') where uid is null;
+alter table public.profiles alter column uid set default nextval('public.profile_uid_seq');
+alter table public.profiles alter column uid set not null;
+create unique index if not exists profiles_uid_key on public.profiles (uid);
+
+alter sequence public.profile_uid_seq owned by public.profiles.uid;
+grant usage, select on sequence public.profile_uid_seq to authenticated, anon;
+
 alter table public.profiles enable row level security;
 
 grant usage on schema public to anon, authenticated;
