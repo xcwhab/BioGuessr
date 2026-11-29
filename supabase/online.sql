@@ -343,7 +343,7 @@ begin
   end if;
 
   if shared >= 6 then base := 1000;
-  elsif shared >= 1 then base := 100 + (shared - 1) * 180;
+  elsif shared >= 1 then base := (100 + 900 * power((shared - 1) / 5.0, 1.3))::int;
   else base := 0;
   end if;
 
