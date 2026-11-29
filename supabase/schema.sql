@@ -4,7 +4,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   name text not null default '观察员',
   score integer not null default 1000,
-  coins integer not null default 0,
+  coins integer not null default 50,
   state jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );

@@ -1005,9 +1005,12 @@
         if (MODE === 'daily') {
           var reward = Math.floor(state.totalScore * 0.1);
           if (!dailyDoneToday()) {
-            if (window.BioCoins) window.BioCoins.add(reward);
-            saveDaily({ date: todayKey(), score: state.totalScore, reward: reward, done: true });
-            els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 获得生态币 +' + reward;
+            if (window.BioCoins) {
+              window.BioCoins.add(50);
+              window.BioCoins.add(reward);
+            }
+            saveDaily({ date: todayKey(), score: state.totalScore, reward: reward + 50, done: true });
+            els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 生态币 +' + (50 + reward);
           } else {
             els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 今日奖励已领取';
           }

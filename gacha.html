@@ -38,17 +38,6 @@
   .title { font-size: 18px; font-weight: 800; letter-spacing: 2px; }
   .balance { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .5px; }
   .balance strong { color: var(--ink); font-size: 14px; font-variant-numeric: tabular-nums; }
-  .grant {
-    border: 0;
-    background: none;
-    padding: 0 0 0 4px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    color: #c99a1f;
-    cursor: pointer;
-  }
-  .grant:hover { text-decoration: underline; }
 
   .stage { margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 
@@ -248,7 +237,7 @@
       <a class="back" href="index.html">← 返回</a>
       <div class="top-right">
         <div class="title">抽卡</div>
-        <div class="balance">生态币 <strong id="coinValue">0</strong><button class="grant" id="grantBtn">+1亿</button></div>
+        <div class="balance">生态币 <strong id="coinValue">0</strong></div>
       </div>
     </header>
 
@@ -302,7 +291,6 @@
       var coinEl = document.getElementById('coinValue');
       var btn = document.getElementById('drawBtn');
       var btn10 = document.getElementById('draw10Btn');
-      var grantBtn = document.getElementById('grantBtn');
       var flashEl = document.getElementById('goldFlash');
       var raysEl = document.getElementById('goldRays');
 
@@ -501,14 +489,6 @@
 
       btn.addEventListener('click', drawOne);
       btn10.addEventListener('click', drawTen);
-      if (grantBtn) {
-        grantBtn.addEventListener('click', function () {
-          if (!window.BioCoins) return;
-          window.BioCoins.save(100000000);
-          renderCoins();
-          statusEl.textContent = '已充值 100,000,000 生态币';
-        });
-      }
 
       var ratesModal = document.getElementById('ratesModal');
       document.getElementById('ratesBtn').addEventListener('click', function () {

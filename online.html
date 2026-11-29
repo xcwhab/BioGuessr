@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 在线匹配</title>
+<style>
+  :root {
+    --bg: #f4f2ec; --paper: #fff; --ink: #16160f; --muted: #6f6d63;
+    --line: #16160f; --accent: #3a7d5c; --amber: #c8862f;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { max-width: 1180px; margin: 0 auto; padding: 20px 24px 36px; min-height: 100vh; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .back {
+    border: 2.5px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer; text-decoration: none;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+  .round { font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+
+  .card {
+    background: var(--paper); border: 2.5px solid var(--line);
+    border-radius: 16px; padding: 24px;
+  }
+  .lobby { width: min(520px, 100%); margin: 8vh auto 0; text-align: center; }
+  .lobby h1 { margin: 0 0 8px; font-size: 26px; }
+  .lobby p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .btn {
+    border: 2.5px solid var(--line); background: var(--ink); color: #f4f2ec;
+    border-radius: 10px; padding: 11px 18px; font-family: inherit;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .status { min-height: 22px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+  .hpbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-bottom: 14px; }
+  .hp-card { border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
+  .hp-card .name { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; }
+  .hp-track { height: 8px; margin-top: 7px; background: #e7e4da; border-radius: 999px; overflow: hidden; }
+  .hp-fill { height: 100%; width: 100%; background: var(--accent); transition: width .25s ease; }
+  .hp-card.opp .hp-fill { background: #5b6fb0; }
+  .vs { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  .board { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .selector { border: 2.5px solid var(--line); border-radius: 14px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; }
+  .crumb { padding: 10px 12px; border-bottom: 2px solid var(--line); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; }
+  .crumb button { border: 0; background: none; padding: 0; color: var(--muted); font-family: inherit; font-size: 12px; cursor: pointer; }
+  .crumb .cur { color: var(--ink); font-weight: 800; }
+  .options { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow-y: auto; }
+  .option {
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    border: 1.5px solid transparent; background: none; border-radius: 8px;
+    padding: 8px 10px; font-family: inherit; font-size: 14px; color: var(--ink);
+    cursor: pointer; text-align: left;
+  }
+  .option:hover { background: #f6f3ea; border-color: #dcd8cc; }
+  .option .rank { font-size: 10.5px; color: var(--muted); }
+  .species { padding: 8px 10px 0; }
+  .species input {
+    width: 100%; padding: 9px 10px; border: 2px solid var(--line); border-radius: 8px;
+    font-family: inherit; font-size: 13px; background: #fff; color: var(--ink);
+  }
+  .sel-foot { padding: 10px; border-top: 2px solid var(--line); margin-top: 8px; }
+  .sel-foot .btn { width: 100%; }
+
+  .stage { position: relative; border: 2.5px solid var(--line); border-radius: 14px; background: #e7e4da; overflow: hidden; min-height: 320px; display: grid; place-items: center; }
+  .stage img { width: 100%; height: 100%; max-height: 66vh; object-fit: contain; display: block; }
+  .credit { position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: rgba(22,22,15,.55); }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 80; background: rgba(12,12,9,.72);
+    display: none; place-items: center; padding: 18px;
+  }
+  .overlay.open { display: grid; }
+  .sheet {
+    width: min(720px, 100%); max-height: 88vh; overflow-y: auto;
+    background: #fbfaf6; border: 2.5px solid var(--line); border-radius: 16px; padding: 22px;
+  }
+  .sheet h2 { margin: 0 0 4px; font-size: 22px; }
+  .sheet .sci { margin: 0 0 14px; font-size: 13px; font-style: italic; color: var(--muted); }
+  .scores { display: flex; gap: 10px; margin-bottom: 12px; }
+  .score-box { flex: 1; border: 2px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+  .score-box .lbl { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 1px; }
+  .score-box .val { font-size: 22px; font-weight: 800; }
+  .paths { font-size: 12.5px; line-height: 1.8; color: var(--muted); margin: 0 0 6px; word-break: break-word; }
+  .paths b { color: var(--ink); }
+  .sheet .actions { display: flex; gap: 10px; margin-top: 14px; }
+  .sheet .actions .btn { flex: 1; }
+  .waiting { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  @media (max-width: 860px) {
+    .board { grid-template-columns: 1fr; }
+    .stage { order: -1; }
+    .options { max-height: 34vh; }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="index.html">← 返回</a>
+      <div class="round" id="roundLabel">在线匹配</div>
+    </header>
+
+    <section class="card lobby" id="lobby">
+      <h1>在线匹配</h1>
+      <p>与另一名玩家实时对战。每局 5 题，双方各自选择分类；种名命中可提升后续倍率。</p>
+      <button class="btn" id="matchBtn">开始匹配</button>
+      <button class="btn ghost" id="cancelBtn" hidden>取消</button>
+      <p class="status" id="lobbyStatus"></p>
+    </section>
+
+    <div id="game" hidden>
+      <div class="hpbar">
+        <div class="hp-card me">
+          <div class="name"><span id="meName">我</span><span id="meHp">1500</span></div>
+          <div class="hp-track"><div class="hp-fill" id="meFill"></div></div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="hp-card opp">
+          <div class="name"><span id="oppName">对手</span><span id="oppHp">1500</span></div>
+          <div class="hp-track"><div class="hp-fill" id="oppFill"></div></div>
+        </div>
+      </div>
+
+      <main class="board">
+        <section class="selector">
+          <div class="crumb" id="crumb"></div>
+          <ul class="options" id="options"></ul>
+          <div class="species" id="speciesWrap" hidden>
+            <input id="speciesInput" type="text" placeholder="种名（可选，+200）" autocomplete="off">
+          </div>
+          <div class="sel-foot">
+            <button class="btn" id="submitBtn">确定</button>
+            <p class="waiting" id="waiting" hidden>已提交，等待对手…</p>
+          </div>
+        </section>
+        <section class="stage">
+          <img id="stageImg" alt="待猜图片">
+          <span class="credit" id="credit"></span>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="overlay" id="result">
+    <div class="sheet">
+      <h2 id="resTitle">本轮结算</h2>
+      <p class="sci" id="resSci"></p>
+      <div class="scores">
+        <div class="score-box"><div class="lbl" id="leftLbl">我</div><div class="val" id="leftScore">+0</div></div>
+        <div class="score-box"><div class="lbl" id="rightLbl">对手</div><div class="val" id="rightScore">+0</div></div>
+      </div>
+      <p class="paths" id="myPath"></p>
+      <p class="paths" id="oppPath"></p>
+      <p class="paths" id="hpLine"></p>
+      <div class="actions">
+        <button class="btn" id="nextBtn">下一题</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/tree.js"></script>
+  <script src="data/tree_ext.js"></script>
+  <script src="data/collection.js"></script>
+  <script src="data/coins.js"></script>
+  <script src="data/cloud_config.js"></script>
+  <script src="data/cloud.js"></script>
+  <script src="data/name_sort.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var DATA = window.BIOGUESSR_DATA;
+      if (!DATA || !DATA.tree || !DATA.species) {
+        document.body.innerHTML = '<p style="padding:40px">缺少 data/tree.js</p>';
+        return;
+      }
+
+      var TREE = DATA.tree;
+      var SPECIES = DATA.species;
+      if (window.BioTreeExt) window.BioTreeExt.load(TREE);
+      var TOTAL_ROUNDS = 5;
+      var MAX_HP = 1500;
+
+      var els = {
+        lobby: document.getElementById('lobby'),
+        matchBtn: document.getElementById('matchBtn'),
+        cancelBtn: document.getElementById('cancelBtn'),
+        lobbyStatus: document.getElementById('lobbyStatus'),
+        game: document.getElementById('game'),
+        roundLabel: document.getElementById('roundLabel'),
+        meName: document.getElementById('meName'),
+        meHp: document.getElementById('meHp'),
+        meFill: document.getElementById('meFill'),
+        oppName: document.getElementById('oppName'),
+        oppHp: document.getElementById('oppHp'),
+        oppFill: document.getElementById('oppFill'),
+        crumb: document.getElementById('crumb'),
+        options: document.getElementById('options'),
+        speciesWrap: document.getElementById('speciesWrap'),
+        speciesInput: document.getElementById('speciesInput'),
+        submitBtn: document.getElementById('submitBtn'),
+        waiting: document.getElementById('waiting'),
+        stageImg: document.getElementById('stageImg'),
+        credit: document.getElementById('credit'),
+        result: document.getElementById('result'),
+        resTitle: document.getElementById('resTitle'),
+        resSci: document.getElementById('resSci'),
+        leftLbl: document.getElementById('leftLbl'),
+        leftScore: document.getElementById('leftScore'),
+        rightLbl: document.getElementById('rightLbl'),
+        rightScore: document.getElementById('rightScore'),
+        myPath: document.getElementById('myPath'),
+        oppPath: document.getElementById('oppPath'),
+        hpLine: document.getElementById('hpLine'),
+        nextBtn: document.getElementById('nextBtn')
+      };
+
+      var S = {
+        profile: null,
+        matchId: null,
+        data: null,
+        role: null,
+        round: 0,
+        current: 'root',
+        locked: false,
+        revealed: false,
+        poll: null,
+        queuePoll: null,
+        saved: false,
+        coinsAwarded: false,
+        reward: 0,
+        renderedRound: 0
+      };
+
+      function log(msg) { els.lobbyStatus.textContent = msg; }
+
+      function childrenOf(id) {
+        var ids = Object.keys(TREE).filter(function (k) {
+          return id === 'root' ? TREE[k].parent === null : TREE[k].parent === id;
+        });
+        if (window.BioNameSort) {
+          ids.sort(function (a, b) { return window.BioNameSort.compare(TREE[a].name, TREE[b].name); });
+        }
+        return ids;
+      }
+
+      function lineageIds(id) {
+        var out = [];
+        var cur = id;
+        while (cur && cur !== 'root') {
+          out.unshift(cur);
+          cur = TREE[cur].parent;
+        }
+        return out;
+      }
+
+      function scoringIds(ids) {
+        return ids.filter(function (id) { return id.indexOf('syn:') !== 0; });
+      }
+
+      function answerPath(sp) {
+        return scoringIds(lineageIds(sp.genus).concat(['species:' + sp.id]));
+      }
+
+      function nodeName(id) {
+        if (!id) return '';
+        if (id.indexOf('species:') === 0) {
+          var sid = id.slice(8);
+          var sp = SPECIES.find(function (s) { return s.id === sid; });
+          return sp ? sp.name : sid;
+        }
+        return TREE[id] ? TREE[id].name : id;
+      }
+
+      function pathText(ids) {
+        if (!ids || !ids.length) return '—';
+        return ids.map(nodeName).join(' › ');
+      }
+
+      function pickImage(sp) {
+        var list = (sp.imgs && sp.imgs.length) ? sp.imgs : [sp.img];
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function equipBonus() {
+        try {
+          var eq = JSON.parse(localStorage.getItem('bioguessr_equipped_v1') || '[]');
+          if (!Array.isArray(eq) || !window.BioCollection) return 0;
+          var sum = 0;
+          eq.forEach(function (k) { sum += window.BioCollection.level(k); });
+          return sum;
+        } catch (e) { return 0; }
+      }
+
+      function generateRounds() {
+        var pool = SPECIES.filter(function (s) { return s.img; });
+        var picked = [];
+        while (picked.length < TOTAL_ROUNDS && pool.length) {
+          var i = Math.floor(Math.random() * pool.length);
+          picked.push(pool.splice(i, 1)[0]);
+        }
+        return picked.map(function (sp, idx) {
+          return {
+            round: idx + 1,
+            node_id: sp.id,
+            name: sp.name,
+            sci: sp.sci,
+            img: pickImage(sp),
+            path: answerPath(sp),
+            genus: sp.genus
+          };
+        });
+      }
+
+      function renderSelector() {
+        var trail = lineageIds(S.current);
+        var crumb = '<button data-go="root">生物</button>';
+        trail.forEach(function (id) {
+          crumb += '<span>›</span><button data-go="' + id + '">' +
+            (TREE[id] ? TREE[id].name : id) + '</button>';
+        });
+        els.crumb.innerHTML = crumb;
+
+        var kids = childrenOf(S.current);
+        els.options.innerHTML = kids.map(function (id) {
+          return '<li><button class="option" data-go="' + id + '">' +
+            '<span>' + (TREE[id] ? TREE[id].name : id) + '</span>' +
+            '<span class="rank">' + (TREE[id] ? TREE[id].rank : '') + '</span>' +
+            '</button></li>';
+        }).join('') || '<li style="padding:12px;color:#8a8779;font-size:13px">已到最低层级</li>';
+
+        var genus = S.current !== 'root' && TREE[S.current] && TREE[S.current].rank === '属';
+        els.speciesWrap.hidden = !genus;
+        els.submitBtn.disabled = S.locked || S.current === 'root';
+      }
+
+      function goTo(id) {
+        if (S.locked || S.revealed) return;
+        S.current = id;
+        renderSelector();
+      }
+
+      function renderHp(data) {
+        var me = S.role === 'p1' ? data.p1 : data.p2;
+        var opp = S.role === 'p1' ? data.p2 : data.p1;
+        els.meName.textContent = '我' + (me.mult > 1 ? ' ×' + me.mult : '');
+        els.oppName.textContent = (opp.name || '对手') + (opp.mult > 1 ? ' ×' + opp.mult : '');
+        els.meHp.textContent = me.hp;
+        els.oppHp.textContent = opp.hp;
+        els.meFill.style.width = Math.max(0, Math.min(100, me.hp / MAX_HP * 100)) + '%';
+        els.oppFill.style.width = Math.max(0, Math.min(100, opp.hp / MAX_HP * 100)) + '%';
+      }
+
+      function render(data) {
+        S.data = data;
+        S.role = data.role;
+        S.round = data.round;
+        els.roundLabel.textContent = '在线匹配 · 第 ' + data.round + ' / ' + TOTAL_ROUNDS + ' 题';
+        renderHp(data);
+
+        if (data.status === 'finished') {
+          showFinished(data);
+          return;
+        }
+
+        var rd = data.round_data;
+        if (!rd) {
+          els.roundLabel.textContent = '等待对手初始化题目…';
+          return;
+        }
+
+        if (S.renderedRound !== data.round) {
+          S.renderedRound = data.round;
+          S.current = 'root';
+          S.locked = false;
+          S.revealed = false;
+          els.speciesInput.value = '';
+          els.waiting.hidden = true;
+          els.result.classList.remove('open');
+          els.stageImg.src = rd.img;
+          els.credit.textContent = '';
+          renderSelector();
+        }
+
+        var me = S.role === 'p1' ? data.p1 : data.p2;
+        var opp = S.role === 'p1' ? data.p2 : data.p1;
+
+        if (rd.revealed) {
+          if (!S.revealed) {
+            S.revealed = true;
+            S.locked = true;
+            els.submitBtn.disabled = true;
+            showRoundResult(data);
+          }
+        } else {
+          els.waiting.hidden = !me.done;
+          els.submitBtn.disabled = me.done || S.locked;
+          if (!me.done) renderSelector();
+        }
+      }
+
+      function showRoundResult(data) {
+        var me = S.role === 'p1' ? data.p1 : data.p2;
+        var opp = S.role === 'p1' ? data.p2 : data.p1;
+        var ans = data.round_data.answer || {};
+        els.resTitle.textContent = '答案：' + (ans.name || '');
+        els.resSci.textContent = ans.sci || '';
+        els.leftLbl.textContent = '我';
+        els.rightLbl.textContent = opp.name || '对手';
+        els.leftScore.textContent = '+' + (me.score || 0);
+        els.rightScore.textContent = '+' + (opp.score || 0);
+        els.leftScore.classList.toggle('gold', !!me.hit);
+        els.rightScore.classList.toggle('gold', !!opp.hit);
+        els.myPath.innerHTML = '<b>我的答案：</b>' + pathText(me.guess);
+        els.oppPath.innerHTML = '<b>对手答案：</b>' + pathText(opp.guess);
+        els.hpLine.textContent = '剩余血量：' + me.hp + ' / ' + opp.hp;
+        els.nextBtn.hidden = false;
+        els.nextBtn.textContent = '下一题';
+        els.result.classList.add('open');
+      }
+
+      function showFinished(data) {
+        stopPoll();
+        var me = S.role === 'p1' ? data.p1 : data.p2;
+        var opp = S.role === 'p1' ? data.p2 : data.p1;
+        var isWin = data.winner !== 'draw' && ((data.winner === 'p1') === (S.role === 'p1'));
+        var win = data.winner === 'draw' ? '平局' : (isWin ? '你赢了' : '你输了');
+
+        if (!S.coinsAwarded) {
+          S.coinsAwarded = true;
+          var reward = isWin ? 100 : 50;
+          if (window.BioCoins) window.BioCoins.add(reward);
+          S.reward = reward;
+        }
+
+        els.resTitle.textContent = win;
+        els.resSci.textContent = '最终血量 ' + me.hp + ' : ' + opp.hp;
+        els.leftScore.textContent = me.total;
+        els.rightScore.textContent = opp.total;
+        els.myPath.innerHTML = '<b>我的总分：</b>' + me.total;
+        els.oppPath.innerHTML = '<b>对手总分：</b>' + opp.total;
+
+        var delta = typeof me.delta === 'number' ? me.delta : 0;
+        var sign = delta >= 0 ? '+' : '';
+        els.hpLine.textContent = '积分 ' + sign + delta + ' · 生态币 +' + (S.reward || (isWin ? 100 : 50));
+        els.nextBtn.hidden = false;
+        els.nextBtn.textContent = '返回大厅';
+        els.result.classList.add('open');
+        saveHistory(data);
+
+        if (window.BioCloud && window.BioCloud.getProfile) {
+          window.BioCloud.getProfile().then(function (p) {
+            if (!p) return;
+            try {
+              var u = JSON.parse(localStorage.getItem('bioguessr_user_v1') || '{}');
+              u.name = p.name || u.name;
+              u.score = p.score;
+              u.uid = p.uid;
+              localStorage.setItem('bioguessr_user_v1', JSON.stringify(u));
+            } catch (e) { /* ignore */ }
+          }).catch(function () {});
+        }
+      }
+
+      function saveHistory(data) {
+        if (S.saved) return;
+        S.saved = true;
+        try {
+          var hp1 = MAX_HP, hp2 = MAX_HP;
+          var rounds = (data.rounds || []).map(function (r) {
+            var dmg = Math.round(Math.abs((r.p1_score || 0) - (r.p2_score || 0)) *
+              (1 + Math.max(0, r.round - 3) * 0.5));
+            if ((r.p1_score || 0) < (r.p2_score || 0)) hp1 = Math.max(0, hp1 - dmg);
+            else if ((r.p2_score || 0) < (r.p1_score || 0)) hp2 = Math.max(0, hp2 - dmg);
+            return {
+              name: r.name, sci: r.sci, img: r.img,
+              leftScore: r.p1_score, rightScore: r.p2_score,
+              leftGuessPath: pathText(r.p1_guess), rightGuessPath: pathText(r.p2_guess),
+              leftSpeciesHit: r.p1_hit, rightSpeciesHit: r.p2_hit,
+              hpLeft: hp1, hpRight: hp2
+            };
+          });
+          var rec = {
+            ts: Date.now(), mode: 'online', winner: data.winner,
+            left: { score: data.p1.total, hp: data.p1.hp },
+            right: { score: data.p2.total, hp: data.p2.hp },
+            rounds: rounds
+          };
+          var key = 'bioguessr_history_v1';
+          var list = JSON.parse(localStorage.getItem(key) || '[]');
+          if (!Array.isArray(list)) list = [];
+          list.unshift(rec);
+          localStorage.setItem(key, JSON.stringify(list.slice(0, 5)));
+        } catch (e) { /* ignore */ }
+      }
+
+      function stopPoll() {
+        if (S.poll) clearInterval(S.poll);
+        S.poll = null;
+      }
+
+      function pollMatch() {
+        if (!S.matchId) return;
+        window.BioCloud.rpc('get_match', { p_match: S.matchId })
+          .then(render)
+          .catch(function (err) { log(err.message || '连接中断'); });
+      }
+
+      function enterMatch(id, initiator) {
+        S.matchId = id;
+        els.lobby.hidden = true;
+        els.game.hidden = false;
+        // Both sides may try to initialize; init_rounds is idempotent.
+        window.BioCloud.rpc('init_rounds', { p_match: id, p_rounds: generateRounds() })
+          .catch(function () {})
+          .then(function () { pollMatch(); });
+        S.poll = setInterval(pollMatch, 1500);
+      }
+
+      function startQueuePoll() {
+        if (S.queuePoll) return;
+        S.queuePoll = setInterval(function () {
+          window.BioCloud.rpc('join_queue', {
+            p_name: S.profile.name, p_uid: S.profile.uid || 0
+          }).then(function (res) {
+            if (res.match_id) {
+              clearInterval(S.queuePoll);
+              S.queuePoll = null;
+              enterMatch(res.match_id, res.initiator);
+            }
+          }).catch(function () {});
+        }, 2000);
+      }
+
+      function startMatching() {
+        if (!S.profile) { log('请先登录'); return; }
+        els.matchBtn.disabled = true;
+        els.cancelBtn.hidden = false;
+        log('正在匹配…');
+        window.BioCloud.rpc('join_queue', {
+          p_name: S.profile.name, p_uid: S.profile.uid || 0
+        }).then(function (res) {
+          if (res.match_id) enterMatch(res.match_id, res.initiator);
+          else startQueuePoll();
+        }).catch(function (err) {
+          els.matchBtn.disabled = false;
+          els.cancelBtn.hidden = true;
+          log(err.message || '匹配失败');
+        });
+      }
+
+      function cancelMatching() {
+        if (S.queuePoll) { clearInterval(S.queuePoll); S.queuePoll = null; }
+        window.BioCloud.rpc('leave_queue', {}).catch(function () {});
+        els.matchBtn.disabled = false;
+        els.cancelBtn.hidden = true;
+        log('已取消');
+      }
+
+      function submitGuess() {
+        if (!S.matchId || S.locked || S.current === 'root') return;
+        S.locked = true;
+        els.submitBtn.disabled = true;
+        els.waiting.hidden = false;
+        var guess = scoringIds(lineageIds(S.current));
+        var species = els.speciesInput.value.trim();
+        window.BioCloud.rpc('submit_guess', {
+          p_match: S.matchId,
+          p_round: S.round,
+          p_guess: guess,
+          p_species: species,
+          p_bonus: equipBonus()
+        }).then(function () { pollMatch(); })
+          .catch(function (err) {
+            S.locked = false;
+            els.submitBtn.disabled = false;
+            els.waiting.hidden = true;
+            log(err.message || '提交失败');
+          });
+      }
+
+      function readyNext() {
+        if (S.data && S.data.status === 'finished') {
+          location.reload();
+          return;
+        }
+        els.nextBtn.disabled = true;
+        window.BioCloud.rpc('ready_next', { p_match: S.matchId, p_round: S.round })
+          .then(function () {
+            els.result.classList.remove('open');
+            els.nextBtn.disabled = false;
+            S.revealed = true;
+            S.locked = false;
+            pollMatch();
+          })
+          .catch(function () { els.nextBtn.disabled = false; });
+      }
+
+      els.crumb.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-go]');
+        if (b) goTo(b.getAttribute('data-go'));
+      });
+
+      els.options.addEventListener('click', function (e) {
+        var b = e.target.closest('.option');
+        if (b) goTo(b.getAttribute('data-go'));
+      });
+
+      els.submitBtn.addEventListener('click', submitGuess);
+      els.nextBtn.addEventListener('click', readyNext);
+      els.matchBtn.addEventListener('click', startMatching);
+      els.cancelBtn.addEventListener('click', cancelMatching);
+      els.speciesInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') submitGuess();
+      });
+
+      // Boot: require a real account.
+      if (!window.BioCloud || !window.BioCloud.enabled) {
+        log('云同步未配置，在线匹配不可用');
+        els.matchBtn.disabled = true;
+      } else if (!window.BioCloud.hasSession()) {
+        log('请先登录后再匹配');
+        els.matchBtn.disabled = true;
+      } else {
+        window.BioCloud.init().then(function (profile) {
+          if (!profile) {
+            log('请先登录后再匹配');
+            els.matchBtn.disabled = true;
+            return;
+          }
+          S.profile = profile;
+          els.matchBtn.disabled = false;
+          log('点击开始匹配');
+        }).catch(function () {
+          log('读取账号失败，请重新登录');
+          els.matchBtn.disabled = true;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

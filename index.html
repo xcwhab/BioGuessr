@@ -235,16 +235,15 @@
     </header>
 
     <main class="menu">
-      <button class="menu-card" data-action="duo">
+      <button class="menu-card wide" data-action="daily">
         <span class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="8" r="3.2"/>
-            <path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/>
-            <circle cx="17.2" cy="9.2" r="2.4"/>
-            <path d="M17.2 14.2c2.4 0 4.2 1.7 4.2 4.2"/>
+            <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+            <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+            <path d="M12 12.5v3.2l2 1.2"/>
           </svg>
         </span>
-        <span class="card-title">双人同屏</span>
+        <span class="card-title">每日挑战</span>
       </button>
 
       <button class="menu-card" data-action="online">
@@ -259,6 +258,16 @@
         <span class="card-title">在线匹配</span>
       </button>
 
+      <button class="menu-card" data-action="single">
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="3.6"/>
+            <path d="M5 21c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/>
+          </svg>
+        </span>
+        <span class="card-title">单人模式</span>
+      </button>
+
       <button class="menu-card" data-action="gacha">
         <span class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -270,25 +279,16 @@
         <span class="card-title">抽卡</span>
       </button>
 
-      <button class="menu-card" data-action="single">
+      <button class="menu-card" data-action="duo">
         <span class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="8" r="3.6"/>
-            <path d="M5 21c0-3.8 3.1-6.3 7-6.3s7 2.5 7 6.3"/>
+            <circle cx="9" cy="8" r="3.2"/>
+            <path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/>
+            <circle cx="17.2" cy="9.2" r="2.4"/>
+            <path d="M17.2 14.2c2.4 0 4.2 1.7 4.2 4.2"/>
           </svg>
         </span>
-        <span class="card-title">单人模式</span>
-      </button>
-
-      <button class="menu-card wide" data-action="daily">
-        <span class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
-            <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
-            <path d="M12 12.5v3.2l2 1.2"/>
-          </svg>
-        </span>
-        <span class="card-title">每日挑战</span>
+        <span class="card-title">双人同屏</span>
       </button>
     </main>
   </div>
@@ -366,6 +366,7 @@
         card.addEventListener('click', function () {
           var action = card.getAttribute('data-action');
           if (action === 'duo') { location.href = 'duo.html'; return; }
+          if (action === 'online') { location.href = 'online.html'; return; }
           if (action === 'single') { location.href = 'guess.html?mode=single'; return; }
           if (action === 'daily') { location.href = 'guess.html?mode=daily'; return; }
           if (action === 'gacha') { location.href = 'gacha.html'; return; }

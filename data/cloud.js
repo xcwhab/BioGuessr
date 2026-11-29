@@ -158,10 +158,10 @@
   function applyState(state) {
     applying = true;
     STATE_KEYS.forEach(function (key) {
+      // Only overwrite keys that exist in the cloud snapshot. Keys added
+      // later (e.g. history) must survive a pull instead of being deleted.
       if (state && Object.prototype.hasOwnProperty.call(state, key)) {
         nativeSet.call(localStorage, key, state[key]);
-      } else {
-        nativeRemove.call(localStorage, key);
       }
     });
     applying = false;
@@ -174,6 +174,16 @@
       });
     }).then(function (rows) {
       return Array.isArray(rows) ? (rows[0] || null) : null;
+    });
+  }
+
+  function rpc(fn, args) {
+    return ensureToken().then(function (token) {
+      return api('/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        token: token,
+        body: args || {}
+      });
     });
   }
 
@@ -192,7 +202,6 @@
         body: {
           id: session.user.id,
           name: user.name || '观察员',
-          score: typeof user.score === 'number' ? user.score : 1000,
           coins: coins,
           state: state,
           updated_at: new Date().toISOString()
@@ -259,6 +268,9 @@
 
       profile = row;
       emit(row);
+      // Backfill keys that only exist locally (old cloud snapshots may not
+      // include them yet).
+      pushNow();
       return row;
     }).catch(function () { return null; });
   }
@@ -285,6 +297,7 @@
     signIn: signIn,
     signOut: signOut,
     getProfile: getProfile,
+    rpc: rpc,
     onChange: onChange,
     pushNow: pushNow,
     hasSession: function () { return !!session; },

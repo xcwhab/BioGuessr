@@ -272,12 +272,16 @@
 
       function modeOf(m) {
         if (!m) return 'single';
-        if (m.mode === 'duo' || m.mode === 'daily' || m.mode === 'single') return m.mode;
+        if (m.mode === 'duo' || m.mode === 'online' || m.mode === 'daily' || m.mode === 'single') {
+          return m.mode;
+        }
         return (m.left || m.right) ? 'duo' : 'single';
       }
 
       function modeLabel(mode) {
-        return mode === 'duo' ? '双人' : mode === 'daily' ? '每日挑战' : '单人';
+        return mode === 'duo' ? '双人' :
+               mode === 'online' ? '在线匹配' :
+               mode === 'daily' ? '每日挑战' : '单人';
       }
 
       function hpRatio(m) {
@@ -294,8 +298,9 @@
         }
         listEl.innerHTML = history.map(function (m, i) {
           var mode = modeOf(m);
+          var twoPlayer = mode === 'duo' || mode === 'online';
           var summary;
-          if (mode === 'duo') {
+          if (twoPlayer) {
             var hp = hpRatio(m);
             summary = hp
               ? '剩余血量 ' + hp
@@ -317,10 +322,11 @@
         if (!m) return;
         match = m;
         var mode = modeOf(m);
+        var twoPlayer = mode === 'duo' || mode === 'online';
         titleEl.textContent = '对局复盘';
 
         var sub = formatDate(m.ts) + ' · ' + modeLabel(mode);
-        if (mode === 'duo') {
+        if (twoPlayer) {
           var hp = hpRatio(m);
           sub += hp
             ? ' · 剩余血量 ' + hp
@@ -334,7 +340,7 @@
         var rounds = Array.isArray(m.rounds) ? m.rounds : [];
         roundsEl.innerHTML = rounds.map(function (r, i) {
           var label;
-          if (mode === 'duo') {
+          if (twoPlayer) {
             var l = typeof r.hpLeft === 'number' ? r.hpLeft : '?';
             var rr = typeof r.hpRight === 'number' ? r.hpRight : '?';
             label = '第 ' + (i + 1) + ' 题 · HP ' + l + ' : ' + rr;
@@ -365,7 +371,7 @@
           var secs = Math.round(r.elapsed || 0);
           var time = Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2);
           var body;
-          if (mode === 'duo') {
+          if (mode === 'duo' || mode === 'online') {
             body =
               '<p class="replay-sub">玩家 1 ' +
                 '<strong class="' + (r.leftSpeciesHit ? 'gold' : '') + '">+' + (r.leftScore || 0) + '</strong>' +
@@ -375,6 +381,11 @@
               '<p class="replay-sub">剩余血量：' +
                 (typeof r.hpLeft === 'number' ? r.hpLeft : 0) + ' / ' +
                 (typeof r.hpRight === 'number' ? r.hpRight : 0) + '</p>';
+            if (mode === 'online') {
+              body +=
+                '<p class="replay-sub">玩家 1 答案：' + escapeHtml(r.leftGuessPath || '—') + '</p>' +
+                '<p class="replay-sub">玩家 2 答案：' + escapeHtml(r.rightGuessPath || '—') + '</p>';
+            }
           } else {
             body =
               '<p class="replay-sub">得分 ' + (r.score || 0) + ' · 用时 ' + time + '</p>' +

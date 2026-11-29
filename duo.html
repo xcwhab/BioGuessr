@@ -766,6 +766,7 @@
         hp: { left: MAX_HP, right: MAX_HP },
         matchOver: false,
         total: { left: 0, right: 0 },
+        multipliers: { left: 1, right: 1 },
         matchLog: [],
         recentAnswers: [],
         loadingFamily: null,
@@ -1049,7 +1050,7 @@
         return false;
       }
 
-      function evaluate(guess, sp, elapsedSeconds, speciesGuess) {
+      function evaluate(guess, sp, elapsedSeconds, speciesGuess, multiplier) {
         var ids = guess && guess !== 'root' ? lineageIds(guess) : [];
         var ans = answerLineageIds(sp);
         var guessScoreIds = scoringIds(ids);
@@ -1061,7 +1062,8 @@
         var hitGenus = guess === sp.genus;
         var speciesHit = hitGenus && speciesMatches(sp, speciesGuess);
         var base = hitGenus ? 1000 : baseScoreForLevels(shared);
-        var score = Math.round(base * timeFactor(elapsedSeconds)) + (speciesHit ? 200 : 0);
+        var score = Math.round(base * timeFactor(elapsedSeconds) * (multiplier || 1)) +
+                    (speciesHit ? 200 : 0);
         return {
           ids: ids,
           shared: shared,
@@ -1078,8 +1080,8 @@
         var sp = state.answer;
         var leftElapsed = (state.players.left.finishedAt - state.roundStart) / 1000;
         var rightElapsed = (state.players.right.finishedAt - state.roundStart) / 1000;
-        var left = evaluate(state.players.left.guess, sp, leftElapsed, state.players.left.speciesGuess);
-        var right = evaluate(state.players.right.guess, sp, rightElapsed, state.players.right.speciesGuess);
+        var left = evaluate(state.players.left.guess, sp, leftElapsed, state.players.left.speciesGuess, state.multipliers.left);
+        var right = evaluate(state.players.right.guess, sp, rightElapsed, state.players.right.speciesGuess, state.multipliers.right);
         state.total.left += left.score;
         state.total.right += right.score;
 
@@ -1091,13 +1093,21 @@
         els.scoreBoxRight.classList.toggle('zero', right.score === 0);
         els.scoreBoxLeft.classList.toggle('gold', left.speciesHit);
         els.scoreBoxRight.classList.toggle('gold', right.speciesHit);
-        els.nameLeft.textContent = '玩家 1' + (state.players.left.auto ? ' · 超时' : '');
-        els.nameRight.textContent = '玩家 2' + (state.players.right.auto ? ' · 超时' : '');
+        var leftMult = state.multipliers.left;
+        var rightMult = state.multipliers.right;
+        els.nameLeft.textContent = '玩家 1' + (leftMult > 1 ? ' ×' + leftMult : '') +
+          (state.players.left.auto ? ' · 超时' : '');
+        els.nameRight.textContent = '玩家 2' + (rightMult > 1 ? ' ×' + rightMult : '') +
+          (state.players.right.auto ? ' · 超时' : '');
 
-        var damage = Math.abs(left.score - right.score);
+        var damageMult = 1 + Math.max(0, state.round - 3) * 0.5;
+        var damage = Math.round(Math.abs(left.score - right.score) * damageMult);
         if (left.score < right.score) state.hp.left = Math.max(0, state.hp.left - damage);
         else if (right.score < left.score) state.hp.right = Math.max(0, state.hp.right - damage);
         renderHp();
+
+        if (left.speciesHit) state.multipliers.left += 0.5;
+        if (right.speciesHit) state.multipliers.right += 0.5;
 
         var matchOver = state.hp.left <= 0 || state.hp.right <= 0;
         state.matchOver = matchOver;
@@ -1360,6 +1370,7 @@
           state.total = { left: 0, right: 0 };
           state.matchLog = [];
           state.coinAwarded = false;
+          state.multipliers = { left: 1, right: 1 };
         }
         startRound();
       }
@@ -1376,7 +1387,9 @@
         state.roundStart = Date.now();
 
         els.result.classList.remove('open');
-        els.roundLabel.textContent = '第 ' + state.round + ' 题';
+        var dmgMult = 1 + Math.max(0, state.round - 3) * 0.5;
+        els.roundLabel.textContent = '第 ' + state.round + ' 题' +
+          (dmgMult > 1 ? ' · 伤害 ×' + dmgMult : '');
         els.winnerLine.hidden = true;
         els.nextBtn.textContent = '下一题';
         renderHp();
