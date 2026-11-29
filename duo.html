@@ -168,6 +168,18 @@
     text-align: center;
   }
 
+  .sel-search { padding: 6px 10px 0; }
+  .sel-search-input {
+    width: 100%; padding: 7px 9px; border: 1.5px solid #d8d4c8; border-radius: 8px;
+    font-family: inherit; font-size: 12px; background: #fff; color: var(--ink);
+  }
+  .sel-sort { display: flex; gap: 5px; padding: 5px 10px 0; }
+  .sel-sort-btn {
+    border: 1px solid #d8d4c8; background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 2px 7px; font-family: inherit; font-size: 10px;
+    font-weight: 700; cursor: pointer;
+  }
+  .sel-sort-btn.active { border-color: var(--line); background: var(--ink); color: #f4f2ec; }
   .breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -584,6 +596,11 @@
           <span class="status" id="statusLeft">选择中</span>
         </div>
         <div class="breadcrumb" id="crumbLeft"></div>
+        <div class="sel-search"><input class="sel-search-input" id="searchLeft" type="text" placeholder="搜索分类或物种…" autocomplete="off"></div>
+        <div class="sel-sort">
+          <button class="sel-sort-btn active" data-side="left" data-sort="initial">首字母</button>
+          <button class="sel-sort-btn" data-side="left" data-sort="obs">观察量</button>
+        </div>
         <ul class="options" id="optsLeft" role="listbox" aria-label="玩家 1 可选分类"></ul>
         <div class="sel-species" id="spWrapLeft" hidden>
           <input class="sp-input" id="spLeft" type="text" placeholder="种名（可选，+200）" autocomplete="off">
@@ -612,6 +629,11 @@
           <span class="status" id="statusRight">选择中</span>
         </div>
         <div class="breadcrumb" id="crumbRight"></div>
+        <div class="sel-search"><input class="sel-search-input" id="searchRight" type="text" placeholder="搜索分类或物种…" autocomplete="off"></div>
+        <div class="sel-sort">
+          <button class="sel-sort-btn active" data-side="right" data-sort="initial">首字母</button>
+          <button class="sel-sort-btn" data-side="right" data-sort="obs">观察量</button>
+        </div>
         <ul class="options" id="optsRight" role="listbox" aria-label="玩家 2 可选分类"></ul>
         <div class="sel-species" id="spWrapRight" hidden>
           <input class="sp-input" id="spRight" type="text" placeholder="种名（可选，+200）" autocomplete="off">
@@ -718,7 +740,38 @@
         sortChildren();
       }
 
-      function childrenOf(id) { return CHILDREN[id] || []; }
+      function childrenOf(id, mode) {
+        var ids = (CHILDREN[id] || []).slice();
+        if (mode === 'obs') {
+          ids.sort(function (a, b) {
+            var d = (TREE[b].obs || 0) - (TREE[a].obs || 0);
+            if (d) return d;
+            return window.BioNameSort ? window.BioNameSort.compare(TREE[a].name, TREE[b].name) : 0;
+          });
+        } else if (window.BioNameSort) {
+          ids.sort(function (a, b) { return window.BioNameSort.compare(TREE[a].name, TREE[b].name); });
+        }
+        return ids;
+      }
+
+      function searchResultsFor(p) {
+        var q = p.search.trim().toLowerCase();
+        var hits = [];
+        Object.keys(TREE).forEach(function (id) {
+          if (TREE[id].name && TREE[id].name.toLowerCase().indexOf(q) !== -1) {
+            hits.push({ kind: 'taxon', id: id, name: TREE[id].name, rank: TREE[id].rank, obs: TREE[id].obs || 0 });
+          }
+        });
+        SPECIES.forEach(function (sp) {
+          if ((sp.name && sp.name.toLowerCase().indexOf(q) !== -1) ||
+              (sp.sci && sp.sci.toLowerCase().indexOf(q) !== -1)) {
+            hits.push({ kind: 'species', id: sp.id, name: sp.name, rank: '种', obs: TREE[sp.genus] ? (TREE[sp.genus].obs || 0) : 0, sp: sp });
+          }
+        });
+        if (p.sortMode === 'obs') hits.sort(function (a, b) { return b.obs - a.obs; });
+        else if (window.BioNameSort) hits.sort(function (a, b) { return window.BioNameSort.compare(a.name, b.name); });
+        return hits.slice(0, 60);
+      }
 
       function lineageIds(id) {
         var out = [];
@@ -754,7 +807,10 @@
 
       /* ---------------- 状态 ---------------- */
       function newPlayer(side) {
-        return { side: side, current: 'root', index: 0, locked: false, guess: null, auto: false };
+        return {
+          side: side, current: 'root', index: 0, locked: false,
+          guess: null, auto: false, search: '', sortMode: 'initial', items: []
+        };
       }
 
       var MAX_HP = 1500;
@@ -806,6 +862,8 @@
             root: document.getElementById('selLeft'),
             status: document.getElementById('statusLeft'),
             crumb: document.getElementById('crumbLeft'),
+            search: document.getElementById('searchLeft'),
+            sortBtns: document.querySelectorAll('#selLeft .sel-sort-btn'),
             opts: document.getElementById('optsLeft'),
             spWrap: document.getElementById('spWrapLeft'),
             spInput: document.getElementById('spLeft')
@@ -814,6 +872,8 @@
             root: document.getElementById('selRight'),
             status: document.getElementById('statusRight'),
             crumb: document.getElementById('crumbRight'),
+            search: document.getElementById('searchRight'),
+            sortBtns: document.querySelectorAll('#selRight .sel-sort-btn'),
             opts: document.getElementById('optsRight'),
             spWrap: document.getElementById('spWrapRight'),
             spInput: document.getElementById('spRight')
@@ -839,19 +899,37 @@
         });
         ui.crumb.innerHTML = crumb;
 
-        var kids = childrenOf(p.current);
-        if (!kids.length) {
-          ui.opts.innerHTML = '<li class="empty">已到最低层级</li>';
+        var items;
+        if (p.search.trim()) {
+          items = searchResultsFor(p);
+        } else {
+          items = childrenOf(p.current, p.sortMode).map(function (id) {
+            return { kind: 'taxon', id: id };
+          });
+        }
+        p.items = items;
+        if (!items.length) {
+          ui.opts.innerHTML = '<li class="empty">' + (p.search.trim() ? '没有匹配的分类或物种' : '已到最低层级') + '</li>';
           return;
         }
-        if (p.index >= kids.length) p.index = 0;
+        if (p.index >= items.length) p.index = 0;
 
-        ui.opts.innerHTML = kids.map(function (id, i) {
+        ui.opts.innerHTML = items.map(function (it, i) {
+          var name, rank, attr;
+          if (it.kind === 'species') {
+            name = it.name;
+            rank = '种 · ' + (it.obs || 0);
+            attr = 'data-species="' + it.id + '"';
+          } else {
+            name = TREE[it.id].name;
+            rank = TREE[it.id].rank + (p.sortMode === 'obs' && TREE[it.id].obs ? ' · ' + TREE[it.id].obs : '');
+            attr = 'data-id="' + it.id + '"';
+          }
           return '<li><button type="button" tabindex="-1" class="option' +
                  (i === p.index ? ' active' : '') + '" role="option" aria-selected="' +
-                 (i === p.index ? 'true' : 'false') + '" data-id="' + id + '">' +
-                 '<span class="opt-name">' + escapeHtml(TREE[id].name) + '</span>' +
-                 '<span class="rank">' + TREE[id].rank + '</span>' +
+                 (i === p.index ? 'true' : 'false') + '" ' + attr + '>' +
+                 '<span class="opt-name">' + escapeHtml(name) + '</span>' +
+                 '<span class="rank">' + escapeHtml(rank) + '</span>' +
                  '</button></li>';
         }).join('');
 
@@ -904,24 +982,35 @@
 
       /* ---------------- 操作 ---------------- */
       function selectedId(p) {
-        var kids = childrenOf(p.current);
+        if (p.search.trim() && p.items && p.items.length) {
+          var it = p.items[Math.min(p.index, p.items.length - 1)];
+          return it.kind === 'species' ? it.sp.genus : it.id;
+        }
+        var kids = childrenOf(p.current, p.sortMode);
         if (kids.length) return kids[Math.min(p.index, kids.length - 1)];
         return p.current === 'root' ? null : p.current;
       }
 
       function move(p, delta) {
         if (p.locked || state.over) return;
-        var kids = childrenOf(p.current);
-        if (kids.length < 2) return;
-        p.index = (p.index + delta + kids.length) % kids.length;
+        var list = p.search.trim() ? p.items : childrenOf(p.current, p.sortMode);
+        if (!list || list.length < 2) return;
+        p.index = (p.index + delta + list.length) % list.length;
         renderSide(p.side);
       }
 
       function back(p) {
         if (p.locked || state.over) return;
+        if (p.search) {
+          p.search = '';
+          if (els.sides[p.side].search) els.sides[p.side].search.value = '';
+          p.index = 0;
+          renderSide(p.side);
+          return;
+        }
         if (p.current === 'root') return;
         var parent = TREE[p.current].parent || 'root';
-        var siblings = childrenOf(parent);
+        var siblings = childrenOf(parent, p.sortMode);
         var at = siblings.indexOf(p.current);
         p.current = parent;
         p.index = at < 0 ? 0 : at;
@@ -930,12 +1019,34 @@
 
       function into(p) {
         if (p.locked || state.over) return;
-        var kids = childrenOf(p.current);
+        if (p.search) {
+          var it = p.items[Math.min(p.index, p.items.length - 1)];
+          if (!it) return;
+          if (it.kind === 'species') return selectSpecies(p, it.sp);
+          p.search = '';
+          if (els.sides[p.side].search) els.sides[p.side].search.value = '';
+          p.current = it.id;
+          p.index = 0;
+          renderSide(p.side);
+          return;
+        }
+        var kids = childrenOf(p.current, p.sortMode);
         if (!kids.length) return;
         p.current = kids[Math.min(p.index, kids.length - 1)];
         p.index = 0;
         renderSide(p.side);
         maybeLoadGenera(p);
+      }
+
+      function selectSpecies(p, sp) {
+        if (p.locked) return;
+        p.current = sp.genus;
+        p.index = 0;
+        p.search = '';
+        var ui = els.sides[p.side];
+        if (ui.search) ui.search.value = '';
+        if (ui.spInput) ui.spInput.value = sp.name;
+        renderSide(p.side);
       }
 
       function maybeLoadGenera(p) {
@@ -1420,6 +1531,48 @@
             }
           });
         }
+
+        var p = state.players[side];
+        var ui = els.sides[side];
+
+        if (ui.search) {
+          ui.search.addEventListener('input', function () {
+            p.search = this.value;
+            p.index = 0;
+            renderSide(side);
+          });
+        }
+
+        ui.opts.addEventListener('click', function (e) {
+          var b = e.target.closest('.option');
+          if (!b || p.locked || state.over) return;
+          var spId = b.getAttribute('data-species');
+          if (spId) {
+            var sp = SPECIES.find(function (s) { return s.id === spId; });
+            if (sp) selectSpecies(p, sp);
+            return;
+          }
+          p.current = b.getAttribute('data-id');
+          p.index = 0;
+          p.search = '';
+          if (ui.search) ui.search.value = '';
+          if (ui.spInput) ui.spInput.value = '';
+          renderSide(side);
+          maybeLoadGenera(p);
+        });
+
+        ui.sortBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            p.sortMode = btn.getAttribute('data-sort');
+            p.search = '';
+            if (ui.search) ui.search.value = '';
+            p.index = 0;
+            ui.sortBtns.forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            renderSide(side);
+          });
+        });
       });
 
       document.addEventListener('keydown', function (e) {

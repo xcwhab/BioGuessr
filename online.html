@@ -53,6 +53,19 @@
   .board { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
   .selector { border: 2.5px solid var(--line); border-radius: 14px; background: var(--paper); overflow: hidden; display: flex; flex-direction: column; }
   .crumb { padding: 10px 12px; border-bottom: 2px solid var(--line); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; }
+  .search-wrap { padding: 8px 10px 0; }
+  .search {
+    width: 100%; padding: 8px 10px; border: 2px solid var(--line); border-radius: 8px;
+    font-family: inherit; font-size: 13px; background: #fff; color: var(--ink);
+  }
+  .search::placeholder { color: #a9a698; }
+  .sort-row { display: flex; gap: 6px; padding: 6px 10px 0; }
+  .sort-btn {
+    border: 1.5px solid #d8d4c8; background: #fff; color: var(--muted);
+    border-radius: 999px; padding: 3px 9px; font-family: inherit; font-size: 11px;
+    font-weight: 700; cursor: pointer;
+  }
+  .sort-btn.active { border-color: var(--line); background: var(--ink); color: #f4f2ec; }
   .crumb button { border: 0; background: none; padding: 0; color: var(--muted); font-family: inherit; font-size: 12px; cursor: pointer; }
   .crumb .cur { color: var(--ink); font-weight: 800; }
   .options { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow-y: auto; }
@@ -142,6 +155,13 @@
       <main class="board">
         <section class="selector">
           <div class="crumb" id="crumb"></div>
+          <div class="search-wrap">
+            <input class="search" id="searchInput" type="text" placeholder="搜索分类或物种…" autocomplete="off">
+          </div>
+          <div class="sort-row">
+            <button class="sort-btn active" data-sort="initial">首字母</button>
+            <button class="sort-btn" data-sort="obs">观察量</button>
+          </div>
           <ul class="options" id="options"></ul>
           <div class="species" id="speciesWrap" hidden>
             <input id="speciesInput" type="text" placeholder="种名（可选，+200）" autocomplete="off">
@@ -149,6 +169,8 @@
           <div class="sel-foot">
             <button class="btn" id="submitBtn">确定</button>
             <p class="waiting" id="waiting" hidden>已提交，等待对手…</p>
+            <p class="waiting" id="submitCountdown" hidden></p>
+            <p class="waiting" id="gameMsg" hidden></p>
           </div>
         </section>
         <section class="stage">
@@ -171,6 +193,7 @@
       <p class="paths" id="oppPath"></p>
       <div class="tree" id="resTree"></div>
       <p class="paths" id="hpLine"></p>
+      <p class="paths" id="autoText" hidden></p>
       <div class="actions">
         <button class="btn" id="nextBtn">下一题</button>
       </div>
@@ -218,11 +241,15 @@
         oppHp: document.getElementById('oppHp'),
         oppFill: document.getElementById('oppFill'),
         crumb: document.getElementById('crumb'),
+        searchInput: document.getElementById('searchInput'),
+        sortBtns: document.querySelectorAll('.sort-btn'),
         options: document.getElementById('options'),
         speciesWrap: document.getElementById('speciesWrap'),
         speciesInput: document.getElementById('speciesInput'),
         submitBtn: document.getElementById('submitBtn'),
         waiting: document.getElementById('waiting'),
+        submitCountdown: document.getElementById('submitCountdown'),
+        gameMsg: document.getElementById('gameMsg'),
         stageImg: document.getElementById('stageImg'),
         credit: document.getElementById('credit'),
         result: document.getElementById('result'),
@@ -236,6 +263,7 @@
         oppPath: document.getElementById('oppPath'),
         resTree: document.getElementById('resTree'),
         hpLine: document.getElementById('hpLine'),
+        autoText: document.getElementById('autoText'),
         nextBtn: document.getElementById('nextBtn')
       };
 
@@ -254,10 +282,27 @@
         coinsAwarded: false,
         reward: 0,
         pendingMatch: null,
-        renderedRound: 0
+        renderedRound: 0,
+        submitTimer: null,
+        submitDeadline: 0,
+        autoNextTimer: null,
+        autoNextLeft: 0,
+        nextRequested: false,
+        sortMode: 'initial',
+        search: '',
+        pendingSince: 0
       };
 
       function log(msg) { els.lobbyStatus.textContent = msg; }
+
+      var gameMsgTimer = null;
+      function showGameMsg(msg) {
+        if (!els.gameMsg) return;
+        els.gameMsg.hidden = false;
+        els.gameMsg.textContent = msg;
+        if (gameMsgTimer) clearTimeout(gameMsgTimer);
+        gameMsgTimer = setTimeout(function () { els.gameMsg.hidden = true; }, 3500);
+      }
 
       var originalTitle = document.title;
       var titleTimer = null;
@@ -344,10 +389,24 @@
         var ids = Object.keys(TREE).filter(function (k) {
           return id === 'root' ? TREE[k].parent === null : TREE[k].parent === id;
         });
-        if (window.BioNameSort) {
+        if (S.sortMode === 'obs') {
+          ids.sort(function (a, b) {
+            var d = (TREE[b].obs || 0) - (TREE[a].obs || 0);
+            if (d) return d;
+            return window.BioNameSort ? window.BioNameSort.compare(TREE[a].name, TREE[b].name) : 0;
+          });
+        } else if (window.BioNameSort) {
           ids.sort(function (a, b) { return window.BioNameSort.compare(TREE[a].name, TREE[b].name); });
         }
         return ids;
+      }
+
+      function obsOf(id) {
+        if (id && id.indexOf('species:') === 0) {
+          var sp = SPECIES.find(function (s) { return s.id === id.slice(8); });
+          return sp && TREE[sp.genus] ? (TREE[sp.genus].obs || 0) : 0;
+        }
+        return TREE[id] ? (TREE[id].obs || 0) : 0;
       }
 
       function lineageIds(id) {
@@ -588,31 +647,90 @@
         });
       }
 
+      function renderOptions() {
+        var kids = childrenOf(S.current);
+        els.options.innerHTML = kids.map(function (id) {
+          var rank = (TREE[id] ? TREE[id].rank : '') +
+            (S.sortMode === 'obs' && TREE[id] && TREE[id].obs ? ' · ' + TREE[id].obs : '');
+          return '<li><button class="option" data-go="' + id + '">' +
+            '<span>' + escXml(TREE[id] ? TREE[id].name : id) + '</span>' +
+            '<span class="rank">' + escXml(rank) + '</span>' +
+            '</button></li>';
+        }).join('') || '<li style="padding:12px;color:#8a8779;font-size:13px">已到最低层级</li>';
+      }
+
+      function renderSearchResults() {
+        var q = S.search.trim().toLowerCase();
+        var hits = [];
+        Object.keys(TREE).forEach(function (id) {
+          if (TREE[id].name && TREE[id].name.toLowerCase().indexOf(q) !== -1) {
+            hits.push({ kind: 'taxon', id: id, name: TREE[id].name, rank: TREE[id].rank, obs: TREE[id].obs || 0 });
+          }
+        });
+        SPECIES.forEach(function (sp) {
+          if ((sp.name && sp.name.toLowerCase().indexOf(q) !== -1) ||
+              (sp.sci && sp.sci.toLowerCase().indexOf(q) !== -1)) {
+            hits.push({ kind: 'species', id: sp.id, name: sp.name, rank: '种', obs: obsOf('species:' + sp.id), sp: sp });
+          }
+        });
+
+        if (S.sortMode === 'obs') {
+          hits.sort(function (a, b) { return b.obs - a.obs; });
+        } else if (window.BioNameSort) {
+          hits.sort(function (a, b) { return window.BioNameSort.compare(a.name, b.name); });
+        }
+        hits = hits.slice(0, 60);
+
+        if (!hits.length) {
+          els.options.innerHTML = '<li style="padding:12px;color:#8a8779;font-size:13px">没有匹配的分类或物种</li>';
+          return;
+        }
+        els.options.innerHTML = hits.map(function (h) {
+          if (h.kind === 'species') {
+            return '<li><button class="option" data-species="' + h.id + '">' +
+              '<span>' + escXml(h.name) + '</span>' +
+              '<span class="rank">种 · ' + h.obs + '</span></button></li>';
+          }
+          return '<li><button class="option" data-go="' + h.id + '">' +
+            '<span>' + escXml(h.name) + '</span>' +
+            '<span class="rank">' + escXml(h.rank || '') +
+            (S.sortMode === 'obs' ? ' · ' + h.obs : '') + '</span></button></li>';
+        }).join('');
+      }
+
+      function selectSpecies(sp) {
+        if (S.locked || S.revealed) return;
+        S.current = sp.genus;
+        els.speciesInput.value = sp.name;
+        S.search = '';
+        els.searchInput.value = '';
+        renderSelector();
+      }
+
       function renderSelector() {
         var trail = lineageIds(S.current);
         var crumb = '<button data-go="root">生物</button>';
         trail.forEach(function (id) {
           crumb += '<span>›</span><button data-go="' + id + '">' +
-            (TREE[id] ? TREE[id].name : id) + '</button>';
+            escXml(TREE[id] ? TREE[id].name : id) + '</button>';
         });
         els.crumb.innerHTML = crumb;
 
-        var kids = childrenOf(S.current);
-        els.options.innerHTML = kids.map(function (id) {
-          return '<li><button class="option" data-go="' + id + '">' +
-            '<span>' + (TREE[id] ? TREE[id].name : id) + '</span>' +
-            '<span class="rank">' + (TREE[id] ? TREE[id].rank : '') + '</span>' +
-            '</button></li>';
-        }).join('') || '<li style="padding:12px;color:#8a8779;font-size:13px">已到最低层级</li>';
+        if (S.search.trim()) renderSearchResults();
+        else renderOptions();
 
         var genus = S.current !== 'root' && TREE[S.current] && TREE[S.current].rank === '属';
         els.speciesWrap.hidden = !genus;
         els.submitBtn.disabled = S.locked || S.current === 'root';
+        els.submitBtn.textContent = S.current === 'root' ? '请先选择分类' :
+          (S.locked ? '提交中…' : '确定');
       }
 
       function goTo(id) {
         if (S.locked || S.revealed) return;
         S.current = id;
+        S.search = '';
+        els.searchInput.value = '';
         renderSelector();
       }
 
@@ -625,6 +743,55 @@
         els.oppHp.textContent = opp.hp;
         els.meFill.style.width = Math.max(0, Math.min(100, me.hp / MAX_HP * 100)) + '%';
         els.oppFill.style.width = Math.max(0, Math.min(100, opp.hp / MAX_HP * 100)) + '%';
+      }
+
+      function clearSubmitCountdown() {
+        if (S.submitTimer) {
+          clearInterval(S.submitTimer);
+          S.submitTimer = null;
+        }
+        if (els.submitCountdown) els.submitCountdown.hidden = true;
+      }
+
+      function startSubmitCountdown() {
+        if (S.submitTimer || S.locked || S.revealed) return;
+        S.submitDeadline = Date.now() + 15000;
+        els.submitCountdown.hidden = false;
+        function tick() {
+          var left = Math.max(0, Math.ceil((S.submitDeadline - Date.now()) / 1000));
+          els.submitCountdown.textContent = '对方已提交，' + left + 's 后自动提交';
+          if (left <= 0) {
+            clearSubmitCountdown();
+            autoSubmit();
+          }
+        }
+        tick();
+        S.submitTimer = setInterval(tick, 250);
+      }
+
+      function clearAutoNext() {
+        if (S.autoNextTimer) {
+          clearInterval(S.autoNextTimer);
+          S.autoNextTimer = null;
+        }
+        if (els.autoText) els.autoText.hidden = true;
+      }
+
+      function startAutoNext() {
+        clearAutoNext();
+        if (!S.data || S.data.status === 'finished') return;
+        S.autoNextLeft = 8;
+        els.autoText.hidden = false;
+        els.autoText.textContent = '8s 后自动进入下一题';
+        S.autoNextTimer = setInterval(function () {
+          S.autoNextLeft -= 1;
+          if (S.autoNextLeft <= 0) {
+            clearAutoNext();
+            readyNext();
+            return;
+          }
+          els.autoText.textContent = S.autoNextLeft + 's 后自动进入下一题';
+        }, 1000);
       }
 
       function render(data) {
@@ -650,6 +817,9 @@
           S.current = 'root';
           S.locked = false;
           S.revealed = false;
+          S.nextRequested = false;
+          clearSubmitCountdown();
+          clearAutoNext();
           els.speciesInput.value = '';
           els.waiting.hidden = true;
           els.result.classList.remove('open');
@@ -661,7 +831,17 @@
         var me = S.role === 'p1' ? data.p1 : data.p2;
         var opp = S.role === 'p1' ? data.p2 : data.p1;
 
+        if (me.done) S.pendingSince = 0;
+        if (S.locked && !me.done && S.pendingSince && Date.now() - S.pendingSince > 12000) {
+          S.locked = false;
+          S.pendingSince = 0;
+          els.submitBtn.disabled = false;
+          showGameMsg('提交超时，请重试');
+          renderSelector();
+        }
+
         if (rd.revealed) {
+          clearSubmitCountdown();
           if (!S.revealed) {
             S.revealed = true;
             S.locked = true;
@@ -671,7 +851,15 @@
         } else {
           els.waiting.hidden = !me.done;
           els.submitBtn.disabled = me.done || S.locked;
-          if (!me.done) renderSelector();
+          if (me.done) {
+            els.waiting.textContent = '已提交，等待对手…';
+            clearSubmitCountdown();
+          } else if (opp.done) {
+            els.waiting.hidden = true;
+            startSubmitCountdown();
+          } else {
+            clearSubmitCountdown();
+          }
         }
       }
 
@@ -694,13 +882,16 @@
         });
         var dmgMult = 1 + Math.max(0, data.round - 3) * 0.5;
         els.hpLine.textContent = '伤害 ×' + dmgMult + ' · 剩余血量：' + me.hp + ' / ' + opp.hp;
-        els.nextBtn.hidden = false;
+        els.nextBtn.hidden = true;
         els.nextBtn.textContent = '下一题';
         els.result.classList.add('open');
+        startAutoNext();
       }
 
       function showFinished(data) {
         stopPoll();
+        clearSubmitCountdown();
+        clearAutoNext();
         var me = S.role === 'p1' ? data.p1 : data.p2;
         var opp = S.role === 'p1' ? data.p2 : data.p1;
         var isWin = data.winner !== 'draw' && ((data.winner === 'p1') === (S.role === 'p1'));
@@ -859,10 +1050,28 @@
       }
 
       function submitGuess() {
-        if (!S.matchId || S.locked || S.current === 'root') return;
+        if (!S.matchId) return showGameMsg('对局尚未连接');
+        if (S.revealed) return showGameMsg('本轮已结算，等待下一题');
+        if (S.locked) return showGameMsg('正在提交…');
+        if (S.current === 'root') return showGameMsg('请先选择分类');
+        sendGuess();
+      }
+
+      function autoSubmit() {
+        if (!S.matchId || S.locked || S.revealed) return;
+        sendGuess();
+      }
+
+      function sendGuess() {
+        if (!S.matchId || S.locked || S.revealed) return;
+        clearSubmitCountdown();
         S.locked = true;
+        S.pendingSince = Date.now();
         els.submitBtn.disabled = true;
+        els.submitBtn.textContent = '提交中…';
         els.waiting.hidden = false;
+        els.waiting.textContent = '已提交，等待对手…';
+        if (els.gameMsg) els.gameMsg.hidden = true;
         var guess = scoringIds(lineageIds(S.current));
         var species = els.speciesInput.value.trim();
         window.BioCloud.rpc('submit_guess', {
@@ -874,9 +1083,11 @@
         }).then(function () { pollMatch(); })
           .catch(function (err) {
             S.locked = false;
+            S.pendingSince = 0;
             els.submitBtn.disabled = false;
             els.waiting.hidden = true;
-            log(err.message || '提交失败');
+            showGameMsg(err.message || '提交失败，请重试');
+            renderSelector();
           });
       }
 
@@ -885,16 +1096,24 @@
           location.reload();
           return;
         }
+        if (S.nextRequested) return;
+        S.nextRequested = true;
+        clearAutoNext();
         els.nextBtn.disabled = true;
         window.BioCloud.rpc('ready_next', { p_match: S.matchId, p_round: S.round })
           .then(function () {
-            els.result.classList.remove('open');
             els.nextBtn.disabled = false;
             S.revealed = true;
             S.locked = false;
+            S.nextRequested = false;
+            els.autoText.hidden = false;
+            els.autoText.textContent = '已准备，等待对手…';
             pollMatch();
           })
-          .catch(function () { els.nextBtn.disabled = false; });
+          .catch(function () {
+            els.nextBtn.disabled = false;
+            S.nextRequested = false;
+          });
       }
 
       els.crumb.addEventListener('click', function (e) {
@@ -904,7 +1123,31 @@
 
       els.options.addEventListener('click', function (e) {
         var b = e.target.closest('.option');
-        if (b) goTo(b.getAttribute('data-go'));
+        if (!b) return;
+        var spId = b.getAttribute('data-species');
+        if (spId) {
+          var sp = SPECIES.find(function (s) { return s.id === spId; });
+          if (sp) selectSpecies(sp);
+          return;
+        }
+        goTo(b.getAttribute('data-go'));
+      });
+
+      els.searchInput.addEventListener('input', function () {
+        S.search = els.searchInput.value;
+        renderSelector();
+      });
+
+      els.sortBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          S.sortMode = btn.getAttribute('data-sort');
+          S.search = '';
+          els.searchInput.value = '';
+          els.sortBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+          renderSelector();
+        });
       });
 
       els.submitBtn.addEventListener('click', submitGuess);
