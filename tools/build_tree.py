@@ -271,6 +271,21 @@ def build(species_path, images_dir, out_js, img_prefix="assets/images/", delay=1
     kept = 0
     genus_done = {}
 
+    # Incremental builds keep the old tree, which may have been created before
+    # observation counts were merged. Refresh them from the backbone so the
+    # "观察量" sort stays meaningful.
+    if backbone_path is None or backbone_path == "":
+        backbone_path = os.path.join(REPO_ROOT, "data", "taxonomy.json")
+    if os.path.exists(backbone_path):
+        with open(backbone_path, encoding="utf-8") as fh:
+            backbone = json.load(fh)
+        refreshed = 0
+        for nid, node in (backbone.get("nodes") or {}).items():
+            if nid in tree and node.get("obs") is not None:
+                tree[nid]["obs"] = node["obs"]
+                refreshed += 1
+        log(f"obs refreshed for {refreshed} existing nodes")
+
     for item in species:
         sid = item["id"]
         sci = item["sci"]
