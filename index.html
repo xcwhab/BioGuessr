@@ -198,6 +198,31 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------- 难度选择 ---------- */
+  .diff-modal {
+    position: fixed; inset: 0; z-index: 120; display: grid; place-items: center;
+    background: rgba(12,12,9,.72); padding: 20px;
+  }
+  .diff-modal[hidden] { display: none; }
+  .diff-card {
+    width: min(460px, 100%); background: #fbfaf6; border: 2.5px solid var(--line);
+    border-radius: 18px; padding: 24px;
+  }
+  .diff-card h2 { margin: 0 0 4px; font-size: 24px; }
+  .diff-sub { margin: 0 0 16px; color: var(--muted); font-size: 12.5px; }
+  .diff-option {
+    display: block; width: 100%; text-align: left; margin-bottom: 10px;
+    border: 2px solid var(--line); border-radius: 12px; background: #fff;
+    padding: 13px 15px; font-family: inherit; cursor: pointer;
+  }
+  .diff-option:hover { background: #f2efe4; }
+  .diff-option strong { display: block; font-size: 16px; margin-bottom: 3px; }
+  .diff-option span { font-size: 12px; color: var(--muted); }
+  .diff-cancel {
+    width: 100%; border: 0; background: none; padding: 9px; font-family: inherit;
+    font-size: 13px; color: var(--muted); cursor: pointer;
+  }
+
   /* ---------- 响应式 ---------- */
   @media (max-width: 640px) {
     .app { padding: 20px 18px 36px; }
@@ -295,6 +320,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <div class="diff-modal" id="diffModal" hidden>
+    <div class="diff-card">
+      <h2>选择难度</h2>
+      <p class="diff-sub">每日挑战固定为困难模式</p>
+      <button class="diff-option" data-diff="simple">
+        <strong>简单版</strong>
+        <span>8 选 1 · 答对 1000 / 答错 0 · 5–30 秒衰减</span>
+      </button>
+      <button class="diff-option" data-diff="hard">
+        <strong>困难版</strong>
+        <span>分类树逐级选择 · 当前形式 · 生态币 +100</span>
+      </button>
+      <button class="diff-cancel" id="diffCancel">取消</button>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -365,14 +406,39 @@
       document.querySelectorAll('.menu-card').forEach(function (card) {
         card.addEventListener('click', function () {
           var action = card.getAttribute('data-action');
-          if (action === 'duo') { location.href = 'duo.html'; return; }
-          if (action === 'online') { location.href = 'online.html'; return; }
-          if (action === 'single') { location.href = 'guess.html?mode=single'; return; }
           if (action === 'daily') { location.href = 'guess.html?mode=daily'; return; }
           if (action === 'gacha') { location.href = 'gacha.html'; return; }
-          var label = { online: '在线匹配', gacha: '抽卡' }[action] || '该功能';
-          toast('「' + label + '」功能开发中');
+          openDiff(action);
         });
+      });
+
+      var diffModal = document.getElementById('diffModal');
+      var pendingAction = null;
+
+      function openDiff(action) {
+        pendingAction = action;
+        diffModal.hidden = false;
+      }
+
+      function closeDiff() {
+        diffModal.hidden = true;
+        pendingAction = null;
+      }
+
+      document.querySelectorAll('.diff-option').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var diff = btn.getAttribute('data-diff');
+          var action = pendingAction;
+          if (!action) return;
+          if (action === 'single') location.href = 'guess.html?mode=single&diff=' + diff;
+          else if (action === 'duo') location.href = 'duo.html?diff=' + diff;
+          else if (action === 'online') location.href = 'online.html?diff=' + diff;
+        });
+      });
+
+      document.getElementById('diffCancel').addEventListener('click', closeDiff);
+      diffModal.addEventListener('click', function (e) {
+        if (e.target === diffModal) closeDiff();
       });
 
       // 在其它标签页（个人中心）登录或退出后，回到这里能立即看到最新状态

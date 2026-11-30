@@ -153,6 +153,18 @@
     width: 100%; padding: 9px 11px; border: 2px solid var(--amber); border-radius: 8px;
     font-family: inherit; font-size: 13px; background: #fff; color: var(--ink);
   }
+  .selector.simple .breadcrumb,
+  .selector.simple .search-wrap,
+  .selector.simple .sort-row,
+  .selector.simple .species-wrap,
+  .selector.simple .selector-foot { display: none; }
+  .selector.simple .options { padding: 12px; gap: 8px; }
+  .simple-choice { min-height: 44px; }
+  .simple-choice small { display: block; font-size: 10px; color: var(--muted); font-style: italic; }
+  .stage-loading {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; color: var(--muted); background: rgba(244,242,236,.72);
+  }
 
   .options {
     list-style: none;
@@ -508,6 +520,8 @@
       var params = new URLSearchParams(location.search || '');
       var MODE = params.get('mode') === 'daily' ? 'daily' :
                  (params.get('mode') === 'single' ? 'single' : 'multi');
+      var DIFF = MODE === 'daily' ? 'hard' :
+        (params.get('diff') === 'simple' ? 'simple' : 'hard');
       var selectorSort = 'initial';
       var TOTAL_ROUNDS = MODE === 'daily' ? 5 :
         Math.max(1, parseInt(params.get('rounds') || '5', 10) || 5);
@@ -517,6 +531,9 @@
         answer: null,
         current: 'root',
         round: 0,
+        options: [],
+        choice: null,
+        imageReady: false,
         locked: false,
         totalScore: 0,
         roundStart: 0,
@@ -572,6 +589,7 @@
       if (MODE === 'daily') state.dailyPool = buildDailyPool();
 
       var els = {
+        selector: document.querySelector('.selector'),
         breadcrumb: document.getElementById('breadcrumb'),
         options: document.getElementById('options'),
         searchInput: document.getElementById('searchInput'),
@@ -701,12 +719,13 @@
       }
 
       function renderSelector() {
+        if (DIFF === 'simple') { renderSimpleOptions(); return; }
         renderBreadcrumb();
         if (els.searchInput && els.searchInput.value.trim()) renderSearch();
         else renderOptions();
         var genusMode = isGenusSelected();
         if (els.speciesWrap) els.speciesWrap.hidden = !genusMode;
-        els.submit.disabled = state.current === 'root' || state.locked;
+        els.submit.disabled = state.current === 'root' || state.locked || !state.imageReady;
       }
 
       function renderSearch() {
@@ -765,12 +784,29 @@
         var src = state.roundImage || sp.img;
         if (window.BioProtected) window.BioProtected.applyStage(els.stage, sp.sci);
         var html = '<img alt="待识别物种" src="' + src + '">' +
+                   '<span class="stage-loading">图片加载中…</span>' +
                    '<span class="credit">' + sp.credit + '</span>';
         els.stage.innerHTML = html;
         var img = els.stage.querySelector('img');
-        img.addEventListener('error', function () {
-          els.stage.innerHTML = '<span class="fallback">❓</span>';
-        });
+        var loading = els.stage.querySelector('.stage-loading');
+
+        function begin() {
+          if (state.imageReady) return;
+          state.imageReady = true;
+          state.roundStart = Date.now();
+          if (loading) loading.remove();
+          if (DIFF === 'simple') renderSimpleOptions();
+          else renderSelector();
+        }
+
+        if (img.complete && img.naturalWidth) begin();
+        else {
+          img.addEventListener('load', begin);
+          img.addEventListener('error', function () {
+            els.stage.innerHTML = '<span class="fallback">❓</span>';
+            begin();
+          });
+        }
       }
 
       /* ---------------- 渲染：结算图 ---------------- */
@@ -949,6 +985,69 @@
         return 1 - 0.5 * (seconds - 25) / 35;
       }
 
+      // Full score until 5s, linear decay to half at 30s (simple mode).
+      function simpleTimeFactor(seconds) {
+        if (seconds <= 5) return 1;
+        if (seconds >= 30) return 0.5;
+        return 1 - 0.5 * (seconds - 5) / 25;
+      }
+
+      function pickOptions(sp) {
+        var pool = SPECIES.filter(function (s) { return s.img && s.id !== sp.id; });
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        var opts = pool.slice(0, 7);
+        opts.push(sp);
+        for (var k = opts.length - 1; k > 0; k--) {
+          var m = Math.floor(Math.random() * (k + 1));
+          var q = opts[k]; opts[k] = opts[m]; opts[m] = q;
+        }
+        return opts;
+      }
+
+      function renderSimpleOptions() {
+        if (DIFF !== 'simple') return;
+        els.selector.classList.add('simple');
+        els.options.innerHTML = state.options.map(function (sp) {
+          return '<li><button class="option simple-choice" data-choice="' + sp.id + '"' +
+            (state.imageReady ? '' : ' disabled') + '>' +
+            '<span>' + escapeHtml(sp.name) + '<small>' + escapeHtml(sp.sci || '') + '</small></span>' +
+            '</button></li>';
+        }).join('');
+      }
+
+      function submitChoice(id) {
+        if (DIFF !== 'simple' || state.locked || !state.imageReady) return;
+        var sp = state.answer;
+        var correct = id === sp.id;
+        var elapsed = state.roundStart ? (Date.now() - state.roundStart) / 1000 : 30;
+        var score = correct ? Math.round(1000 * simpleTimeFactor(elapsed)) : 0;
+        state.locked = true;
+        state.choice = id;
+        state.totalScore += score;
+        state.roundLog.push({
+          name: sp.name, sci: sp.sci, img: sp.img,
+          score: score, choice: id, correct: correct, diff: 'simple'
+        });
+
+        els.resKicker.textContent = correct ? '回答正确' : '回答错误';
+        els.resName.textContent = '答案：' + sp.name;
+        els.resSci.textContent = sp.sci;
+        els.resScore.textContent = '+' + score;
+        els.resScore.classList.toggle('zero', score === 0);
+        els.resScore.classList.toggle('gold', correct);
+        els.resTree.innerHTML = '';
+        els.resDesc.textContent = correct
+          ? '用时 ' + elapsed.toFixed(1) + ' 秒 · 获得 ' + score + ' 分'
+          : '正确答案：' + sp.name + ' · 获得 0 分';
+        els.result.classList.add('open');
+
+        var protect = window.BioProtected ? window.BioProtected.award(sp.sci) : null;
+        if (window.BioProtected) window.BioProtected.paintAward(els.protectAward, protect);
+      }
+
       function startRound() {
         state.round += 1;
         if (state.round === 1) {
@@ -959,24 +1058,31 @@
         }
         state.locked = false;
         state.current = 'root';
+        state.choice = null;
+        state.imageReady = false;
+        state.roundStart = 0;
         state.answer = pickAnswer();
         state.roundImage = pickRoundImage(state.answer);
+        state.options = DIFF === 'simple' ? pickOptions(state.answer) : [];
         if (els.protectAward) els.protectAward.hidden = true;
-        state.roundStart = Date.now();
         els.roundLabel.textContent = MODE === 'daily'
           ? '每日挑战 · 第 ' + state.round + ' / ' + TOTAL_ROUNDS + ' 题'
           : (MODE === 'single'
-              ? '第 ' + state.round + ' / ' + TOTAL_ROUNDS + ' 题'
+              ? (DIFF === 'simple' ? '简单 · ' : '困难 · ') + '第 ' + state.round + ' / ' + TOTAL_ROUNDS + ' 题'
               : '第 ' + state.round + ' 题');
         els.result.classList.remove('open');
         if (els.searchInput) els.searchInput.value = '';
         if (els.speciesInput) els.speciesInput.value = '';
-        renderSelector();
+        if (DIFF === 'simple') renderSimpleOptions();
+        else {
+          els.selector.classList.remove('simple');
+          renderSelector();
+        }
         renderStage(state.answer);
       }
 
       function submitGuess() {
-        if (state.locked || state.current === 'root') return;
+        if (state.locked || state.current === 'root' || !state.imageReady) return;
         state.locked = true;
         els.submit.disabled = true;
 
@@ -1087,17 +1193,22 @@
             els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 今日奖励已领取';
           }
         } else {
+          var singleReward = DIFF === 'hard' ? 100 : 50;
           if (!state.coinAwarded && window.BioCoins) {
             state.coinAwarded = true;
-            window.BioCoins.add(50);
+            window.BioCoins.add(singleReward);
           }
-          els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 满分 ' + (TOTAL_ROUNDS * 1000);
+          els.totalDesc.textContent = TOTAL_ROUNDS + ' 题 · 生态币 +' + singleReward +
+            ' · 满分 ' + (TOTAL_ROUNDS * 1000);
         }
         els.result.classList.remove('open');
         els.totalScore.textContent = state.totalScore;
         els.summary.classList.add('open');
         if (MODE === 'single' || MODE === 'daily') {
-          saveMatch({ ts: Date.now(), mode: MODE, total: state.totalScore, rounds: state.roundLog.slice() });
+          saveMatch({
+            ts: Date.now(), mode: MODE, diff: DIFF,
+            total: state.totalScore, rounds: state.roundLog.slice()
+          });
         }
       }
 
@@ -1134,6 +1245,8 @@
       els.options.addEventListener('click', function (e) {
         var btn = e.target.closest('.option');
         if (!btn) return;
+        var choice = btn.getAttribute('data-choice');
+        if (choice) { submitChoice(choice); return; }
         var spId = btn.getAttribute('data-species');
         if (spId) {
           var sp = SPECIES.find(function (s) { return s.id === spId; });

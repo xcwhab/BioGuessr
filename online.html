@@ -69,6 +69,14 @@
   .crumb button { border: 0; background: none; padding: 0; color: var(--muted); font-family: inherit; font-size: 12px; cursor: pointer; }
   .crumb .cur { color: var(--ink); font-weight: 800; }
   .options { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow-y: auto; }
+  .selector.simple .crumb,
+  .selector.simple .search-wrap,
+  .selector.simple .sort-row,
+  .selector.simple .species,
+  .selector.simple #submitBtn { display: none; }
+  .selector.simple .options { padding: 10px; }
+  .simple-choice { min-height: 44px; }
+  .simple-choice small { display: block; font-size: 10px; color: var(--muted); font-style: italic; }
   .option {
     width: 100%; display: flex; justify-content: space-between; align-items: center;
     border: 1.5px solid transparent; background: none; border-radius: 8px;
@@ -224,6 +232,7 @@
       var MAX_HP = 1500;
       var params = new URLSearchParams(location.search || '');
       var DIRECT_MATCH = params.get('match');
+      var DIFF = params.get('diff') === 'simple' ? 'simple' : 'hard';
 
       var els = {
         lobby: document.getElementById('lobby'),
@@ -240,6 +249,7 @@
         oppName: document.getElementById('oppName'),
         oppHp: document.getElementById('oppHp'),
         oppFill: document.getElementById('oppFill'),
+        selector: document.querySelector('.selector'),
         crumb: document.getElementById('crumb'),
         searchInput: document.getElementById('searchInput'),
         sortBtns: document.querySelectorAll('.sort-btn'),
@@ -290,7 +300,11 @@
         nextRequested: false,
         sortMode: 'initial',
         search: '',
-        pendingSince: 0
+        pendingSince: 0,
+        diff: DIFF,
+        choice: null,
+        imageReady: false,
+        loadedRound: 0
       };
 
       function log(msg) { els.lobbyStatus.textContent = msg; }
@@ -359,7 +373,7 @@
       }
 
       function openMatchTab(id) {
-        var url = 'online.html?match=' + encodeURIComponent(id);
+        var url = 'online.html?match=' + encodeURIComponent(id) + '&diff=' + S.diff;
         var w = null;
         try { w = window.open(url, '_blank'); } catch (e) { /* ignore */ }
         notifyMatch();
@@ -374,7 +388,7 @@
 
       function enterPendingMatch() {
         if (!S.pendingMatch) return;
-        var url = 'online.html?match=' + encodeURIComponent(S.pendingMatch);
+        var url = 'online.html?match=' + encodeURIComponent(S.pendingMatch) + '&diff=' + S.diff;
         var w = null;
         try { w = window.open(url, '_blank'); } catch (e) { /* ignore */ }
         if (!w) location.href = url;
@@ -627,6 +641,26 @@
         } catch (e) { return 0; }
       }
 
+      function simpleOptions(sp) {
+        var pool = SPECIES.filter(function (s) { return s.img && s.id !== sp.id; });
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+        }
+        var opts = pool.slice(0, 7);
+        opts.push(sp);
+        for (var k = opts.length - 1; k > 0; k--) {
+          var m = Math.floor(Math.random() * (k + 1));
+          var q = opts[k]; opts[k] = opts[m]; opts[m] = q;
+        }
+        return opts.map(function (s) { return { id: s.id, name: s.name, sci: s.sci }; });
+      }
+
+      function choiceName(id) {
+        var sp = SPECIES.find(function (s) { return s.id === id; });
+        return sp ? sp.name : '未选择';
+      }
+
       function generateRounds() {
         var pool = SPECIES.filter(function (s) { return s.img; });
         var picked = [];
@@ -642,7 +676,8 @@
             sci: sp.sci,
             img: pickImage(sp),
             path: answerPath(sp),
-            genus: sp.genus
+            genus: sp.genus,
+            options: DIFF === 'simple' ? simpleOptions(sp) : null
           };
         });
       }
@@ -698,6 +733,23 @@
         }).join('');
       }
 
+      function renderSimpleChoices() {
+        var opts = (S.data && S.data.round_data && S.data.round_data.options) || [];
+        els.selector.classList.add('simple');
+        els.options.innerHTML = opts.map(function (o) {
+          return '<li><button class="option simple-choice" data-choice="' + o.id + '"' +
+            (S.locked || S.revealed || !S.imageReady ? ' disabled' : '') + '>' +
+            '<span>' + escXml(o.name) + '<small>' + escXml(o.sci || '') + '</small></span>' +
+            '</button></li>';
+        }).join('') || '<li style="padding:12px;color:#8a8779;font-size:13px">加载题目中…</li>';
+      }
+
+      function sendChoice(id) {
+        if (S.diff !== 'simple' || S.locked || S.revealed || !S.imageReady) return;
+        S.choice = id;
+        sendGuess();
+      }
+
       function selectSpecies(sp) {
         if (S.locked || S.revealed) return;
         S.current = sp.genus;
@@ -721,7 +773,7 @@
 
         var genus = S.current !== 'root' && TREE[S.current] && TREE[S.current].rank === '属';
         els.speciesWrap.hidden = !genus;
-        els.submitBtn.disabled = S.locked || S.current === 'root';
+        els.submitBtn.disabled = S.locked || S.current === 'root' || !S.imageReady;
         els.submitBtn.textContent = S.current === 'root' ? '请先选择分类' :
           (S.locked ? '提交中…' : '确定');
       }
@@ -798,6 +850,7 @@
         S.data = data;
         S.role = data.role;
         S.round = data.round;
+        S.diff = data.diff || S.diff;
         els.roundLabel.textContent = '在线匹配 · 第 ' + data.round + ' 题';
         renderHp(data);
 
@@ -819,6 +872,9 @@
           S.revealed = false;
           S.nextRequested = false;
           S.search = '';
+          S.choice = null;
+          S.imageReady = false;
+          S.loadedRound = 0;
           if (els.searchInput) els.searchInput.value = '';
           clearSubmitCountdown();
           clearAutoNext();
@@ -827,7 +883,31 @@
           els.result.classList.remove('open');
           els.stageImg.src = rd.img;
           els.credit.textContent = '';
-          renderSelector();
+          var roundNow = data.round;
+          function markLoaded() {
+            if (S.loadedRound === roundNow) return;
+            S.loadedRound = roundNow;
+            window.BioCloud.rpc('round_loaded', { p_match: S.matchId, p_round: roundNow })
+              .then(function () { pollMatch(); })
+              .catch(function () {});
+          }
+          els.stageImg.onload = markLoaded;
+          els.stageImg.onerror = markLoaded;
+          if (els.stageImg.complete) markLoaded();
+          if (S.diff === 'simple') renderSimpleChoices();
+          else {
+            els.selector.classList.remove('simple');
+            renderSelector();
+          }
+        }
+
+        var readyNow = !!(rd.p1_loaded && rd.p2_loaded);
+        if (S.imageReady !== readyNow) {
+          S.imageReady = readyNow;
+          if (readyNow) {
+            if (S.diff === 'simple') renderSimpleChoices();
+            else renderSelector();
+          }
         }
 
         var me = S.role === 'p1' ? data.p1 : data.p2;
@@ -878,11 +958,17 @@
         els.rightScore.textContent = '+' + (opp.score || 0);
         els.leftScore.classList.toggle('gold', !!me.hit);
         els.rightScore.classList.toggle('gold', !!opp.hit);
-        els.myPath.innerHTML = '<b>我的答案：</b>' + pathText(me.guess);
-        els.oppPath.innerHTML = '<b>对手答案：</b>' + pathText(opp.guess);
-        els.resTree.innerHTML = buildTreeSVG(me.guess, ans.path, opp.guess, {
-          left: !!me.hit, right: !!opp.hit
-        });
+        els.myPath.innerHTML = '<b>我的答案：</b>' +
+          (S.diff === 'simple' ? escXml(choiceName(me.choice)) : pathText(me.guess));
+        els.oppPath.innerHTML = '<b>对手答案：</b>' +
+          (S.diff === 'simple' ? escXml(choiceName(opp.choice)) : pathText(opp.guess));
+        if (S.diff === 'simple') {
+          els.resTree.innerHTML = '';
+        } else {
+          els.resTree.innerHTML = buildTreeSVG(me.guess, ans.path, opp.guess, {
+            left: !!me.hit, right: !!opp.hit
+          });
+        }
         var dmgMult = 1 + Math.max(0, data.round - 3) * 0.5;
         els.hpLine.textContent = '伤害 ×' + dmgMult + ' · 剩余血量：' + me.hp + ' / ' + opp.hp;
         els.nextBtn.hidden = true;
@@ -902,7 +988,7 @@
 
         if (!S.coinsAwarded) {
           S.coinsAwarded = true;
-          var reward = isWin ? 100 : 50;
+          var reward = isWin ? (S.diff === 'hard' ? 100 : 50) : 50;
           if (window.BioCoins) window.BioCoins.add(reward);
           S.reward = reward;
         }
@@ -956,16 +1042,17 @@
             return {
               name: r.name, sci: r.sci, img: r.img,
               leftScore: r.p1_score, rightScore: r.p2_score,
-              leftGuessPath: pathText(r.p1_guess), rightGuessPath: pathText(r.p2_guess),
+              leftGuessPath: S.diff === 'simple' ? choiceName(r.p1_choice) : pathText(r.p1_guess),
+              rightGuessPath: S.diff === 'simple' ? choiceName(r.p2_choice) : pathText(r.p2_guess),
               leftSpeciesHit: r.p1_hit, rightSpeciesHit: r.p2_hit,
-              svg: buildTreeSVG(r.p1_guess, r.path, r.p2_guess, {
+              svg: S.diff === 'simple' ? '' : buildTreeSVG(r.p1_guess, r.path, r.p2_guess, {
                 left: !!r.p1_hit, right: !!r.p2_hit
               }),
               hpLeft: hp1, hpRight: hp2
             };
           });
           var rec = {
-            ts: Date.now(), mode: 'online', winner: data.winner,
+            ts: Date.now(), mode: 'online', diff: S.diff, winner: data.winner,
             left: { score: data.p1.total, hp: data.p1.hp },
             right: { score: data.p2.total, hp: data.p2.hp },
             rounds: rounds
@@ -1010,7 +1097,7 @@
         if (S.queuePoll) return;
         S.queuePoll = setInterval(function () {
           window.BioCloud.rpc('join_queue', {
-            p_name: S.profile.name, p_uid: S.profile.uid || 0
+            p_name: S.profile.name, p_uid: S.profile.uid || 0, p_diff: S.diff
           }).then(function (res) {
             if (res.match_id) {
               clearInterval(S.queuePoll);
@@ -1030,7 +1117,7 @@
         els.cancelBtn.hidden = false;
         log('正在匹配…');
         window.BioCloud.rpc('join_queue', {
-          p_name: S.profile.name, p_uid: S.profile.uid || 0
+          p_name: S.profile.name, p_uid: S.profile.uid || 0, p_diff: S.diff
         }).then(function (res) {
           if (res.match_id) handleMatched(res);
           else {
@@ -1059,6 +1146,13 @@
         if (!S.matchId) return showGameMsg('对局尚未连接');
         if (S.revealed) return showGameMsg('本轮已结算，等待下一题');
         if (S.locked) return showGameMsg('正在提交…');
+        if (S.diff === 'simple') {
+          if (!S.imageReady) return showGameMsg('图片加载中…');
+          if (!S.choice) return showGameMsg('请选择一个物种');
+          sendGuess();
+          return;
+        }
+        if (!S.imageReady) return showGameMsg('图片加载中…');
         if (S.current === 'root') return showGameMsg('请先选择分类');
         sendGuess();
       }
@@ -1075,6 +1169,7 @@
         S.pendingSince = Date.now();
         els.submitBtn.disabled = true;
         els.submitBtn.textContent = '提交中…';
+        if (S.diff === 'simple') renderSimpleChoices();
         els.waiting.hidden = false;
         els.waiting.textContent = '已提交，等待对手…';
         if (els.gameMsg) els.gameMsg.hidden = true;
@@ -1083,9 +1178,10 @@
         window.BioCloud.rpc('submit_guess', {
           p_match: S.matchId,
           p_round: S.round,
-          p_guess: guess,
-          p_species: species,
-          p_bonus: equipBonus()
+          p_guess: S.diff === 'simple' ? [] : guess,
+          p_species: S.diff === 'simple' ? '' : species,
+          p_bonus: equipBonus(),
+          p_choice: S.diff === 'simple' ? S.choice : null
         }).then(function () { pollMatch(); })
           .catch(function (err) {
             S.locked = false;
@@ -1130,6 +1226,8 @@
       els.options.addEventListener('click', function (e) {
         var b = e.target.closest('.option');
         if (!b) return;
+        var choice = b.getAttribute('data-choice');
+        if (choice) { sendChoice(choice); return; }
         var spId = b.getAttribute('data-species');
         if (spId) {
           var sp = SPECIES.find(function (s) { return s.id === spId; });

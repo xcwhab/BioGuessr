@@ -6,12 +6,14 @@ create table if not exists public.match_queue (
   name text,
   uid bigint,
   rating int not null default 1000,
+  diff text not null default 'hard',
   created_at timestamptz not null default now(),
   last_seen timestamptz not null default now()
 );
 
 alter table public.match_queue add column if not exists rating int not null default 1000;
 alter table public.match_queue add column if not exists last_seen timestamptz not null default now();
+alter table public.match_queue add column if not exists diff text not null default 'hard';
 
 create table if not exists public.matches (
   id uuid primary key default gen_random_uuid(),
@@ -31,12 +33,14 @@ create table if not exists public.matches (
   p2_mult numeric not null default 1,
   p1_delta int not null default 0,
   p2_delta int not null default 0,
+  diff text not null default 'hard',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
 
 alter table public.matches add column if not exists p1_delta int not null default 0;
 alter table public.matches add column if not exists p2_delta int not null default 0;
+alter table public.matches add column if not exists diff text not null default 'hard';
 
 create table if not exists public.match_rounds (
   match_id uuid references public.matches (id) on delete cascade,
@@ -47,6 +51,9 @@ create table if not exists public.match_rounds (
   img text,
   path jsonb,
   genus text,
+  options jsonb,
+  p1_choice text,
+  p2_choice text,
   p1_guess jsonb,
   p2_guess jsonb,
   p1_species text,
@@ -63,6 +70,8 @@ create table if not exists public.match_rounds (
   p2_done boolean default false,
   p1_ready boolean default false,
   p2_ready boolean default false,
+  p1_loaded boolean default false,
+  p2_loaded boolean default false,
   revealed boolean default false,
   started_at timestamptz default now(),
   primary key (match_id, round)
@@ -72,6 +81,11 @@ alter table public.match_rounds add column if not exists p1_bonus int default 0;
 alter table public.match_rounds add column if not exists p2_bonus int default 0;
 alter table public.match_rounds add column if not exists p1_hp_after int;
 alter table public.match_rounds add column if not exists p2_hp_after int;
+alter table public.match_rounds add column if not exists options jsonb;
+alter table public.match_rounds add column if not exists p1_choice text;
+alter table public.match_rounds add column if not exists p2_choice text;
+alter table public.match_rounds add column if not exists p1_loaded boolean default false;
+alter table public.match_rounds add column if not exists p2_loaded boolean default false;
 
 -- Existing ratings are clamped to the 800-2400 range.
 update public.profiles set score = greatest(800, least(2400, score));
@@ -84,8 +98,11 @@ revoke all on public.matches from anon, authenticated;
 revoke all on public.match_rounds from anon, authenticated;
 
 -- Rating-aware queue. The acceptable rating gap starts at ±80 and grows by
--- +20 every 10s of waiting, capped at ±600.
-create or replace function public.join_queue(p_name text, p_uid bigint)
+-- +20 every 10s of waiting, capped at ±600. Players only pair within the
+-- same difficulty (simple / hard).
+drop function if exists public.join_queue(text, bigint);
+
+create or replace function public.join_queue(p_name text, p_uid bigint, p_diff text default 'hard')
 returns jsonb
 language plpgsql
 security definer
@@ -99,8 +116,10 @@ declare
   other public.match_queue;
   m public.matches;
   existing uuid;
+  diff_mode text;
 begin
   if me is null then raise exception 'not logged in'; end if;
+  diff_mode := case when p_diff = 'simple' then 'simple' else 'hard' end;
 
   update public.matches set status = 'finished', updated_at = now()
    where status = 'playing' and updated_at < now() - interval '15 minutes';
@@ -125,6 +144,7 @@ begin
   select * into other
     from public.match_queue q
    where q.user_id <> me
+     and q.diff = diff_mode
      and abs(q.rating - my_rating) <= greatest(
        my_tol,
        least(600, 80 + 20 * floor(extract(epoch from (now() - q.created_at)) / 10))
@@ -134,24 +154,25 @@ begin
    for update;
 
   if other.user_id is not null then
-    insert into public.matches (p1, p2, p1_name, p2_name, p1_uid, p2_uid, status)
-    values (other.user_id, me, other.name, p_name, other.uid, p_uid, 'playing')
+    insert into public.matches (p1, p2, p1_name, p2_name, p1_uid, p2_uid, status, diff)
+    values (other.user_id, me, other.name, p_name, other.uid, p_uid, 'playing', diff_mode)
     returning * into m;
     delete from public.match_queue where user_id in (me, other.user_id);
     return jsonb_build_object(
-      'match_id', m.id, 'waiting', false, 'initiator', true, 'gap', my_tol
+      'match_id', m.id, 'waiting', false, 'initiator', true, 'gap', my_tol, 'diff', diff_mode
     );
   end if;
 
-  insert into public.match_queue (user_id, name, uid, rating, last_seen)
-  values (me, p_name, p_uid, my_rating, now())
+  insert into public.match_queue (user_id, name, uid, rating, last_seen, diff)
+  values (me, p_name, p_uid, my_rating, now(), diff_mode)
   on conflict (user_id) do update
     set name = excluded.name,
         uid = excluded.uid,
         rating = excluded.rating,
-        last_seen = now();
+        last_seen = now(),
+        diff = excluded.diff;
 
-  return jsonb_build_object('waiting', true, 'gap', my_tol, 'waited', floor(my_wait));
+  return jsonb_build_object('waiting', true, 'gap', my_tol, 'waited', floor(my_wait), 'diff', diff_mode);
 end;
 $$;
 
@@ -185,7 +206,7 @@ begin
   end if;
 
   insert into public.match_rounds
-    (match_id, round, node_id, name, sci, img, path, genus, started_at)
+    (match_id, round, node_id, name, sci, img, path, genus, options, started_at)
   select
     p_match,
     (item->>'round')::int,
@@ -195,7 +216,8 @@ begin
     item->>'img',
     item->'path',
     item->>'genus',
-    case when (item->>'round')::int = 1 then now() else null end
+    item->'options',
+    null
   from jsonb_array_elements(p_rounds) item;
 
   update public.matches set status = 'playing', round = 1, updated_at = now() where id = p_match;
@@ -224,11 +246,13 @@ begin
     'id', m.id,
     'role', case when me = m.p1 then 'p1' else 'p2' end,
     'status', m.status,
+    'diff', m.diff,
     'round', m.round,
     'p1', jsonb_build_object(
       'name', m.p1_name, 'uid', m.p1_uid, 'hp', m.p1_hp, 'total', m.p1_total, 'mult', m.p1_mult,
       'delta', m.p1_delta,
       'done', coalesce(r.p1_done, false), 'ready', coalesce(r.p1_ready, false),
+      'choice', case when r.revealed then r.p1_choice else null end,
       'score', case when r.revealed then r.p1_score else null end,
       'guess', case when r.revealed then r.p1_guess else null end,
       'species', case when r.revealed then r.p1_species else null end,
@@ -238,6 +262,7 @@ begin
       'name', m.p2_name, 'uid', m.p2_uid, 'hp', m.p2_hp, 'total', m.p2_total, 'mult', m.p2_mult,
       'delta', m.p2_delta,
       'done', coalesce(r.p2_done, false), 'ready', coalesce(r.p2_ready, false),
+      'choice', case when r.revealed then r.p2_choice else null end,
       'score', case when r.revealed then r.p2_score else null end,
       'guess', case when r.revealed then r.p2_guess else null end,
       'species', case when r.revealed then r.p2_species else null end,
@@ -245,6 +270,9 @@ begin
     ),
     'round_data', case when r.match_id is null then null else jsonb_build_object(
       'img', r.img,
+      'options', r.options,
+      'p1_loaded', coalesce(r.p1_loaded, false),
+      'p2_loaded', coalesce(r.p2_loaded, false),
       'revealed', coalesce(r.revealed, false),
       'answer', case when r.revealed then jsonb_build_object(
         'name', r.name, 'sci', r.sci, 'genus', r.genus, 'path', r.path
@@ -265,6 +293,7 @@ begin
           'p1_bonus', x.p1_bonus, 'p2_bonus', x.p2_bonus,
           'p1_hp_after', x.p1_hp_after, 'p2_hp_after', x.p2_hp_after,
           'p1_guess', x.p1_guess, 'p2_guess', x.p2_guess,
+          'p1_choice', x.p1_choice, 'p2_choice', x.p2_choice,
           'p1_species', x.p1_species, 'p2_species', x.p2_species,
           'p1_hit', x.p1_hit, 'p2_hit', x.p2_hit,
           'p1_ready', x.p1_ready, 'p2_ready', x.p2_ready,
@@ -281,13 +310,15 @@ end;
 $$;
 
 drop function if exists public.submit_guess(uuid, int, jsonb, text);
+drop function if exists public.submit_guess(uuid, int, jsonb, text, int);
 
 create or replace function public.submit_guess(
   p_match uuid,
   p_round int,
   p_guess jsonb,
   p_species text,
-  p_bonus int default 0
+  p_bonus int default 0,
+  p_choice text default null
 )
 returns void
 language plpgsql
@@ -312,6 +343,7 @@ declare
   damage_mult numeric;
   bonus int;
   is_p1 boolean;
+  correct boolean := false;
   winner text;
   r1 int;
   r2 int;
@@ -335,43 +367,56 @@ begin
   g := array(select jsonb_array_elements_text(coalesce(p_guess, '[]'::jsonb)));
   a := array(select jsonb_array_elements_text(coalesce(r.path, '[]'::jsonb)));
 
-  if array_length(g, 1) is not null and array_length(a, 1) is not null then
-    for i in 1..least(array_length(g, 1), array_length(a, 1)) loop
-      exit when g[i] <> a[i];
-      shared := shared + 1;
-    end loop;
-  end if;
-
-  if shared >= 6 then base := 1000;
-  elsif shared >= 1 then base := (100 + 900 * power((shared - 1) / 5.0, 1.3))::int;
-  else base := 0;
-  end if;
-
   elapsed := greatest(0, extract(epoch from (now() - coalesce(r.started_at, now()))));
-  if elapsed <= 25 then factor := 1;
-  elsif elapsed >= 60 then factor := 0.5;
-  else factor := 1 - 0.5 * (elapsed - 25) / 35;
+
+  if m.diff = 'simple' then
+    if elapsed <= 5 then factor := 1;
+    elsif elapsed >= 30 then factor := 0.5;
+    else factor := 1 - 0.5 * (elapsed - 5) / 25;
+    end if;
+
+    mult := case when is_p1 then m.p1_mult else m.p2_mult end;
+    correct := coalesce(p_choice, '') = coalesce(r.node_id, '');
+    score := case when correct then (round(1000 * factor * mult))::int else 0 end;
+    hit := false;
+  else
+    if array_length(g, 1) is not null and array_length(a, 1) is not null then
+      for i in 1..least(array_length(g, 1), array_length(a, 1)) loop
+        exit when g[i] <> a[i];
+        shared := shared + 1;
+      end loop;
+    end if;
+
+    if shared >= 6 then base := 1000;
+    elsif shared >= 1 then base := (100 + 900 * power((shared - 1) / 5.0, 1.3))::int;
+    else base := 0;
+    end if;
+
+    if elapsed <= 25 then factor := 1;
+    elsif elapsed >= 60 then factor := 0.5;
+    else factor := 1 - 0.5 * (elapsed - 25) / 35;
+    end if;
+
+    mult := case when is_p1 then m.p1_mult else m.p2_mult end;
+
+    if array_length(g, 1) is not null and g[array_length(g, 1)] = r.genus then
+      hit := lower(coalesce(p_species, '')) = lower(coalesce(r.name, ''))
+          or lower(coalesce(p_species, '')) = lower(coalesce(r.sci, ''))
+          or lower(coalesce(p_species, '')) = lower(regexp_replace(coalesce(r.sci, ''), '^.*[[:space:]]', ''));
+    end if;
+
+    score := (round(base * factor * mult))::int + case when hit then 200 else 0 end;
   end if;
-
-  mult := case when is_p1 then m.p1_mult else m.p2_mult end;
-
-  if array_length(g, 1) is not null and g[array_length(g, 1)] = r.genus then
-    hit := lower(coalesce(p_species, '')) = lower(coalesce(r.name, ''))
-        or lower(coalesce(p_species, '')) = lower(coalesce(r.sci, ''))
-        or lower(coalesce(p_species, '')) = lower(regexp_replace(coalesce(r.sci, ''), '^.*[[:space:]]', ''));
-  end if;
-
-  score := (round(base * factor * mult))::int + case when hit then 200 else 0 end;
 
   if is_p1 then
     update public.match_rounds
        set p1_guess = p_guess, p1_species = p_species, p1_score = score,
-           p1_bonus = bonus, p1_hit = hit, p1_done = true
+           p1_bonus = bonus, p1_hit = hit, p1_done = true, p1_choice = p_choice
      where match_id = p_match and round = p_round;
   else
     update public.match_rounds
        set p2_guess = p_guess, p2_species = p_species, p2_score = score,
-           p2_bonus = bonus, p2_hit = hit, p2_done = true
+           p2_bonus = bonus, p2_hit = hit, p2_done = true, p2_choice = p_choice
      where match_id = p_match and round = p_round;
   end if;
 
@@ -458,18 +503,50 @@ begin
   if m.status = 'playing' and r.revealed and r.p1_ready and r.p2_ready then
     update public.matches set round = round + 1, updated_at = now()
      where id = p_match and round = p_round;
-    update public.match_rounds set started_at = now()
+    update public.match_rounds set started_at = null
      where match_id = p_match and round = p_round + 1;
   end if;
 end;
 $$;
 
-grant execute on function public.join_queue(text, bigint) to authenticated;
+create or replace function public.round_loaded(p_match uuid, p_round int)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  me uuid := auth.uid();
+  m public.matches;
+  r public.match_rounds;
+begin
+  select * into m from public.matches where id = p_match;
+  if m.id is null then raise exception 'match not found'; end if;
+  if me not in (m.p1, m.p2) then raise exception 'not a player'; end if;
+
+  if me = m.p1 then
+    update public.match_rounds set p1_loaded = true
+     where match_id = p_match and round = p_round;
+  else
+    update public.match_rounds set p2_loaded = true
+     where match_id = p_match and round = p_round;
+  end if;
+
+  select * into r from public.match_rounds where match_id = p_match and round = p_round;
+  if r.p1_loaded and r.p2_loaded and r.started_at is null then
+    update public.match_rounds set started_at = now()
+     where match_id = p_match and round = p_round;
+  end if;
+end;
+$$;
+
+grant execute on function public.join_queue(text, bigint, text) to authenticated;
 grant execute on function public.leave_queue() to authenticated;
 grant execute on function public.init_rounds(uuid, jsonb) to authenticated;
 grant execute on function public.get_match(uuid) to authenticated;
-grant execute on function public.submit_guess(uuid, int, jsonb, text, int) to authenticated;
+grant execute on function public.submit_guess(uuid, int, jsonb, text, int, text) to authenticated;
 grant execute on function public.ready_next(uuid, int) to authenticated;
+grant execute on function public.round_loaded(uuid, int) to authenticated;
 
 -- Server-side coin credit (also defined in schema.sql).
 create or replace function public.add_coins(p_amount int)
