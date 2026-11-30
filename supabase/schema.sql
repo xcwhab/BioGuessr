@@ -5,6 +5,7 @@ create table if not exists public.profiles (
   name text not null default '观察员',
   score integer not null default 1000,
   coins integer not null default 50,
+  role text not null default 'user',
   state jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
@@ -43,6 +44,16 @@ begin
   insert into public.profiles (id, name)
   values (new.id, coalesce(new.raw_user_meta_data ->> 'name', '观察员'))
   on conflict (id) do nothing;
+
+  -- The first account (UID 10000001) is the developer.
+  update public.profiles
+     set role = 'dev'
+   where id = new.id
+     and uid = 10000001
+     and not exists (
+       select 1 from public.profiles where role = 'dev' and id <> new.id
+     );
+
   return new;
 end;
 $$;

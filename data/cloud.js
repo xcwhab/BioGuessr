@@ -290,6 +290,7 @@
       user.name = row.name || user.name || '观察员';
       if (typeof row.score === 'number') user.score = row.score;
       if (row.uid !== undefined && row.uid !== null) user.uid = row.uid;
+      user.role = row.role || user.role || 'user';
       nativeSet.call(localStorage, 'bioguessr_user_v1', JSON.stringify(user));
       if (typeof row.coins === 'number') {
         nativeSet.call(localStorage, 'bioguessr_coins_v1', String(row.coins));

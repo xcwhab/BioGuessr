@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 管理后台</title>
+<style>
+  :root { --bg:#f4f2ec; --paper:#fff; --ink:#16160f; --muted:#6f6d63; --line:#16160f; --accent:#3a7d5c; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; }
+  .app { max-width:1000px; margin:0 auto; padding:22px 24px 40px; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .back { border:2.5px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:7px 14px; font-family:inherit; font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; }
+  .back:hover { background:var(--ink); color:#f4f2ec; }
+  h1 { margin:0; font-size:24px; }
+  .card { background:var(--paper); border:2.5px solid var(--line); border-radius:16px; padding:18px; }
+  .sub { margin:4px 0 16px; color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:9px 8px; border-bottom:1px solid #e6e2d7; vertical-align:middle; }
+  th { font-size:11px; letter-spacing:1px; color:var(--muted); }
+  td.uid { font-variant-numeric:tabular-nums; font-weight:800; }
+  .role { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; border:1.5px solid var(--line); }
+  .role.dev { background:#16160f; color:#f4f2ec; }
+  .role.admin { background:#dcefe3; color:#1f4d35; }
+  .role.user { background:#fff; color:var(--muted); border-color:#d8d4c8; }
+  .btn { border:2px solid var(--line); background:var(--ink); color:#f4f2ec; border-radius:8px; padding:6px 10px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  .btn:disabled { opacity:.35; cursor:not-allowed; }
+  .msg { min-height:20px; margin-top:12px; font-size:13px; color:var(--muted); }
+  .empty { padding:30px; text-align:center; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <a class="back" href="profile.html">← 个人中心</a>
+      <h1>管理后台</h1>
+    </div>
+    <section class="card">
+      <p class="sub" id="sub">正在读取账号…</p>
+      <div id="list"><div class="empty">加载中…</div></div>
+      <p class="msg" id="msg"></p>
+    </section>
+  </div>
+
+  <script src="data/cloud_config.js"></script>
+  <script src="data/cloud.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var subEl = document.getElementById('sub');
+      var listEl = document.getElementById('list');
+      var msgEl = document.getElementById('msg');
+      var myRole = 'user';
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function roleLabel(role) {
+        return role === 'dev' ? '开发者' : role === 'admin' ? '管理员' : '用户';
+      }
+
+      function showMsg(text) {
+        msgEl.textContent = text || '';
+      }
+
+      function loadUsers() {
+        listEl.innerHTML = '<div class="empty">加载中…</div>';
+        window.BioCloud.rpc('admin_list_users', {}).then(function (rows) {
+          if (!Array.isArray(rows)) rows = [];
+          if (!rows.length) {
+            listEl.innerHTML = '<div class="empty">暂无用户</div>';
+            return;
+          }
+          var html = '<table><thead><tr>' +
+            '<th>UID</th><th>昵称</th><th>权限</th><th>积分</th><th>生态币</th><th>注册时间</th><th>操作</th>' +
+            '</tr></thead><tbody>';
+          rows.forEach(function (u) {
+            var when = u.registered_at ? new Date(u.registered_at).toLocaleString('zh-CN') : '—';
+            var action;
+            if (myRole !== 'dev') {
+              action = '<span class="role user">只读</span>';
+            } else if (u.role === 'dev') {
+              action = '<button class="btn" disabled>开发者</button>';
+            } else if (u.role === 'admin') {
+              action = '<button class="btn" disabled>已是管理员</button>';
+            } else {
+              action = '<button class="btn appoint" data-uid="' + escapeHtml(u.uid) + '">任命管理员</button>';
+            }
+            html += '<tr>' +
+              '<td class="uid">' + escapeHtml(u.uid) + '</td>' +
+              '<td>' + escapeHtml(u.name || '观察员') + '</td>' +
+              '<td><span class="role ' + escapeHtml(u.role || 'user') + '">' + roleLabel(u.role) + '</span></td>' +
+              '<td>' + (u.score == null ? '—' : u.score) + '</td>' +
+              '<td>' + (u.coins == null ? '—' : u.coins) + '</td>' +
+              '<td>' + escapeHtml(when) + '</td>' +
+              '<td>' + action + '</td>' +
+              '</tr>';
+          });
+          html += '</tbody></table>';
+          listEl.innerHTML = html;
+
+          listEl.querySelectorAll('.appoint').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var uid = btn.getAttribute('data-uid');
+              if (!window.confirm('确认把 UID ' + uid + ' 任命为管理员？')) return;
+              btn.disabled = true;
+              showMsg('正在任命…');
+              window.BioCloud.rpc('appoint_admin', { p_uid: Number(uid) })
+                .then(function () {
+                  showMsg('已任命 UID ' + uid + ' 为管理员');
+                  loadUsers();
+                })
+                .catch(function (err) {
+                  btn.disabled = false;
+                  showMsg(err.message || '任命失败');
+                });
+            });
+          });
+        }).catch(function (err) {
+          listEl.innerHTML = '<div class="empty">无法读取用户列表</div>';
+          showMsg(err.message || '读取失败');
+        });
+      }
+
+      if (!window.BioCloud || !window.BioCloud.enabled) {
+        subEl.textContent = '云同步未配置';
+        listEl.innerHTML = '<div class="empty">无法使用管理后台</div>';
+        return;
+      }
+      if (!window.BioCloud.hasSession()) {
+        subEl.textContent = '请先登录';
+        listEl.innerHTML = '<div class="empty"><a href="profile.html">去登录</a></div>';
+        return;
+      }
+
+      window.BioCloud.init().then(function (profile) {
+        if (!profile) {
+          subEl.textContent = '请先登录';
+          listEl.innerHTML = '<div class="empty"><a href="profile.html">去登录</a></div>';
+          return;
+        }
+        myRole = profile.role || 'user';
+        if (myRole !== 'dev' && myRole !== 'admin') {
+          subEl.textContent = '当前账号没有管理权限';
+          listEl.innerHTML = '<div class="empty">仅开发者和管理员可以进入</div>';
+          return;
+        }
+        subEl.textContent = '当前权限：' + roleLabel(myRole) +
+          (myRole === 'dev' ? ' · 可以任命管理员' : ' · 只读');
+        loadUsers();
+      }).catch(function (err) {
+        subEl.textContent = '读取账号失败';
+        showMsg(err.message || '');
+      });
+    })();
+  </script>
+</body>
+</html>

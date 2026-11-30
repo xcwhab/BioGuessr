@@ -208,8 +208,7 @@
     width: min(460px, 100%); background: #fbfaf6; border: 2.5px solid var(--line);
     border-radius: 18px; padding: 24px;
   }
-  .diff-card h2 { margin: 0 0 4px; font-size: 24px; }
-  .diff-sub { margin: 0 0 16px; color: var(--muted); font-size: 12.5px; }
+  .diff-card h2 { margin: 0 0 16px; font-size: 24px; }
   .diff-option {
     display: block; width: 100%; text-align: left; margin-bottom: 10px;
     border: 2px solid var(--line); border-radius: 12px; background: #fff;
@@ -217,7 +216,14 @@
   }
   .diff-option:hover { background: #f2efe4; }
   .diff-option strong { display: block; font-size: 16px; margin-bottom: 3px; }
-  .diff-option span { font-size: 12px; color: var(--muted); }
+  .diff-option > span:last-child { display: block; font-size: 12px; color: var(--muted); }
+  .diff-title { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .diff-title strong { margin-bottom: 0; }
+  .diff-badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px;
+    background: #3a7d5c; color: #fff; font-size: 11px; font-weight: 800;
+    letter-spacing: .3px;
+  }
   .diff-cancel {
     width: 100%; border: 0; background: none; padding: 9px; font-family: inherit;
     font-size: 13px; color: var(--muted); cursor: pointer;
@@ -323,14 +329,16 @@
   <div class="diff-modal" id="diffModal" hidden>
     <div class="diff-card">
       <h2>选择难度</h2>
-      <p class="diff-sub">每日挑战固定为困难模式</p>
       <button class="diff-option" data-diff="simple">
         <strong>简单版</strong>
-        <span>8 选 1 · 答对 1000 / 答错 0 · 5–30 秒衰减</span>
+        <span>8选1</span>
       </button>
       <button class="diff-option" data-diff="hard">
-        <strong>困难版</strong>
-        <span>分类树逐级选择 · 当前形式 · 生态币 +100</span>
+        <span class="diff-title">
+          <strong>困难版</strong>
+          <span class="diff-badge">双倍生态币</span>
+        </span>
+        <span>分类树逐级选择</span>
       </button>
       <button class="diff-cancel" id="diffCancel">取消</button>
     </div>

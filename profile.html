@@ -707,7 +707,8 @@
           return {
             name: parsed.name,
             score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE,
-            uid: typeof parsed.uid === 'number' ? parsed.uid : null
+            uid: typeof parsed.uid === 'number' ? parsed.uid : null,
+            role: parsed.role === 'dev' || parsed.role === 'admin' ? parsed.role : 'user'
           };
         } catch (e) {
           return null;
@@ -870,10 +871,11 @@
             user = {
               name: row.name || '观察员',
               score: typeof row.score === 'number' ? row.score : INITIAL_SCORE,
-              uid: row.uid !== undefined && row.uid !== null ? row.uid : null
+              uid: row.uid !== undefined && row.uid !== null ? row.uid : null,
+              role: row.role === 'dev' || row.role === 'admin' ? row.role : 'user'
             };
           } else {
-            user = { name: (email || '').split('@')[0] || '观察员', score: INITIAL_SCORE, uid: null };
+            user = { name: (email || '').split('@')[0] || '观察员', score: INITIAL_SCORE, uid: null, role: 'user' };
           }
           saveUser();
           render();
@@ -959,6 +961,8 @@
 
         var coins = window.BioCoins ? window.BioCoins.load() : 0;
         var checked = window.BioCoins ? window.BioCoins.checkedToday() : false;
+        var roleLabel = user.role === 'dev' ? '开发者' :
+          (user.role === 'admin' ? '管理员' : '观察员');
 
         view.innerHTML =
           '<div class="layout">' +
@@ -967,7 +971,7 @@
                 escapeHtml(initialOf(user.name)) +
               '</div>' +
               '<p class="profile-name">' + escapeHtml(user.name) + '</p>' +
-              '<p class="profile-tag">观察员</p>' +
+              '<p class="profile-tag">' + roleLabel + '</p>' +
               (user.uid ? '<p class="profile-uid">UID ' + escapeHtml(String(user.uid)) + '</p>' : '') +
               '<div class="score-row">' +
                 '<div class="score-box"><span class="label">积分</span><strong id="scoreValue" style="font-size:' + numberSize(user.score) + 'px">' + user.score + '</strong></div>' +
@@ -977,6 +981,9 @@
                 '<button class="btn block" id="checkinBtn"' + (checked ? ' disabled' : '') + '>' +
                   (checked ? '今日已签到' : '每日签到 +50') +
                 '</button>' +
+                (user.role === 'dev' || user.role === 'admin'
+                  ? '<button class="btn block" id="adminBtn">管理后台</button>'
+                  : '') +
                 '<button class="btn block" id="historyBtn">对局记录</button>' +
                 '<button class="btn ghost block" id="logoutBtn">退出登录</button>' +
               '</div>' +
@@ -1100,6 +1107,13 @@
           location.href = 'history.html';
         });
 
+        var adminBtn = document.getElementById('adminBtn');
+        if (adminBtn) {
+          adminBtn.addEventListener('click', function () {
+            location.href = 'admin.html';
+          });
+        }
+
         var checkinBtn = document.getElementById('checkinBtn');
         if (checkinBtn) {
           checkinBtn.addEventListener('click', function () {
@@ -1160,7 +1174,8 @@
           var next = {
             name: row.name || '观察员',
             score: typeof row.score === 'number' ? row.score : INITIAL_SCORE,
-            uid: row.uid !== undefined && row.uid !== null ? row.uid : null
+            uid: row.uid !== undefined && row.uid !== null ? row.uid : null,
+            role: row.role === 'dev' || row.role === 'admin' ? row.role : 'user'
           };
           user = next;
           saveUser();

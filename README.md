@@ -24,6 +24,7 @@ gacha.html          抽卡（生态币、整卡金光）
 codex.html          图鉴（等级、边框、解锁进度）
 profile.html        个人中心（积分、生态币、签到、装备）
 history.html        对局复盘
+admin.html          管理后台（开发者/管理员）
 export.html         导出动态新增的属
 
 supabase/
@@ -175,6 +176,29 @@ python tools/upgrade_codex_images.py
 - **困难版**：当前分类树逐级选择；生态币奖励 +100
 - 简单版生态币 +50；每日挑战固定困难，奖励规则不变
 - 单人和双人会在图片加载完成后才开始计时；在线会等双方图片都加载完成再开始计时
+
+## 管理后台
+
+1. 在 **SQL Editor** 运行 [supabase/admin.sql](supabase/admin.sql)
+2. UID `10000001` 自动设为 **开发者（dev）**
+3. 个人中心会出现「管理后台」入口（dev/admin 可见）
+4. 开发者可以任命其他用户为 **管理员（admin）**；管理员只读
+
+`admin.sql` 还会按 `auth.users.created_at` 重排所有 UID：
+- 开发者固定保留 `10000001`
+- 其他用户从 `10000002` 开始按注册时间 +1 递增
+- 最后把 `profile_uid_seq` 重置到当前最大值，保证新用户继续 +1
+
+角色：
+
+- `dev`：开发者，目前唯一权限是任命管理员
+- `admin`：管理员，可查看用户列表
+- `user`：普通用户
+
+安全限制：
+
+- 普通用户不能通过 API 改自己的 `role` 或 `uid`（触发器强制）
+- 任命管理员只能由 dev 调用 RPC `appoint_admin`
 
 ## 抽卡概率
 
