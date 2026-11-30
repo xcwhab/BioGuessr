@@ -80,3 +80,23 @@ end;
 $$;
 
 grant execute on function public.add_coins(int) to authenticated;
+
+create or replace function public.spend_coins(p_amount int)
+returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  new_coins int;
+begin
+  if auth.uid() is null then raise exception 'not logged in'; end if;
+  update public.profiles
+     set coins = greatest(0, coins - least(100000, coalesce(p_amount, 0)))
+   where id = auth.uid()
+   returning coins into new_coins;
+  return coalesce(new_coins, 0);
+end;
+$$;
+
+grant execute on function public.spend_coins(int) to authenticated;

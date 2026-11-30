@@ -33,6 +33,11 @@
     var v = load();
     if (v < n) return false;
     save(v - n);
+    // Deduct server-side too, so refreshing or switching pages cannot
+    // restore the coins that were just spent.
+    if (window.BioCloud && typeof window.BioCloud.spendCoins === 'function') {
+      window.BioCloud.spendCoins(n || 0);
+    }
     return true;
   }
 

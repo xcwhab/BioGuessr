@@ -194,8 +194,21 @@
     if (!amount || !ENABLED || !session) return Promise.resolve(null);
     awardChain = awardChain.then(function () {
       return rpc('add_coins', { p_amount: amount }).then(function (total) {
-        var current = parseInt(localStorage.getItem('bioguessr_coins_v1') || '0', 10) || 0;
-        if (typeof total === 'number' && total >= current) {
+        if (typeof total === 'number') {
+          nativeSet.call(localStorage, 'bioguessr_coins_v1', String(total));
+        }
+        return total;
+      }).catch(function () { return null; });
+    });
+    return awardChain;
+  }
+
+  function spendCoins(amount) {
+    amount = Math.max(0, Math.round(amount || 0));
+    if (!amount || !ENABLED || !session) return Promise.resolve(null);
+    awardChain = awardChain.then(function () {
+      return rpc('spend_coins', { p_amount: amount }).then(function (total) {
+        if (typeof total === 'number') {
           nativeSet.call(localStorage, 'bioguessr_coins_v1', String(total));
         }
         return total;
@@ -316,6 +329,7 @@
     getProfile: getProfile,
     rpc: rpc,
     awardCoins: awardCoins,
+    spendCoins: spendCoins,
     onChange: onChange,
     pushNow: pushNow,
     hasSession: function () { return !!session; },

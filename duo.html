@@ -1492,6 +1492,11 @@
         state.over = false;
         state.players.left = newPlayer('left');
         state.players.right = newPlayer('right');
+        ['left', 'right'].forEach(function (side) {
+          var ui = els.sides[side];
+          if (ui.search) ui.search.value = '';
+          if (ui.spInput) ui.spInput.value = '';
+        });
         state.answer = pickAnswer();
         state.roundImage = pickRoundImage(state.answer);
         if (els.protectAward) els.protectAward.hidden = true;

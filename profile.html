@@ -1162,11 +1162,9 @@
             score: typeof row.score === 'number' ? row.score : INITIAL_SCORE,
             uid: row.uid !== undefined && row.uid !== null ? row.uid : null
           };
-          if (!user || user.name !== next.name || user.score !== next.score) {
-            user = next;
-            saveUser();
-            render();
-          }
+          user = next;
+          saveUser();
+          render();
         });
       }
 

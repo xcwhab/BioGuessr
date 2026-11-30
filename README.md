@@ -2,7 +2,7 @@
 
 看物种照片，猜它的分类；按玩家猜测与正确答案的最近公共祖先（LCA）计分。
 
-纯静态页面，无后端；用户、积分、生态币、图鉴碎片、装备都存在浏览器 localStorage。
+纯静态页面，无需自建服务器；账号、云存档和在线匹配走 Supabase（REST + RPC），游戏数据也可以只存浏览器 localStorage。
 
 ## 快速开始
 
@@ -19,12 +19,16 @@ python -m http.server 8000
 index.html          主菜单
 guess.html          单人 / 每日挑战 / 通用答题页
 duo.html            双人同屏（血量、结算树、大图）
+online.html         在线匹配（大厅 + 对局）
 gacha.html          抽卡（生态币、整卡金光）
 codex.html          图鉴（等级、边框、解锁进度）
 profile.html        个人中心（积分、生态币、签到、装备）
 history.html        对局复盘
 export.html         导出动态新增的属
-grant.html          测试用：一键发放 1 亿生态币
+
+supabase/
+  schema.sql        云存档 + 用户表 + 生态币 RPC
+  online.sql        在线匹配表与 RPC
 
 data/
   tree.js           游戏用分类树 + 物种（构建产物）
@@ -36,7 +40,11 @@ data/
   coins.js          生态币 / 签到
   collection.js     碎片 / 等级
   gacha_rates.js    抽卡概率表（可扩展等级）
+  name_sort.js      拼音首字母排序
+  protected.js      保护物种发光 + 碎片奖励
   tree_ext.js       动态加载空科的属
+  cloud_config.js   Supabase 地址与 Publishable key
+  cloud.js          Supabase REST 云同步客户端
 
 assets/images/      题库图片 + manifest.json
 assets/codex/       图鉴兜底小图 + manifest.json
@@ -195,6 +203,7 @@ python tools/upgrade_codex_images.py
 - 之后登录：以云端为准，覆盖本地缓存
 - 每次本地写入：1.2 秒防抖后同步到云端
 - 多设备：最后写入者生效
+- **生态币**：发放与消费直接走 RPC `add_coins` / `spend_coins`（见 schema.sql），不依赖防抖推送，关页面也不会丢
 
 > `anon key` 是公开的，可以放在前端；**不要把 `service_role` key 放进网页**。
 
@@ -205,7 +214,7 @@ python tools/upgrade_codex_images.py
 1. 在 **SQL Editor** 运行 [supabase/online.sql](supabase/online.sql)
 2. 双方都需要先登录
 3. 两个浏览器/设备各登录一个账号，打开 `online.html`，点「开始匹配」
-4. 匹配成功后进入对局；每局 5 题，血量 1500
+4. 匹配成功后在新标签页打开对局；血量归零（或 40 轮僵局上限）后结束
 
 - 服务端负责选答案校验、算分、扣血、倍率，客户端只负责提交猜测
 - 界面只显示自己的分类选择，但一直显示双方血量

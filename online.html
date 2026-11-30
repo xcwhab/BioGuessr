@@ -818,6 +818,8 @@
           S.locked = false;
           S.revealed = false;
           S.nextRequested = false;
+          S.search = '';
+          if (els.searchInput) els.searchInput.value = '';
           clearSubmitCountdown();
           clearAutoNext();
           els.speciesInput.value = '';
@@ -852,6 +854,7 @@
           els.waiting.hidden = !me.done;
           els.submitBtn.disabled = me.done || S.locked;
           if (me.done) {
+            els.submitBtn.textContent = '已提交';
             els.waiting.textContent = '已提交，等待对手…';
             clearSubmitCountdown();
           } else if (opp.done) {
@@ -984,7 +987,10 @@
         if (!S.matchId) return;
         window.BioCloud.rpc('get_match', { p_match: S.matchId })
           .then(render)
-          .catch(function (err) { log(err.message || '连接中断'); });
+          .catch(function (err) {
+            if (!els.lobby.hidden) log(err.message || '连接中断');
+            else showGameMsg(err.message || '连接中断，正在重试…');
+          });
       }
 
       function enterMatch(id, initiator) {
