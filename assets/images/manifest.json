@@ -4515,7 +4515,58 @@
       "name": "金花茶",
       "sci": "Camellia nitidissima",
       "taxon_id": 880434,
-      "images": []
+      "images": [
+        {
+          "file": "p1_camellia_nitidissima__pool1.jpg",
+          "license": "cc0",
+          "attribution": "Daderot · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
+          "source": "Wikimedia Commons",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "size": "large",
+          "bytes": 444918
+        },
+        {
+          "file": "p1_camellia_nitidissima__pool2.jpg",
+          "license": "cc0",
+          "attribution": "Fumikas Sagisavas · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Guangxi_Fangchenggang_camellia.jpg",
+          "source": "Wikimedia Commons",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "size": "large",
+          "bytes": 403499
+        },
+        {
+          "file": "p1_camellia_nitidissima__rot3.jpg",
+          "license": "cc0",
+          "attribution": "Daderot · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
+          "photo_id": null,
+          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
+          "size": "crop",
+          "bytes": 286564
+        },
+        {
+          "file": "p1_camellia_nitidissima__rot4.jpg",
+          "license": "cc0",
+          "attribution": "Daderot · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
+          "photo_id": null,
+          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
+          "size": "crop",
+          "bytes": 330533
+        },
+        {
+          "file": "p1_camellia_nitidissima__rot5.jpg",
+          "license": "cc0",
+          "attribution": "Daderot · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
+          "photo_id": null,
+          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
+          "size": "crop",
+          "bytes": 223702
+        }
+      ]
     },
     "p1_cathaya_argyrophylla": {
       "name": "银杉",
@@ -4792,13 +4843,115 @@
       "name": "百山祖冷杉",
       "sci": "Abies beshanzuensis",
       "taxon_id": 136298,
-      "images": []
+      "images": [
+        {
+          "file": "p1_abies_beshanzuensis__pool1.jpg",
+          "license": "cc-by-sa",
+          "attribution": "Raúl González Molina · CC BY-SA 3.0",
+          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
+          "source": "Plant Lust",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "size": "medium",
+          "bytes": 37741
+        },
+        {
+          "file": "p1_abies_beshanzuensis__pool2.jpg",
+          "license": "cc-by-sa",
+          "attribution": "Raúl González Molina · CC BY-SA 3.0",
+          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
+          "source": "Plant Lust",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "size": "medium",
+          "bytes": 54816
+        },
+        {
+          "file": "p1_abies_beshanzuensis__pool3.jpg",
+          "license": "cc-by-sa",
+          "attribution": "Raúl González Molina · CC BY-SA 3.0",
+          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
+          "source": "Plant Lust",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "size": "medium",
+          "bytes": 48000
+        },
+        {
+          "file": "p1_abies_beshanzuensis__pool4.jpg",
+          "license": "cc-by-sa",
+          "attribution": "Raúl González Molina · CC BY-SA 3.0",
+          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
+          "source": "Plant Lust",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "size": "medium",
+          "bytes": 55634
+        },
+        {
+          "file": "p1_abies_beshanzuensis__rot5.jpg",
+          "license": "cc-by-sa",
+          "attribution": "Raúl González Molina · CC BY-SA 3.0",
+          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
+          "photo_id": null,
+          "derived_from": "p1_abies_beshanzuensis__pool1.jpg",
+          "size": "crop",
+          "bytes": 18872
+        }
+      ]
     },
     "p1_thuja_sutchuenensis": {
       "name": "崖柏",
       "sci": "Thuja sutchuenensis",
       "taxon_id": 135552,
-      "images": []
+      "images": [
+        {
+          "file": "p1_thuja_sutchuenensis__pool1.jpg",
+          "license": "cc-by",
+          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
+          "url": "https://www.gbif.org/occurrence/912137908",
+          "source": "GBIF / Royal Botanic Gardens, Kew",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "size": "large",
+          "bytes": 182598
+        },
+        {
+          "file": "p1_thuja_sutchuenensis__pool2.jpg",
+          "license": "cc-by",
+          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
+          "url": "https://www.gbif.org/occurrence/912137908",
+          "source": "GBIF / Royal Botanic Gardens, Kew",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "size": "large",
+          "bytes": 129675
+        },
+        {
+          "file": "p1_thuja_sutchuenensis__pool3.jpg",
+          "license": "cc-by",
+          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
+          "url": "https://www.gbif.org/occurrence/912137908",
+          "source": "GBIF / Royal Botanic Gardens, Kew",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "size": "large",
+          "bytes": 94139
+        },
+        {
+          "file": "p1_thuja_sutchuenensis__pool4.jpg",
+          "license": "cc-by",
+          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
+          "url": "https://www.gbif.org/occurrence/912137908",
+          "source": "GBIF / Royal Botanic Gardens, Kew",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "size": "large",
+          "bytes": 94131
+        },
+        {
+          "file": "p1_thuja_sutchuenensis__rot5.jpg",
+          "license": "cc-by",
+          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
+          "url": "https://www.gbif.org/occurrence/912137908",
+          "photo_id": null,
+          "derived_from": "p1_thuja_sutchuenensis__pool1.jpg",
+          "size": "crop",
+          "bytes": 122983
+        }
+      ]
     },
     "p1_adiantum_reniforme": {
       "name": "荷叶铁线蕨",

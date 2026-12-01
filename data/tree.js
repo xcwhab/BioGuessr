@@ -89269,7 +89269,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ailuropoda melanoleuca",
    "genus": "41658",
    "img": "assets/images/a1_ailuropoda_melanoleuca__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved, uploaded by James Eaton",
    "imgs": [
     "assets/images/a1_ailuropoda_melanoleuca__pool1.jpg",
     "assets/images/a1_ailuropoda_melanoleuca__pool2.jpg",
@@ -89284,7 +89284,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinopithecus roxellana",
    "genus": "71906",
    "img": "assets/images/a1_rhinopithecus_roxellana__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Jack Hynes, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/a1_rhinopithecus_roxellana__pool1.jpg",
     "assets/images/a1_rhinopithecus_roxellana__pool2.jpg",
@@ -89299,7 +89299,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinopithecus bieti",
    "genus": "71906",
    "img": "assets/images/a1_rhinopithecus_bieti__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Wang (Tom) ZiYi, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_rhinopithecus_bieti__pool1.jpg",
     "assets/images/a1_rhinopithecus_bieti__pool2.jpg",
@@ -89314,7 +89314,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Panthera uncia",
    "genus": "41962",
    "img": "assets/images/a1_panthera_uncia__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Biray Pinar, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_panthera_uncia__pool1.jpg",
     "assets/images/a1_panthera_uncia__pool2.jpg",
@@ -89329,7 +89329,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Panthera pardus",
    "genus": "41962",
    "img": "assets/images/a1_panthera_pardus__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Raja bandi, some rights reserved (CC BY), uploaded by Raja bandi",
    "imgs": [
     "assets/images/a1_panthera_pardus__pool1.jpg",
     "assets/images/a1_panthera_pardus__pool2.jpg",
@@ -89344,7 +89344,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Neofelis nebulosa",
    "genus": "41971",
    "img": "assets/images/a1_neofelis_nebulosa__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Ian Dugdale, some rights reserved (CC BY), uploaded by Ian Dugdale",
    "imgs": [
     "assets/images/a1_neofelis_nebulosa__pool1.jpg",
     "assets/images/a1_neofelis_nebulosa__pool2.jpg",
@@ -89359,7 +89359,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Elephas maximus",
    "genus": "43696",
    "img": "assets/images/a1_elephas_maximus__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Morten Ross, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_elephas_maximus__pool1.jpg",
     "assets/images/a1_elephas_maximus__pool2.jpg",
@@ -89374,7 +89374,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pantholops hodgsonii",
    "genus": "42381",
    "img": "assets/images/a1_pantholops_hodgsonii__pool1.jpg",
-   "credit": "",
+   "credit": "(c) 6-A04-W96-K38-S41-V38, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/a1_pantholops_hodgsonii__pool1.jpg",
     "assets/images/a1_pantholops_hodgsonii__pool2.jpg",
@@ -89389,7 +89389,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Nipponia nippon",
    "genus": "3773",
    "img": "assets/images/a1_nipponia_nippon__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Jiro Iguchi, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_nipponia_nippon__pool1.jpg",
     "assets/images/a1_nipponia_nippon__rot2.jpg",
@@ -89404,7 +89404,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Grus japonensis",
    "genus": "508058",
    "img": "assets/images/a1_grus_japonensis__pool1.jpg",
-   "credit": "",
+   "credit": "(c) \nNesnad, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_grus_japonensis__pool1.jpg",
     "assets/images/a1_grus_japonensis__pool2.jpg",
@@ -89419,7 +89419,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Grus nigricollis",
    "genus": "508058",
    "img": "assets/images/a1_grus_nigricollis__pool1.jpg",
-   "credit": "",
+   "credit": "(c) egorbirder, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_grus_nigricollis__pool1.jpg",
     "assets/images/a1_grus_nigricollis__pool2.jpg",
@@ -89434,7 +89434,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pavo muticus",
    "genus": "1199",
    "img": "assets/images/a1_pavo_muticus__pool1.jpg",
-   "credit": "",
+   "credit": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
    "imgs": [
     "assets/images/a1_pavo_muticus__pool1.jpg",
     "assets/images/a1_pavo_muticus__pool2.jpg",
@@ -89449,7 +89449,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Crossoptilon mantchuricum",
    "genus": "1166",
    "img": "assets/images/a1_crossoptilon_mantchuricum__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved",
    "imgs": [
     "assets/images/a1_crossoptilon_mantchuricum__pool1.jpg",
     "assets/images/a1_crossoptilon_mantchuricum__pool2.jpg",
@@ -89464,7 +89464,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mergus squamatus",
    "genus": "6995",
    "img": "assets/images/a1_mergus_squamatus__pool1.jpg",
-   "credit": "",
+   "credit": "(c) DickDaniels, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/a1_mergus_squamatus__pool1.jpg",
     "assets/images/a1_mergus_squamatus__pool2.jpg",
@@ -89479,7 +89479,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Alligator sinensis",
    "genus": "26154",
    "img": "assets/images/a1_alligator_sinensis__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved",
    "imgs": [
     "assets/images/a1_alligator_sinensis__pool1.jpg",
     "assets/images/a1_alligator_sinensis__pool2.jpg",
@@ -89494,7 +89494,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Acipenser sinensis",
    "genus": "49826",
    "img": "assets/images/a1_acipenser_sinensis__pool1.jpg",
-   "credit": "",
+   "credit": "(c) CEphoto, Uwe Aranas, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/a1_acipenser_sinensis__pool1.jpg",
     "assets/images/a1_acipenser_sinensis__pool2.jpg",
@@ -89509,7 +89509,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Neophocaena asiaeorientalis",
    "genus": "41449",
    "img": "assets/images/a1_neophocaena_asiaeorientalis__pool1.jpg",
-   "credit": "",
+   "credit": "(c) \n냥이, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/a1_neophocaena_asiaeorientalis__pool1.jpg",
     "assets/images/a1_neophocaena_asiaeorientalis__pool2.jpg",
@@ -89524,7 +89524,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Manis pentadactyla",
    "genus": "43359",
    "img": "assets/images/a1_manis_pentadactyla__pool1.jpg",
-   "credit": "",
+   "credit": "(c) 雲一百香果, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/a1_manis_pentadactyla__pool1.jpg",
     "assets/images/a1_manis_pentadactyla__rot2.jpg",
@@ -89539,7 +89539,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Teinopalpus aureus",
    "genus": "92414",
    "img": "assets/images/a1_teinopalpus_aureus__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved",
    "imgs": [
     "assets/images/a1_teinopalpus_aureus__pool1.jpg",
     "assets/images/a1_teinopalpus_aureus__pool2.jpg",
@@ -89554,7 +89554,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Metasequoia glyptostroboides",
    "genus": "69152",
    "img": "assets/images/p1_metasequoia_glyptostroboides__pool1.jpg",
-   "credit": "",
+   "credit": "(c) W Rao, some rights reserved (CC BY), uploaded by W Rao",
    "imgs": [
     "assets/images/p1_metasequoia_glyptostroboides__pool1.jpg",
     "assets/images/p1_metasequoia_glyptostroboides__pool2.jpg",
@@ -89569,7 +89569,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Davidia involucrata",
    "genus": "128513",
    "img": "assets/images/p1_davidia_involucrata__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved",
    "imgs": [
     "assets/images/p1_davidia_involucrata__pool1.jpg",
     "assets/images/p1_davidia_involucrata__pool2.jpg",
@@ -89584,7 +89584,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cycas revoluta",
    "genus": "129782",
    "img": "assets/images/p1_cycas_revoluta__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Tzu-Neng Yuan, some rights reserved (CC BY), uploaded by Tzu-Neng Yuan",
    "imgs": [
     "assets/images/p1_cycas_revoluta__pool1.jpg",
     "assets/images/p1_cycas_revoluta__pool2.jpg",
@@ -89599,7 +89599,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Taiwania cryptomerioides",
    "genus": "127875",
    "img": "assets/images/p1_taiwania_cryptomerioides__pool1.jpg",
-   "credit": "",
+   "credit": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
    "imgs": [
     "assets/images/p1_taiwania_cryptomerioides__pool1.jpg",
     "assets/images/p1_taiwania_cryptomerioides__pool2.jpg",
@@ -89614,7 +89614,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bretschneidera sinensis",
    "genus": "184538",
    "img": "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
-   "credit": "",
+   "credit": "no rights reserved, uploaded by 葉子",
    "imgs": [
     "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
     "assets/images/p1_bretschneidera_sinensis__pool2.jpg",
@@ -89659,7 +89659,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Panax ginseng",
    "genus": "116336",
    "img": "assets/images/p1_panax_ginseng__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Nina Filippova, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/p1_panax_ginseng__pool1.jpg",
     "assets/images/p1_panax_ginseng__rot2.jpg",
@@ -89703,8 +89703,15 @@ window.BIOGUESSR_DATA = {
    "name": "金花茶",
    "sci": "Camellia nitidissima",
    "genus": "83058",
-   "img": "",
-   "credit": ""
+   "img": "assets/images/p1_camellia_nitidissima__pool1.jpg",
+   "credit": "Daderot · CC0",
+   "imgs": [
+    "assets/images/p1_camellia_nitidissima__pool1.jpg",
+    "assets/images/p1_camellia_nitidissima__pool2.jpg",
+    "assets/images/p1_camellia_nitidissima__rot3.jpg",
+    "assets/images/p1_camellia_nitidissima__rot4.jpg",
+    "assets/images/p1_camellia_nitidissima__rot5.jpg"
+   ]
   },
   {
    "id": "p1_cathaya_argyrophylla",
@@ -89712,7 +89719,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cathaya argyrophylla",
    "genus": "129803",
    "img": "assets/images/p1_cathaya_argyrophylla__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Kristine Paulus, some rights reserved (CC BY)",
    "imgs": [
     "assets/images/p1_cathaya_argyrophylla__pool1.jpg",
     "assets/images/p1_cathaya_argyrophylla__pool2.jpg",
@@ -89727,7 +89734,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Paphiopedilum armeniacum",
    "genus": "47848",
    "img": "assets/images/p1_paphiopedilum_armeniacum__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Orchi, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/p1_paphiopedilum_armeniacum__pool1.jpg",
     "assets/images/p1_paphiopedilum_armeniacum__rot2.jpg",
@@ -89757,7 +89764,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cupressus gigantea",
    "genus": "49292",
    "img": "assets/images/p1_cupressus_gigantea__pool1.jpg",
-   "credit": "",
+   "credit": "(c) 卢传雄, some rights reserved (CC BY-SA)",
    "imgs": [
     "assets/images/p1_cupressus_gigantea__pool1.jpg",
     "assets/images/p1_cupressus_gigantea__pool2.jpg",
@@ -89786,16 +89793,30 @@ window.BIOGUESSR_DATA = {
    "name": "百山祖冷杉",
    "sci": "Abies beshanzuensis",
    "genus": "54262",
-   "img": "",
-   "credit": ""
+   "img": "assets/images/p1_abies_beshanzuensis__pool1.jpg",
+   "credit": "Raúl González Molina · CC BY-SA 3.0",
+   "imgs": [
+    "assets/images/p1_abies_beshanzuensis__pool1.jpg",
+    "assets/images/p1_abies_beshanzuensis__pool2.jpg",
+    "assets/images/p1_abies_beshanzuensis__pool3.jpg",
+    "assets/images/p1_abies_beshanzuensis__pool4.jpg",
+    "assets/images/p1_abies_beshanzuensis__rot5.jpg"
+   ]
   },
   {
    "id": "p1_thuja_sutchuenensis",
    "name": "崖柏",
    "sci": "Thuja sutchuenensis",
    "genus": "48253",
-   "img": "",
-   "credit": ""
+   "img": "assets/images/p1_thuja_sutchuenensis__pool1.jpg",
+   "credit": "Royal Botanic Gardens, Kew · CC BY 4.0",
+   "imgs": [
+    "assets/images/p1_thuja_sutchuenensis__pool1.jpg",
+    "assets/images/p1_thuja_sutchuenensis__pool2.jpg",
+    "assets/images/p1_thuja_sutchuenensis__pool3.jpg",
+    "assets/images/p1_thuja_sutchuenensis__pool4.jpg",
+    "assets/images/p1_thuja_sutchuenensis__rot5.jpg"
+   ]
   },
   {
    "id": "p1_adiantum_reniforme",
@@ -89803,7 +89824,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Adiantum reniforme",
    "genus": "48436",
    "img": "assets/images/p1_adiantum_reniforme__pool1.jpg",
-   "credit": "",
+   "credit": "(c) Vítor Jorge, some rights reserved (CC BY), uploaded by Vítor Jorge",
    "imgs": [
     "assets/images/p1_adiantum_reniforme__pool1.jpg",
     "assets/images/p1_adiantum_reniforme__pool2.jpg",

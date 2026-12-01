@@ -62,6 +62,11 @@ def main():
                 changed += 1
             if sp.get("img") != paths[0]:
                 sp["img"] = paths[0]
+            if not sp.get("credit") and images:
+                first = images[0]
+                credit = first.get("attribution") or first.get("credit") or first.get("license")
+                if credit:
+                    sp["credit"] = credit
         else:
             sp.pop("imgs", None)
             missing += 1
