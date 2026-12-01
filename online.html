@@ -664,7 +664,10 @@
       }
 
       function protectedWeight(sp) {
-        return (window.BioProtected && window.BioProtected.get(sp.sci)) ? 8 : 1;
+        try {
+          return (window.BioProtected && typeof window.BioProtected.get === 'function' &&
+            window.BioProtected.get(sp.sci)) ? 8 : 1;
+        } catch (e) { return 1; }
       }
 
       function weightedPick(pool) {

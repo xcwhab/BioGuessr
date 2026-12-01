@@ -961,7 +961,10 @@
       }
 
       function protectedWeight(sp) {
-        return (window.BioProtected && window.BioProtected.get(sp.sci)) ? 8 : 1;
+        try {
+          return (window.BioProtected && typeof window.BioProtected.get === 'function' &&
+            window.BioProtected.get(sp.sci)) ? 8 : 1;
+        } catch (e) { return 1; }
       }
 
       function weightedPick(pool) {
@@ -1342,7 +1345,15 @@
         if (els.result.classList.contains('open')) els.result.classList.remove('open');
       });
 
-      startRound();
+      try {
+        startRound();
+      } catch (err) {
+        var box = document.createElement('div');
+        box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 14px;background:#b3261e;color:#fff;border-radius:10px;font:13px/1.5 system-ui;white-space:pre-wrap;';
+        box.textContent = '题库加载失败：' + (err && (err.stack || err.message) || err);
+        document.body.appendChild(box);
+        throw err;
+      }
     })();
   </script>
 </body>
