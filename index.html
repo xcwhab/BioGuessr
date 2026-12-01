@@ -114,6 +114,13 @@
     background: #e9e7df;
   }
   .profile-btn-avatar svg { width: 20px; height: 20px; }
+  .profile-btn-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+  }
   .profile-btn-avatar.is-initial {
     border-color: transparent;
     color: #fff;
@@ -368,7 +375,8 @@
           if (!parsed || typeof parsed.name !== 'string') return null;
           return {
             name: parsed.name,
-            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE
+            score: typeof parsed.score === 'number' ? parsed.score : INITIAL_SCORE,
+            avatar: typeof parsed.avatar === 'string' ? parsed.avatar : ''
           };
         } catch (e) {
           return null;
@@ -396,10 +404,16 @@
       /* ---------- 渲染 ---------- */
       function renderProfileBtn() {
         if (user) {
-          profileBtnAvatar.classList.add('is-initial');
-          profileBtnAvatar.style.background = colorFor(user.name);
-          profileBtnAvatar.textContent = initialOf(user.name);
           profileBtnName.textContent = user.name;
+          if (user.avatar && /^data:image\//.test(user.avatar)) {
+            profileBtnAvatar.classList.remove('is-initial');
+            profileBtnAvatar.style.background = '';
+            profileBtnAvatar.innerHTML = '<img src="' + user.avatar + '" alt="">';
+          } else {
+            profileBtnAvatar.classList.add('is-initial');
+            profileBtnAvatar.style.background = colorFor(user.name);
+            profileBtnAvatar.textContent = initialOf(user.name);
+          }
         } else {
           profileBtnAvatar.classList.remove('is-initial');
           profileBtnAvatar.style.background = '';
