@@ -17925,6 +17925,23 @@
           "size": "medium"
         }
       ]
+    },
+    "zelkova_serrata": {
+      "name": "榉树",
+      "sci": "Zelkova serrata",
+      "taxon_id": 129055,
+      "images": [
+        {
+          "file": "zelkova_serrata__codex1.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Navin Sasikumar, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/157351609",
+          "photo_id": 272052851,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 89355
+        }
+      ]
     }
   }
 }

@@ -664,7 +664,7 @@
       }
 
       function protectedWeight(sp) {
-        return (window.BioProtected && window.BioProtected.cardFor(sp.sci)) ? 8 : 1;
+        return (window.BioProtected && window.BioProtected.get(sp.sci)) ? 8 : 1;
       }
 
       function weightedPick(pool) {
