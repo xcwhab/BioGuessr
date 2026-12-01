@@ -200,6 +200,18 @@ python tools/upgrade_codex_images.py
 - 普通用户不能通过 API 改自己的 `role` 或 `uid`（触发器强制）
 - 任命管理员只能由 dev 调用 RPC `appoint_admin`
 
+## 保护物种
+
+- 保护物种在答题中的权重是普通物种的 **8 倍**（约 31% 的题目会遇到保护物种）
+- 已有保护物种图片的轮换池扩充到每人 **5 张**：优先使用真实照片，网络不可用时用 `tools/make_protected_variants.py` 从现有 CC 图片生成裁切变体
+- 仍缺基础图片的植物：金花茶、百山祖冷杉、崖柏（需要能访问 iNaturalist / Wikimedia 的网络补充）
+- 网络可用时补图：
+
+```bash
+python tools/fetch_pool.py --count 5 --size medium
+python tools/sync_tree_images.py
+```
+
 ## 抽卡概率
 
 概率表在 `data/gacha_rates.js`，抽卡页右上角「概率表 / 抽卡记录」可查看实时统计。

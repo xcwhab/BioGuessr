@@ -1602,6 +1602,21 @@
         return list[Math.floor(Math.random() * list.length)];
       }
 
+      function protectedWeight(sp) {
+        return (window.BioProtected && window.BioProtected.cardFor(sp.sci)) ? 8 : 1;
+      }
+
+      function weightedPick(pool) {
+        var total = 0;
+        for (var i = 0; i < pool.length; i++) total += protectedWeight(pool[i]);
+        var r = Math.random() * total;
+        for (var j = 0; j < pool.length; j++) {
+          r -= protectedWeight(pool[j]);
+          if (r <= 0) return pool[j];
+        }
+        return pool[pool.length - 1];
+      }
+
       function pickAnswer() {
         var pool = [];
         for (var i = 0; i < SPECIES.length; i++) {
@@ -1611,7 +1626,7 @@
         var recent = state.recentAnswers;
         var cand = pool.filter(function (s) { return recent.indexOf(s.id) === -1; });
         if (!cand.length) cand = pool;
-        var sp = cand[Math.floor(Math.random() * cand.length)];
+        var sp = weightedPick(cand);
         recent.push(sp.id);
         while (recent.length > 10) recent.shift();
         return sp;

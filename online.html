@@ -212,6 +212,8 @@
   <script src="data/tree_ext.js"></script>
   <script src="data/collection.js"></script>
   <script src="data/coins.js"></script>
+  <script src="data/codex.js"></script>
+  <script src="data/protected.js"></script>
   <script src="data/cloud_config.js"></script>
   <script src="data/cloud.js"></script>
   <script src="data/name_sort.js"></script>
@@ -661,12 +663,28 @@
         return sp ? sp.name : '未选择';
       }
 
+      function protectedWeight(sp) {
+        return (window.BioProtected && window.BioProtected.cardFor(sp.sci)) ? 8 : 1;
+      }
+
+      function weightedPick(pool) {
+        var total = 0;
+        for (var i = 0; i < pool.length; i++) total += protectedWeight(pool[i]);
+        var r = Math.random() * total;
+        for (var j = 0; j < pool.length; j++) {
+          r -= protectedWeight(pool[j]);
+          if (r <= 0) return pool[j];
+        }
+        return pool[pool.length - 1];
+      }
+
       function generateRounds() {
         var pool = SPECIES.filter(function (s) { return s.img; });
         var picked = [];
         while (picked.length < ROUND_POOL && pool.length) {
-          var i = Math.floor(Math.random() * pool.length);
-          picked.push(pool.splice(i, 1)[0]);
+          var sp = weightedPick(pool);
+          pool.splice(pool.indexOf(sp), 1);
+          picked.push(sp);
         }
         return picked.map(function (sp, idx) {
           return {

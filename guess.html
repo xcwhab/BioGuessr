@@ -583,7 +583,20 @@
         var d = new Date();
         var seed = (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) * 2654435761 % 4294967296;
         var pool = SPECIES.filter(function (s) { return s.img; });
-        return seededShuffle(pool, seed).slice(0, 5);
+        var weighted = [];
+        pool.forEach(function (sp) {
+          var w = protectedWeight(sp);
+          for (var i = 0; i < w; i++) weighted.push(sp);
+        });
+        var shuffled = seededShuffle(weighted, seed);
+        var out = [], seen = {};
+        for (var i = 0; i < shuffled.length && out.length < 5; i++) {
+          if (!seen[shuffled[i].id]) {
+            seen[shuffled[i].id] = true;
+            out.push(shuffled[i]);
+          }
+        }
+        return out;
       }
 
       if (MODE === 'daily') state.dailyPool = buildDailyPool();
@@ -947,6 +960,21 @@
         return list[Math.floor(Math.random() * list.length)];
       }
 
+      function protectedWeight(sp) {
+        return (window.BioProtected && window.BioProtected.cardFor(sp.sci)) ? 8 : 1;
+      }
+
+      function weightedPick(pool) {
+        var total = 0;
+        for (var i = 0; i < pool.length; i++) total += protectedWeight(pool[i]);
+        var r = Math.random() * total;
+        for (var j = 0; j < pool.length; j++) {
+          r -= protectedWeight(pool[j]);
+          if (r <= 0) return pool[j];
+        }
+        return pool[pool.length - 1];
+      }
+
       function pickAnswer() {
         if (MODE === 'daily' && state.dailyPool) {
           return state.dailyPool[(state.round - 1) % state.dailyPool.length];
@@ -959,7 +987,7 @@
         var recent = state.recentAnswers || (state.recentAnswers = []);
         var cand = pool.filter(function (s) { return recent.indexOf(s.id) === -1; });
         if (!cand.length) cand = pool;
-        var sp = cand[Math.floor(Math.random() * cand.length)];
+        var sp = weightedPick(cand);
         recent.push(sp.id);
         while (recent.length > 10) recent.shift();
         return sp;
