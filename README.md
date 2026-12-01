@@ -203,17 +203,20 @@ python tools/upgrade_codex_images.py
 ## 保护物种
 
 - 保护物种在答题中的权重是普通物种的 **8 倍**（约 31% 的题目会遇到保护物种）
-- 41 个保护物种现在都有 **5 张**轮换图
-- 原有 iNat 图片不足时用 CC 图片裁切变体补齐；金花茶、百祖山冷杉、崖柏补了真实照片：
-  - 金花茶：Wikimedia Commons，CC0
+- 20 个保护动物平均 **4.8 张**不同照片，18 个有 5 张；滇金丝猴 4 张、金斑喙凤蝶 3 张
+- 21 个保护植物平均 **4.4 张**；稀有植物 2–4 张
+- 全部使用不同照片，不再用同一张图裁剪
+- 新增来源：
+  - 金花茶：Wikimedia Commons / iNaturalist，CC0
   - 百山祖冷杉：Plant Lust / Raúl González Molina，CC BY-SA 3.0
   - 崖柏：GBIF / Royal Botanic Gardens, Kew，CC BY 4.0
+  - 中华鲟等：Wikimedia Commons，CC BY / CC BY-SA
 - 图片作者和许可证记录在 `assets/images/manifest.json`，游戏内显示在图片角落
 
-以后要补真实照片，仍然可以运行：
+补真实照片：
 
 ```bash
-python tools/fetch_pool.py --count 5 --size medium
+python tools/fetch_distinct_protected.py
 python tools/sync_tree_images.py
 ```
 

@@ -31,34 +31,34 @@
           "size": "large"
         },
         {
-          "file": "tiger__rot3.jpg",
+          "file": "tiger__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111317641/large.jpg",
-          "photo_id": 111317641,
-          "derived_from": "tiger__cand1.jpg",
-          "size": "crop",
-          "bytes": 119379
+          "url": "https://www.inaturalist.org/observations/68706928",
+          "photo_id": 222133032,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 199446
         },
         {
-          "file": "tiger__rot4.jpg",
+          "file": "tiger__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111317641/large.jpg",
-          "photo_id": 111317641,
-          "derived_from": "tiger__cand1.jpg",
-          "size": "crop",
-          "bytes": 151253
+          "url": "https://www.inaturalist.org/observations/68706928",
+          "photo_id": 222133122,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 189186
         },
         {
-          "file": "tiger__rot5.jpg",
+          "file": "tiger__real5.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/111317641/large.jpg",
-          "photo_id": 111317641,
-          "derived_from": "tiger__cand1.jpg",
-          "size": "crop",
-          "bytes": 95149
+          "url": "https://www.inaturalist.org/observations/68706928",
+          "photo_id": 222133123,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 203073
         }
       ],
       "name": "虎"
@@ -212,34 +212,34 @@
           "size": "large"
         },
         {
-          "file": "ginkgo__rot3.jpg",
+          "file": "ginkgo__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) Summit Metro Parks, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27163508/large.jpg",
-          "photo_id": 27163508,
-          "derived_from": "ginkgo__cand1.jpg",
-          "size": "crop",
-          "bytes": 238975
+          "attribution": "(c) James Hardcastle, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/1283975",
+          "photo_id": 1610186,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 131044
         },
         {
-          "file": "ginkgo__rot4.jpg",
+          "file": "ginkgo__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Summit Metro Parks, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27163508/large.jpg",
-          "photo_id": 27163508,
-          "derived_from": "ginkgo__cand1.jpg",
-          "size": "crop",
-          "bytes": 280415
+          "attribution": "(c) James Hardcastle, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/1283975",
+          "photo_id": 1610188,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 307331
         },
         {
-          "file": "ginkgo__rot5.jpg",
+          "file": "ginkgo__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Summit Metro Parks, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/27163508/large.jpg",
-          "photo_id": 27163508,
-          "derived_from": "ginkgo__cand1.jpg",
-          "size": "crop",
-          "bytes": 182721
+          "attribution": "(c) James Hardcastle, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/1283975",
+          "photo_id": 1610190,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 319870
         }
       ],
       "name": "银杏"
@@ -3088,34 +3088,24 @@
           "size": "medium"
         },
         {
-          "file": "a1_rhinopithecus_bieti__rot3.jpg",
+          "file": "a1_rhinopithecus_bieti__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Wang (Tom) ZiYi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476935714/medium.jpeg",
-          "photo_id": 476935714,
-          "derived_from": "a1_rhinopithecus_bieti__pool1.jpg",
-          "size": "crop",
-          "bytes": 36554
+          "url": "https://www.inaturalist.org/observations/265516023",
+          "photo_id": 476936163,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 191391
         },
         {
-          "file": "a1_rhinopithecus_bieti__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Wang (Tom) ZiYi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476935714/medium.jpeg",
-          "photo_id": 476935714,
-          "derived_from": "a1_rhinopithecus_bieti__pool1.jpg",
-          "size": "crop",
-          "bytes": 42225
-        },
-        {
-          "file": "a1_rhinopithecus_bieti__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Wang (Tom) ZiYi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/476935714/medium.jpeg",
-          "photo_id": 476935714,
-          "derived_from": "a1_rhinopithecus_bieti__pool1.jpg",
-          "size": "crop",
-          "bytes": 28390
+          "file": "a1_rhinopithecus_bieti__real4.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/330301456",
+          "photo_id": 598914849,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 202760
         }
       ]
     },
@@ -3141,34 +3131,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_panthera_uncia__rot3.jpg",
+          "file": "a1_panthera_uncia__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Biray Pinar, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474774180/medium.png",
-          "photo_id": 474774180,
-          "derived_from": "a1_panthera_uncia__pool1.jpg",
-          "size": "crop",
-          "bytes": 24081
+          "url": "https://www.inaturalist.org/observations/264333392",
+          "photo_id": 474774189,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 58174
         },
         {
-          "file": "a1_panthera_uncia__rot4.jpg",
+          "file": "a1_panthera_uncia__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) Biray Pinar, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474774180/medium.png",
-          "photo_id": 474774180,
-          "derived_from": "a1_panthera_uncia__pool1.jpg",
-          "size": "crop",
-          "bytes": 28108
+          "url": "https://www.inaturalist.org/observations/264333392",
+          "photo_id": 474774549,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 24101
         },
         {
-          "file": "a1_panthera_uncia__rot5.jpg",
+          "file": "a1_panthera_uncia__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Biray Pinar, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/474774180/medium.png",
-          "photo_id": 474774180,
-          "derived_from": "a1_panthera_uncia__pool1.jpg",
-          "size": "crop",
-          "bytes": 19411
+          "attribution": "(c) Graham Whittaker, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/393789121",
+          "photo_id": 721834937,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 164365
         }
       ]
     },
@@ -3194,34 +3184,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_panthera_pardus__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Raja bandi, some rights reserved (CC BY), uploaded by Raja bandi",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/90399697/medium.jpg",
-          "photo_id": 90399697,
-          "derived_from": "a1_panthera_pardus__pool1.jpg",
-          "size": "crop",
-          "bytes": 46377
+          "file": "a1_panthera_pardus__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/96765765",
+          "photo_id": 160809135,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 275616
         },
         {
-          "file": "a1_panthera_pardus__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Raja bandi, some rights reserved (CC BY), uploaded by Raja bandi",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/90399697/medium.jpg",
-          "photo_id": 90399697,
-          "derived_from": "a1_panthera_pardus__pool1.jpg",
-          "size": "crop",
-          "bytes": 52132
+          "file": "a1_panthera_pardus__real4.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/96765765",
+          "photo_id": 160809144,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 193184
         },
         {
-          "file": "a1_panthera_pardus__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Raja bandi, some rights reserved (CC BY), uploaded by Raja bandi",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/90399697/medium.jpg",
-          "photo_id": 90399697,
-          "derived_from": "a1_panthera_pardus__pool1.jpg",
-          "size": "crop",
-          "bytes": 36082
+          "file": "a1_panthera_pardus__real5.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/96765765",
+          "photo_id": 160809156,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 216273
         }
       ]
     },
@@ -3247,34 +3237,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_neofelis_nebulosa__rot3.jpg",
+          "file": "a1_neofelis_nebulosa__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY), uploaded by Ian Dugdale",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544317531/medium.jpg",
-          "photo_id": 544317531,
-          "derived_from": "a1_neofelis_nebulosa__pool1.jpg",
-          "size": "crop",
-          "bytes": 43594
+          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/302041475",
+          "photo_id": 544317503,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 178737
         },
         {
-          "file": "a1_neofelis_nebulosa__rot4.jpg",
+          "file": "a1_neofelis_nebulosa__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY), uploaded by Ian Dugdale",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544317531/medium.jpg",
-          "photo_id": 544317531,
-          "derived_from": "a1_neofelis_nebulosa__pool1.jpg",
-          "size": "crop",
-          "bytes": 52695
+          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/302041475",
+          "photo_id": 544317516,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 200338
         },
         {
-          "file": "a1_neofelis_nebulosa__rot5.jpg",
+          "file": "a1_neofelis_nebulosa__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY), uploaded by Ian Dugdale",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/544317531/medium.jpg",
-          "photo_id": 544317531,
-          "derived_from": "a1_neofelis_nebulosa__pool1.jpg",
-          "size": "crop",
-          "bytes": 34753
+          "attribution": "(c) Ian Dugdale, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/302041475",
+          "photo_id": 544317573,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 292554
         }
       ]
     },
@@ -3300,34 +3290,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_elephas_maximus__rot3.jpg",
+          "file": "a1_elephas_maximus__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219306743/medium.jpg",
-          "photo_id": 219306743,
-          "derived_from": "a1_elephas_maximus__pool1.jpg",
-          "size": "crop",
-          "bytes": 28347
+          "url": "https://www.inaturalist.org/observations/129075674",
+          "photo_id": 219306805,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 148951
         },
         {
-          "file": "a1_elephas_maximus__rot4.jpg",
+          "file": "a1_elephas_maximus__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219306743/medium.jpg",
-          "photo_id": 219306743,
-          "derived_from": "a1_elephas_maximus__pool1.jpg",
-          "size": "crop",
-          "bytes": 31043
+          "url": "https://www.inaturalist.org/observations/129075674",
+          "photo_id": 219306828,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 154407
         },
         {
-          "file": "a1_elephas_maximus__rot5.jpg",
+          "file": "a1_elephas_maximus__real5.jpg",
           "license": "cc-by",
           "attribution": "(c) Morten Ross, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/219306743/medium.jpg",
-          "photo_id": 219306743,
-          "derived_from": "a1_elephas_maximus__pool1.jpg",
-          "size": "crop",
-          "bytes": 22531
+          "url": "https://www.inaturalist.org/observations/129075674",
+          "photo_id": 219306866,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 153786
         }
       ]
     },
@@ -3353,34 +3343,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_pantholops_hodgsonii__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 6-A04-W96-K38-S41-V38, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/80756634/medium.png",
-          "photo_id": 80756634,
-          "derived_from": "a1_pantholops_hodgsonii__pool1.jpg",
-          "size": "crop",
-          "bytes": 32735
+          "file": "a1_pantholops_hodgsonii__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/207907673",
+          "photo_id": 367800844,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 146024
         },
         {
-          "file": "a1_pantholops_hodgsonii__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 6-A04-W96-K38-S41-V38, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/80756634/medium.png",
-          "photo_id": 80756634,
-          "derived_from": "a1_pantholops_hodgsonii__pool1.jpg",
-          "size": "crop",
-          "bytes": 37894
+          "file": "a1_pantholops_hodgsonii__real4.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/207907673",
+          "photo_id": 367800843,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 147940
         },
         {
-          "file": "a1_pantholops_hodgsonii__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 6-A04-W96-K38-S41-V38, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/80756634/medium.png",
-          "photo_id": 80756634,
-          "derived_from": "a1_pantholops_hodgsonii__pool1.jpg",
-          "size": "crop",
-          "bytes": 25171
+          "file": "a1_pantholops_hodgsonii__real5.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/207907673",
+          "photo_id": 367800846,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 166760
         }
       ]
     },
@@ -3398,44 +3388,44 @@
           "size": "medium"
         },
         {
-          "file": "a1_nipponia_nippon__rot2.jpg",
+          "file": "a1_nipponia_nippon__real2.jpg",
           "license": "cc-by",
-          "attribution": "(c) Jiro Iguchi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257869500/medium.jpeg",
-          "photo_id": 257869500,
-          "derived_from": "a1_nipponia_nippon__pool1.jpg",
-          "size": "crop",
-          "bytes": 27714
+          "attribution": "(c) Marco Mussita, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/48423288",
+          "photo_id": 76835106,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 174134
         },
         {
-          "file": "a1_nipponia_nippon__rot3.jpg",
+          "file": "a1_nipponia_nippon__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) Jiro Iguchi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257869500/medium.jpeg",
-          "photo_id": 257869500,
-          "derived_from": "a1_nipponia_nippon__pool1.jpg",
-          "size": "crop",
-          "bytes": 33979
+          "attribution": "(c) Marco Mussita, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/48423288",
+          "photo_id": 76835319,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 171067
         },
         {
-          "file": "a1_nipponia_nippon__rot4.jpg",
+          "file": "a1_nipponia_nippon__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Jiro Iguchi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257869500/medium.jpeg",
-          "photo_id": 257869500,
-          "derived_from": "a1_nipponia_nippon__pool1.jpg",
-          "size": "crop",
-          "bytes": 41297
+          "attribution": "(c) Marco Mussita, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/48417903",
+          "photo_id": 76826684,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 29629
         },
         {
-          "file": "a1_nipponia_nippon__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Jiro Iguchi, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257869500/medium.jpeg",
-          "photo_id": 257869500,
-          "derived_from": "a1_nipponia_nippon__pool1.jpg",
-          "size": "crop",
-          "bytes": 27714
+          "file": "a1_nipponia_nippon__real5.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/291423539",
+          "photo_id": 524339497,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 180845
         }
       ]
     },
@@ -3461,34 +3451,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_grus_japonensis__rot3.jpg",
+          "file": "a1_grus_japonensis__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) \nNesnad, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267664057/medium.jpg",
-          "photo_id": 267664057,
-          "derived_from": "a1_grus_japonensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 50092
+          "attribution": "(c) Austin 0201, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/9600943",
+          "photo_id": 13096699,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 191239
         },
         {
-          "file": "a1_grus_japonensis__rot4.jpg",
+          "file": "a1_grus_japonensis__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) \nNesnad, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267664057/medium.jpg",
-          "photo_id": 267664057,
-          "derived_from": "a1_grus_japonensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 58361
+          "attribution": "(c) Austin 0201, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/9600943",
+          "photo_id": 13096684,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 211723
         },
         {
-          "file": "a1_grus_japonensis__rot5.jpg",
+          "file": "a1_grus_japonensis__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) \nNesnad, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/267664057/medium.jpg",
-          "photo_id": 267664057,
-          "derived_from": "a1_grus_japonensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 38920
+          "attribution": "(c) Austin 0201, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/9600943",
+          "photo_id": 13096698,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 202346
         }
       ]
     },
@@ -3514,34 +3504,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_grus_nigricollis__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) egorbirder, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/260820140/medium.jpg",
-          "photo_id": 260820140,
-          "derived_from": "a1_grus_nigricollis__pool1.jpg",
-          "size": "crop",
-          "bytes": 17537
+          "file": "a1_grus_nigricollis__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/207907581",
+          "photo_id": 367800268,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 278354
         },
         {
-          "file": "a1_grus_nigricollis__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) egorbirder, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/260820140/medium.jpg",
-          "photo_id": 260820140,
-          "derived_from": "a1_grus_nigricollis__pool1.jpg",
-          "size": "crop",
-          "bytes": 22032
+          "file": "a1_grus_nigricollis__real4.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) 林孫鋒(Lin Sun Fong), some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/253130179",
+          "photo_id": 453188748,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 245783
         },
         {
-          "file": "a1_grus_nigricollis__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) egorbirder, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/260820140/medium.jpg",
-          "photo_id": 260820140,
-          "derived_from": "a1_grus_nigricollis__pool1.jpg",
-          "size": "crop",
-          "bytes": 14662
+          "file": "a1_grus_nigricollis__real5.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) 林孫鋒(Lin Sun Fong), some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/253130179",
+          "photo_id": 453188750,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 248175
         }
       ]
     },
@@ -3567,34 +3557,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_pavo_muticus__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64412825/medium.jpg",
-          "photo_id": 64412825,
-          "derived_from": "a1_pavo_muticus__pool1.jpg",
-          "size": "crop",
-          "bytes": 38455
+          "file": "a1_pavo_muticus__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/265125769",
+          "photo_id": 476169047,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 293680
         },
         {
-          "file": "a1_pavo_muticus__rot4.jpg",
+          "file": "a1_pavo_muticus__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64412825/medium.jpg",
-          "photo_id": 64412825,
-          "derived_from": "a1_pavo_muticus__pool1.jpg",
-          "size": "crop",
-          "bytes": 45784
+          "attribution": "(c) Tristan Jobin, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/195883226",
+          "photo_id": 344725333,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 70731
         },
         {
-          "file": "a1_pavo_muticus__rot5.jpg",
+          "file": "a1_pavo_muticus__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/64412825/medium.jpg",
-          "photo_id": 64412825,
-          "derived_from": "a1_pavo_muticus__pool1.jpg",
-          "size": "crop",
-          "bytes": 30061
+          "attribution": "(c) Jan Ebr &amp; Ivana Ebrová, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/143657523",
+          "photo_id": 246408949,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 344712
         }
       ]
     },
@@ -3620,34 +3610,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_crossoptilon_mantchuricum__rot3.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601687047/medium.jpg",
-          "photo_id": 601687047,
-          "derived_from": "a1_crossoptilon_mantchuricum__pool1.jpg",
-          "size": "crop",
-          "bytes": 27095
+          "file": "a1_crossoptilon_mantchuricum__real3.jpg",
+          "license": "cc-by",
+          "attribution": "(c) 夏仲归, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/314771251",
+          "photo_id": 568550404,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 159788
         },
         {
-          "file": "a1_crossoptilon_mantchuricum__rot4.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601687047/medium.jpg",
-          "photo_id": 601687047,
-          "derived_from": "a1_crossoptilon_mantchuricum__pool1.jpg",
-          "size": "crop",
-          "bytes": 30703
+          "file": "a1_crossoptilon_mantchuricum__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/149848985",
+          "photo_id": 258277806,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 194954
         },
         {
-          "file": "a1_crossoptilon_mantchuricum__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601687047/medium.jpg",
-          "photo_id": 601687047,
-          "derived_from": "a1_crossoptilon_mantchuricum__pool1.jpg",
-          "size": "crop",
-          "bytes": 21004
+          "file": "a1_crossoptilon_mantchuricum__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Oleksandr Shynder, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/149849000",
+          "photo_id": 258278112,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 197150
         }
       ]
     },
@@ -3673,34 +3663,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_mergus_squamatus__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) DickDaniels, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13173093/medium.jpg",
-          "photo_id": 13173093,
-          "derived_from": "a1_mergus_squamatus__pool1.jpg",
-          "size": "crop",
-          "bytes": 36487
+          "file": "a1_mergus_squamatus__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/353032827",
+          "photo_id": 644203232,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 157936
         },
         {
-          "file": "a1_mergus_squamatus__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) DickDaniels, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13173093/medium.jpg",
-          "photo_id": 13173093,
-          "derived_from": "a1_mergus_squamatus__pool1.jpg",
-          "size": "crop",
-          "bytes": 41660
+          "file": "a1_mergus_squamatus__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Patrick Hacker, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/102463355",
+          "photo_id": 171285335,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 217781
         },
         {
-          "file": "a1_mergus_squamatus__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) DickDaniels, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/13173093/medium.jpg",
-          "photo_id": 13173093,
-          "derived_from": "a1_mergus_squamatus__pool1.jpg",
-          "size": "crop",
-          "bytes": 29877
+          "file": "a1_mergus_squamatus__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Patrick Hacker, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/102463355",
+          "photo_id": 171285344,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 165967
         }
       ]
     },
@@ -3726,34 +3716,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_alligator_sinensis__rot3.jpg",
+          "file": "a1_alligator_sinensis__real3.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352097080/medium.jpeg",
-          "photo_id": 352097080,
-          "derived_from": "a1_alligator_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 26996
+          "url": "https://www.inaturalist.org/observations/360126445",
+          "photo_id": 657122525,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 223827
         },
         {
-          "file": "a1_alligator_sinensis__rot4.jpg",
+          "file": "a1_alligator_sinensis__real4.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352097080/medium.jpeg",
-          "photo_id": 352097080,
-          "derived_from": "a1_alligator_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 28081
+          "url": "https://www.inaturalist.org/observations/360126445",
+          "photo_id": 657122553,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 203016
         },
         {
-          "file": "a1_alligator_sinensis__rot5.jpg",
+          "file": "a1_alligator_sinensis__real5.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/352097080/medium.jpeg",
-          "photo_id": 352097080,
-          "derived_from": "a1_alligator_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 19707
+          "url": "https://www.inaturalist.org/observations/360126445",
+          "photo_id": 657122585,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 360459
         }
       ]
     },
@@ -3779,34 +3769,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_acipenser_sinensis__rot3.jpg",
+          "file": "a1_acipenser_sinensis__real3.jpg",
           "license": "cc-by-sa",
-          "attribution": "(c) CEphoto, Uwe Aranas, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94461909/medium.jpg",
-          "photo_id": 94461909,
-          "derived_from": "a1_acipenser_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 21667
+          "attribution": "Gaeho77 · CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Acipenser_sinensis,_Danyang.jpg",
+          "source": "Wikimedia Commons",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "size": "large",
+          "bytes": 185236
         },
         {
-          "file": "a1_acipenser_sinensis__rot4.jpg",
+          "file": "a1_acipenser_sinensis__real4.jpg",
           "license": "cc-by-sa",
-          "attribution": "(c) CEphoto, Uwe Aranas, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94461909/medium.jpg",
-          "photo_id": 94461909,
-          "derived_from": "a1_acipenser_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 25687
+          "attribution": "Shizhao · CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Acipenser_sinensis.JPG",
+          "source": "Wikimedia Commons",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "size": "large",
+          "bytes": 38362
         },
         {
-          "file": "a1_acipenser_sinensis__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) CEphoto, Uwe Aranas, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/94461909/medium.jpg",
-          "photo_id": 94461909,
-          "derived_from": "a1_acipenser_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 16699
+          "file": "a1_acipenser_sinensis__real5.jpg",
+          "license": "cc-by",
+          "attribution": "This illustration was made by Peter Potrowl. Please credit this with : © Peter Potrowl in the immediate vicinity of the image. A link to my website sitemai.eu would be much appreciated but isn't mandatory. An email to Peter Potrowl would be appreciated too. Do not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me Peter Potrowl to negotiate terms. More free pictures in my website. Donations are accepted here and here. · CC BY 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Shanghai_zoo_-_Acipenser_sinensis.jpg",
+          "source": "Wikimedia Commons",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "size": "large",
+          "bytes": 215339
         }
       ]
     },
@@ -3832,34 +3822,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_neophocaena_asiaeorientalis__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) \n냥이, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162435622/medium.jpg",
-          "photo_id": 162435622,
-          "derived_from": "a1_neophocaena_asiaeorientalis__pool1.jpg",
-          "size": "crop",
-          "bytes": 19873
+          "file": "a1_neophocaena_asiaeorientalis__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/406822787",
+          "photo_id": 747501399,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 419515
         },
         {
-          "file": "a1_neophocaena_asiaeorientalis__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) \n냥이, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162435622/medium.jpg",
-          "photo_id": 162435622,
-          "derived_from": "a1_neophocaena_asiaeorientalis__pool1.jpg",
-          "size": "crop",
-          "bytes": 21616
+          "file": "a1_neophocaena_asiaeorientalis__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) nayeonyooo, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305693781",
+          "photo_id": 551204365,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 325357
         },
         {
-          "file": "a1_neophocaena_asiaeorientalis__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) \n냥이, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/162435622/medium.jpg",
-          "photo_id": 162435622,
-          "derived_from": "a1_neophocaena_asiaeorientalis__pool1.jpg",
-          "size": "crop",
-          "bytes": 15860
+          "file": "a1_neophocaena_asiaeorientalis__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) nayeonyooo, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305460498",
+          "photo_id": 550753597,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 193413
         }
       ]
     },
@@ -3877,44 +3867,44 @@
           "size": "medium"
         },
         {
-          "file": "a1_manis_pentadactyla__rot2.jpg",
+          "file": "a1_manis_pentadactyla__real2.jpg",
           "license": "cc-by",
-          "attribution": "(c) 雲一百香果, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414923786/medium.jpeg",
-          "photo_id": 414923786,
-          "derived_from": "a1_manis_pentadactyla__pool1.jpg",
-          "size": "crop",
-          "bytes": 41126
+          "attribution": "(c) Mickey Wu, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305777902",
+          "photo_id": 551362571,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 128726
         },
         {
-          "file": "a1_manis_pentadactyla__rot3.jpg",
+          "file": "a1_manis_pentadactyla__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) 雲一百香果, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414923786/medium.jpeg",
-          "photo_id": 414923786,
-          "derived_from": "a1_manis_pentadactyla__pool1.jpg",
-          "size": "crop",
-          "bytes": 53199
+          "attribution": "(c) Mickey Wu, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305777902",
+          "photo_id": 551362626,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 126823
         },
         {
-          "file": "a1_manis_pentadactyla__rot4.jpg",
+          "file": "a1_manis_pentadactyla__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) 雲一百香果, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414923786/medium.jpeg",
-          "photo_id": 414923786,
-          "derived_from": "a1_manis_pentadactyla__pool1.jpg",
-          "size": "crop",
-          "bytes": 61035
+          "attribution": "(c) Mickey Wu, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305777902",
+          "photo_id": 551362628,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 157347
         },
         {
-          "file": "a1_manis_pentadactyla__rot5.jpg",
+          "file": "a1_manis_pentadactyla__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) 雲一百香果, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/414923786/medium.jpeg",
-          "photo_id": 414923786,
-          "derived_from": "a1_manis_pentadactyla__pool1.jpg",
-          "size": "crop",
-          "bytes": 41126
+          "attribution": "(c) Mickey Wu, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/305777902",
+          "photo_id": 551362636,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 255592
         }
       ]
     },
@@ -3940,34 +3930,14 @@
           "size": "medium"
         },
         {
-          "file": "a1_teinopalpus_aureus__rot3.jpg",
+          "file": "a1_teinopalpus_aureus__real3.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262800826/medium.jpeg",
-          "photo_id": 262800826,
-          "derived_from": "a1_teinopalpus_aureus__pool1.jpg",
-          "size": "crop",
-          "bytes": 3311
-        },
-        {
-          "file": "a1_teinopalpus_aureus__rot4.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262800826/medium.jpeg",
-          "photo_id": 262800826,
-          "derived_from": "a1_teinopalpus_aureus__pool1.jpg",
-          "size": "crop",
-          "bytes": 3662
-        },
-        {
-          "file": "a1_teinopalpus_aureus__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/262800826/medium.jpeg",
-          "photo_id": 262800826,
-          "derived_from": "a1_teinopalpus_aureus__pool1.jpg",
-          "size": "crop",
-          "bytes": 2524
+          "attribution": "Metacladistics · CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Pinned_specimen_of_a_male_Teinopalpus_aureus,_photographed_at_the_Zhou_Yao_Insect_Museum_in_Ningbo,_Zhejiang_Province.jpg",
+          "source": "Wikimedia Commons",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "size": "large",
+          "bytes": 465883
         }
       ]
     },
@@ -3993,34 +3963,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_metasequoia_glyptostroboides__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) W Rao, some rights reserved (CC BY), uploaded by W Rao",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285729025/medium.jpeg",
-          "photo_id": 285729025,
-          "derived_from": "p1_metasequoia_glyptostroboides__pool1.jpg",
-          "size": "crop",
-          "bytes": 42990
+          "file": "p1_metasequoia_glyptostroboides__real3.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/1027179",
+          "photo_id": 1287954,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 2519
         },
         {
-          "file": "p1_metasequoia_glyptostroboides__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) W Rao, some rights reserved (CC BY), uploaded by W Rao",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285729025/medium.jpeg",
-          "photo_id": 285729025,
-          "derived_from": "p1_metasequoia_glyptostroboides__pool1.jpg",
-          "size": "crop",
-          "bytes": 49317
+          "file": "p1_metasequoia_glyptostroboides__real4.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) Colin Meurk, some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/1027179",
+          "photo_id": 1287955,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 3088
         },
         {
-          "file": "p1_metasequoia_glyptostroboides__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) W Rao, some rights reserved (CC BY), uploaded by W Rao",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/285729025/medium.jpeg",
-          "photo_id": 285729025,
-          "derived_from": "p1_metasequoia_glyptostroboides__pool1.jpg",
-          "size": "crop",
-          "bytes": 34622
+          "file": "p1_metasequoia_glyptostroboides__real5.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) harum.koh, some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/2100164",
+          "photo_id": 2515053,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 2435
         }
       ]
     },
@@ -4046,34 +4016,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_davidia_involucrata__rot3.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601005429/medium.jpg",
-          "photo_id": 601005429,
-          "derived_from": "p1_davidia_involucrata__pool1.jpg",
-          "size": "crop",
-          "bytes": 27380
+          "file": "p1_davidia_involucrata__real3.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Owen and Carol Fawcett., some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/243533502",
+          "photo_id": 434269073,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 156249
         },
         {
-          "file": "p1_davidia_involucrata__rot4.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601005429/medium.jpg",
-          "photo_id": 601005429,
-          "derived_from": "p1_davidia_involucrata__pool1.jpg",
-          "size": "crop",
-          "bytes": 31331
+          "file": "p1_davidia_involucrata__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Owen and Carol Fawcett., some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/243533502",
+          "photo_id": 434269094,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 135319
         },
         {
-          "file": "p1_davidia_involucrata__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/601005429/medium.jpg",
-          "photo_id": 601005429,
-          "derived_from": "p1_davidia_involucrata__pool1.jpg",
-          "size": "crop",
-          "bytes": 20289
+          "file": "p1_davidia_involucrata__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Owen and Carol Fawcett., some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/243533502",
+          "photo_id": 434269134,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 136563
         }
       ]
     },
@@ -4099,34 +4069,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_cycas_revoluta__rot3.jpg",
+          "file": "p1_cycas_revoluta__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) Tzu-Neng Yuan, some rights reserved (CC BY), uploaded by Tzu-Neng Yuan",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257697638/medium.jpeg",
-          "photo_id": 257697638,
-          "derived_from": "p1_cycas_revoluta__pool1.jpg",
-          "size": "crop",
-          "bytes": 57862
+          "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/318981746",
+          "photo_id": 576556827,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 332523
         },
         {
-          "file": "p1_cycas_revoluta__rot4.jpg",
+          "file": "p1_cycas_revoluta__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Tzu-Neng Yuan, some rights reserved (CC BY), uploaded by Tzu-Neng Yuan",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257697638/medium.jpeg",
-          "photo_id": 257697638,
-          "derived_from": "p1_cycas_revoluta__pool1.jpg",
-          "size": "crop",
-          "bytes": 67562
+          "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/265486693",
+          "photo_id": 476877973,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 258018
         },
         {
-          "file": "p1_cycas_revoluta__rot5.jpg",
+          "file": "p1_cycas_revoluta__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Tzu-Neng Yuan, some rights reserved (CC BY), uploaded by Tzu-Neng Yuan",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/257697638/medium.jpeg",
-          "photo_id": 257697638,
-          "derived_from": "p1_cycas_revoluta__pool1.jpg",
-          "size": "crop",
-          "bytes": 43047
+          "attribution": "(c) zebedeugalinha, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/318983231",
+          "photo_id": 576559712,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 237692
         }
       ]
     },
@@ -4152,34 +4122,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_taiwania_cryptomerioides__rot3.jpg",
+          "file": "p1_taiwania_cryptomerioides__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31655967/medium.jpeg",
-          "photo_id": 31655967,
-          "derived_from": "p1_taiwania_cryptomerioides__pool1.jpg",
-          "size": "crop",
-          "bytes": 19429
+          "url": "https://www.inaturalist.org/observations/20509358",
+          "photo_id": 31655932,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 381995
         },
         {
-          "file": "p1_taiwania_cryptomerioides__rot4.jpg",
+          "file": "p1_taiwania_cryptomerioides__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31655967/medium.jpeg",
-          "photo_id": 31655967,
-          "derived_from": "p1_taiwania_cryptomerioides__pool1.jpg",
-          "size": "crop",
-          "bytes": 19421
+          "url": "https://www.inaturalist.org/observations/20509358",
+          "photo_id": 31655937,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 358140
         },
         {
-          "file": "p1_taiwania_cryptomerioides__rot5.jpg",
+          "file": "p1_taiwania_cryptomerioides__real5.jpg",
           "license": "cc-by",
           "attribution": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/31655967/medium.jpeg",
-          "photo_id": 31655967,
-          "derived_from": "p1_taiwania_cryptomerioides__pool1.jpg",
-          "size": "crop",
-          "bytes": 11635
+          "url": "https://www.inaturalist.org/observations/20509358",
+          "photo_id": 31655947,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 317854
         }
       ]
     },
@@ -4205,34 +4175,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_bretschneidera_sinensis__rot3.jpg",
+          "file": "p1_bretschneidera_sinensis__real3.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved, uploaded by 葉子",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60468131/medium.jpeg",
-          "photo_id": 60468131,
-          "derived_from": "p1_bretschneidera_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 32690
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/38079200",
+          "photo_id": 60468108,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 286290
         },
         {
-          "file": "p1_bretschneidera_sinensis__rot4.jpg",
+          "file": "p1_bretschneidera_sinensis__real4.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved, uploaded by 葉子",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60468131/medium.jpeg",
-          "photo_id": 60468131,
-          "derived_from": "p1_bretschneidera_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 38436
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/38079200",
+          "photo_id": 60468077,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 138566
         },
         {
-          "file": "p1_bretschneidera_sinensis__rot5.jpg",
+          "file": "p1_bretschneidera_sinensis__real5.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved, uploaded by 葉子",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/60468131/medium.jpeg",
-          "photo_id": 60468131,
-          "derived_from": "p1_bretschneidera_sinensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 25402
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/38079200",
+          "photo_id": 60468085,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 200291
         }
       ]
     },
@@ -4250,44 +4220,44 @@
           "size": "medium"
         },
         {
-          "file": "p1_taxus_chinensis__rot2.jpg",
+          "file": "p1_taxus_chinensis__real2.jpg",
           "license": "cc-by",
           "attribution": "(c) Matt Benjamin, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/621408436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_taxus_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 18689
+          "url": "https://www.inaturalist.org/observations/341357339",
+          "photo_id": 621408436,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 107348
         },
         {
-          "file": "p1_taxus_chinensis__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Matt Benjamin, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/621408436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_taxus_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 22951
+          "file": "p1_taxus_chinensis__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/409380091",
+          "photo_id": 752704664,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 210992
         },
         {
-          "file": "p1_taxus_chinensis__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Matt Benjamin, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/621408436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_taxus_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 25897
+          "file": "p1_taxus_chinensis__real4.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) Grzegorz Grzejszczak, some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/255004087",
+          "photo_id": 456890174,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 116687
         },
         {
-          "file": "p1_taxus_chinensis__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Matt Benjamin, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/621408436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_taxus_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 18689
+          "file": "p1_taxus_chinensis__real5.jpg",
+          "license": "cc-by-sa",
+          "attribution": "(c) Grzegorz Grzejszczak, some rights reserved (CC BY-SA)",
+          "url": "https://www.inaturalist.org/observations/255004087",
+          "photo_id": 456890178,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 162231
         }
       ]
     },
@@ -4305,44 +4275,44 @@
           "size": "medium"
         },
         {
-          "file": "p1_glyptostrobus_pensilis__rot2.jpg",
+          "file": "p1_glyptostrobus_pensilis__real2.jpg",
           "license": "cc-by",
           "attribution": "(c) Andrew Conboy, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413930900/medium.jpeg",
-          "photo_id": null,
-          "derived_from": "p1_glyptostrobus_pensilis__codex1.jpg",
-          "size": "crop",
-          "bytes": 51993
+          "url": "https://www.inaturalist.org/observations/232952039",
+          "photo_id": 413930900,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 311467
         },
         {
-          "file": "p1_glyptostrobus_pensilis__rot3.jpg",
+          "file": "p1_glyptostrobus_pensilis__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Andrew Conboy, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413930900/medium.jpeg",
-          "photo_id": null,
-          "derived_from": "p1_glyptostrobus_pensilis__codex1.jpg",
-          "size": "crop",
-          "bytes": 66270
+          "url": "https://www.inaturalist.org/observations/232952039",
+          "photo_id": 413930892,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 177148
         },
         {
-          "file": "p1_glyptostrobus_pensilis__rot4.jpg",
+          "file": "p1_glyptostrobus_pensilis__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) Andrew Conboy, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413930900/medium.jpeg",
-          "photo_id": null,
-          "derived_from": "p1_glyptostrobus_pensilis__codex1.jpg",
-          "size": "crop",
-          "bytes": 71595
+          "url": "https://www.inaturalist.org/observations/232952039",
+          "photo_id": 413930898,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 173739
         },
         {
-          "file": "p1_glyptostrobus_pensilis__rot5.jpg",
+          "file": "p1_glyptostrobus_pensilis__real5.jpg",
           "license": "cc-by",
           "attribution": "(c) Andrew Conboy, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/413930900/medium.jpeg",
-          "photo_id": null,
-          "derived_from": "p1_glyptostrobus_pensilis__codex1.jpg",
-          "size": "crop",
-          "bytes": 51993
+          "url": "https://www.inaturalist.org/observations/232952039",
+          "photo_id": 413931296,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 258383
         }
       ]
     },
@@ -4360,44 +4330,44 @@
           "size": "medium"
         },
         {
-          "file": "p1_panax_ginseng__rot2.jpg",
+          "file": "p1_panax_ginseng__real2.jpg",
           "license": "cc-by",
-          "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155712548/medium.jpg",
-          "photo_id": 155712548,
-          "derived_from": "p1_panax_ginseng__pool1.jpg",
-          "size": "crop",
-          "bytes": 24132
+          "attribution": "(c) Maria Khoreva, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/244678306",
+          "photo_id": 436489868,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 347484
         },
         {
-          "file": "p1_panax_ginseng__rot3.jpg",
+          "file": "p1_panax_ginseng__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155712548/medium.jpg",
-          "photo_id": 155712548,
-          "derived_from": "p1_panax_ginseng__pool1.jpg",
-          "size": "crop",
-          "bytes": 30160
+          "url": "https://www.inaturalist.org/observations/95019676",
+          "photo_id": 157692924,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 91867
         },
         {
-          "file": "p1_panax_ginseng__rot4.jpg",
+          "file": "p1_panax_ginseng__real4.jpg",
           "license": "cc-by",
           "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155712548/medium.jpg",
-          "photo_id": 155712548,
-          "derived_from": "p1_panax_ginseng__pool1.jpg",
-          "size": "crop",
-          "bytes": 36211
+          "url": "https://www.inaturalist.org/observations/95019676",
+          "photo_id": 157692930,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 158226
         },
         {
-          "file": "p1_panax_ginseng__rot5.jpg",
+          "file": "p1_panax_ginseng__real5.jpg",
           "license": "cc-by",
           "attribution": "(c) Nina Filippova, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/155712548/medium.jpg",
-          "photo_id": 155712548,
-          "derived_from": "p1_panax_ginseng__pool1.jpg",
-          "size": "crop",
-          "bytes": 24132
+          "url": "https://www.inaturalist.org/observations/95019676",
+          "photo_id": 157692933,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 155873
         }
       ]
     },
@@ -4415,44 +4385,24 @@
           "size": "medium"
         },
         {
-          "file": "p1_carpinus_putoensis__rot2.jpg",
+          "file": "p1_carpinus_putoensis__real2.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/638120129/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_carpinus_putoensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 33457
+          "url": "https://www.inaturalist.org/observations/349777682",
+          "photo_id": 638120129,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 210477
         },
         {
-          "file": "p1_carpinus_putoensis__rot3.jpg",
+          "file": "p1_carpinus_putoensis__real3.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/638120129/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_carpinus_putoensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 43707
-        },
-        {
-          "file": "p1_carpinus_putoensis__rot4.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/638120129/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_carpinus_putoensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 49125
-        },
-        {
-          "file": "p1_carpinus_putoensis__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/638120129/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_carpinus_putoensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 33457
+          "url": "https://www.inaturalist.org/observations/349777682",
+          "photo_id": 638120185,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 387320
         }
       ]
     },
@@ -4470,51 +4420,41 @@
           "size": "medium"
         },
         {
-          "file": "p1_parashorea_chinensis__rot2.jpg",
+          "file": "p1_parashorea_chinensis__real2.jpg",
           "license": "cc-by",
           "attribution": "(c) Jiao Sun (孙娇), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/546754936/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_parashorea_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 43268
+          "url": "https://www.inaturalist.org/observations/303354683",
+          "photo_id": 546754936,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 352887
         },
         {
-          "file": "p1_parashorea_chinensis__rot3.jpg",
+          "file": "p1_parashorea_chinensis__real3.jpg",
           "license": "cc-by",
           "attribution": "(c) Jiao Sun (孙娇), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/546754936/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_parashorea_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 58337
+          "url": "https://www.inaturalist.org/observations/303354690",
+          "photo_id": 546754973,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 320923
         },
         {
-          "file": "p1_parashorea_chinensis__rot4.jpg",
+          "file": "p1_parashorea_chinensis__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Jiao Sun (孙娇), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/546754936/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_parashorea_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 65893
-        },
-        {
-          "file": "p1_parashorea_chinensis__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Jiao Sun (孙娇), some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/546754936/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_parashorea_chinensis__codex1.jpg",
-          "size": "crop",
-          "bytes": 43268
+          "attribution": "(c) Yi CHEN, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/207170769",
+          "photo_id": 366402973,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 367563
         }
       ]
     },
     "p1_camellia_nitidissima": {
       "name": "金花茶",
       "sci": "Camellia nitidissima",
-      "taxon_id": 880434,
+      "taxon_id": 880433,
       "images": [
         {
           "file": "p1_camellia_nitidissima__pool1.jpg",
@@ -4537,34 +4477,34 @@
           "bytes": 403499
         },
         {
-          "file": "p1_camellia_nitidissima__rot3.jpg",
+          "file": "p1_camellia_nitidissima__real3.jpg",
           "license": "cc0",
-          "attribution": "Daderot · CC0",
-          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
-          "photo_id": null,
-          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
-          "size": "crop",
-          "bytes": 286564
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/202987690",
+          "photo_id": 358577582,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 155949
         },
         {
-          "file": "p1_camellia_nitidissima__rot4.jpg",
+          "file": "p1_camellia_nitidissima__real4.jpg",
           "license": "cc0",
-          "attribution": "Daderot · CC0",
-          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
-          "photo_id": null,
-          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
-          "size": "crop",
-          "bytes": 330533
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/202987690",
+          "photo_id": 358577609,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 99904
         },
         {
-          "file": "p1_camellia_nitidissima__rot5.jpg",
+          "file": "p1_camellia_nitidissima__real5.jpg",
           "license": "cc0",
-          "attribution": "Daderot · CC0",
-          "url": "https://commons.wikimedia.org/wiki/File:Camellia_nitidissima_-_Flora_park_-_Cologne,_Germany_-_DSC00487.jpg",
-          "photo_id": null,
-          "derived_from": "p1_camellia_nitidissima__pool1.jpg",
-          "size": "crop",
-          "bytes": 223702
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/202987690",
+          "photo_id": 358577636,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 132968
         }
       ]
     },
@@ -4590,34 +4530,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_cathaya_argyrophylla__rot3.jpg",
+          "file": "p1_cathaya_argyrophylla__real3.jpg",
           "license": "cc-by",
-          "attribution": "(c) Kristine Paulus, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2256383/medium.jpg",
-          "photo_id": 2256383,
-          "derived_from": "p1_cathaya_argyrophylla__pool1.jpg",
-          "size": "crop",
-          "bytes": 60352
+          "attribution": "(c) Aaron Liston, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/264765555",
+          "photo_id": 475463143,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 114290
         },
         {
-          "file": "p1_cathaya_argyrophylla__rot4.jpg",
+          "file": "p1_cathaya_argyrophylla__real4.jpg",
           "license": "cc-by",
-          "attribution": "(c) Kristine Paulus, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2256383/medium.jpg",
-          "photo_id": 2256383,
-          "derived_from": "p1_cathaya_argyrophylla__pool1.jpg",
-          "size": "crop",
-          "bytes": 69101
+          "attribution": "(c) Aaron Liston, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/264765555",
+          "photo_id": 475463171,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 104348
         },
         {
-          "file": "p1_cathaya_argyrophylla__rot5.jpg",
+          "file": "p1_cathaya_argyrophylla__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Kristine Paulus, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/2256383/medium.jpg",
-          "photo_id": 2256383,
-          "derived_from": "p1_cathaya_argyrophylla__pool1.jpg",
-          "size": "crop",
-          "bytes": 45638
+          "attribution": "(c) Aaron Liston, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/264765555",
+          "photo_id": 475463142,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 131233
         }
       ]
     },
@@ -4635,44 +4575,14 @@
           "size": "medium"
         },
         {
-          "file": "p1_paphiopedilum_armeniacum__rot2.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Orchi, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4090597/medium.jpg",
-          "photo_id": 4090597,
-          "derived_from": "p1_paphiopedilum_armeniacum__pool1.jpg",
-          "size": "crop",
-          "bytes": 25875
-        },
-        {
-          "file": "p1_paphiopedilum_armeniacum__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Orchi, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4090597/medium.jpg",
-          "photo_id": 4090597,
-          "derived_from": "p1_paphiopedilum_armeniacum__pool1.jpg",
-          "size": "crop",
-          "bytes": 37823
-        },
-        {
-          "file": "p1_paphiopedilum_armeniacum__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Orchi, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4090597/medium.jpg",
-          "photo_id": 4090597,
-          "derived_from": "p1_paphiopedilum_armeniacum__pool1.jpg",
-          "size": "crop",
-          "bytes": 45826
-        },
-        {
-          "file": "p1_paphiopedilum_armeniacum__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Orchi, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/4090597/medium.jpg",
-          "photo_id": 4090597,
-          "derived_from": "p1_paphiopedilum_armeniacum__pool1.jpg",
-          "size": "crop",
-          "bytes": 25875
+          "file": "p1_paphiopedilum_armeniacum__real2.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/334508067",
+          "photo_id": 607479335,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 122329
         }
       ]
     },
@@ -4690,44 +4600,14 @@
           "size": "medium"
         },
         {
-          "file": "p1_ostrya_rehderiana__rot2.jpg",
+          "file": "p1_ostrya_rehderiana__real2.jpg",
           "license": "cc-by",
           "attribution": "(c) 王天明, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556847167/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_ostrya_rehderiana__codex1.jpg",
-          "size": "crop",
-          "bytes": 18264
-        },
-        {
-          "file": "p1_ostrya_rehderiana__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) 王天明, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556847167/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_ostrya_rehderiana__codex1.jpg",
-          "size": "crop",
-          "bytes": 22738
-        },
-        {
-          "file": "p1_ostrya_rehderiana__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) 王天明, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556847167/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_ostrya_rehderiana__codex1.jpg",
-          "size": "crop",
-          "bytes": 26383
-        },
-        {
-          "file": "p1_ostrya_rehderiana__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "(c) 王天明, some rights reserved (CC BY)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/556847167/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_ostrya_rehderiana__codex1.jpg",
-          "size": "crop",
-          "bytes": 18264
+          "url": "https://www.inaturalist.org/observations/308639564",
+          "photo_id": 556847167,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 114729
         }
       ]
     },
@@ -4753,34 +4633,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_cupressus_gigantea__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 卢传雄, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11572020/medium.jpg",
-          "photo_id": 11572020,
-          "derived_from": "p1_cupressus_gigantea__pool1.jpg",
-          "size": "crop",
-          "bytes": 41663
+          "file": "p1_cupressus_gigantea__real3.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Sinéad Tuttle-Lerner, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/177167465",
+          "photo_id": 308099071,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 223231
         },
         {
-          "file": "p1_cupressus_gigantea__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 卢传雄, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11572020/medium.jpg",
-          "photo_id": 11572020,
-          "derived_from": "p1_cupressus_gigantea__pool1.jpg",
-          "size": "crop",
-          "bytes": 48771
+          "file": "p1_cupressus_gigantea__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Sinéad Tuttle-Lerner, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/177167465",
+          "photo_id": 308099086,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 228907
         },
         {
-          "file": "p1_cupressus_gigantea__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) 卢传雄, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11572020/medium.jpg",
-          "photo_id": 11572020,
-          "derived_from": "p1_cupressus_gigantea__pool1.jpg",
-          "size": "crop",
-          "bytes": 33176
+          "file": "p1_cupressus_gigantea__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) Sinéad Tuttle-Lerner, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/177167465",
+          "photo_id": 308099104,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 259490
         }
       ]
     },
@@ -4798,44 +4678,24 @@
           "size": "medium"
         },
         {
-          "file": "p1_manglietiastrum_sinicum__rot2.jpg",
+          "file": "p1_manglietiastrum_sinicum__real2.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/763256436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_manglietiastrum_sinicum__codex1.jpg",
-          "size": "crop",
-          "bytes": 33753
+          "url": "https://www.inaturalist.org/observations/414681202",
+          "photo_id": 763256436,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 161003
         },
         {
-          "file": "p1_manglietiastrum_sinicum__rot3.jpg",
+          "file": "p1_manglietiastrum_sinicum__real3.jpg",
           "license": "cc0",
           "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/763256436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_manglietiastrum_sinicum__codex1.jpg",
-          "size": "crop",
-          "bytes": 43775
-        },
-        {
-          "file": "p1_manglietiastrum_sinicum__rot4.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/763256436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_manglietiastrum_sinicum__codex1.jpg",
-          "size": "crop",
-          "bytes": 49212
-        },
-        {
-          "file": "p1_manglietiastrum_sinicum__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/763256436/medium.jpg",
-          "photo_id": null,
-          "derived_from": "p1_manglietiastrum_sinicum__codex1.jpg",
-          "size": "crop",
-          "bytes": 33753
+          "url": "https://www.inaturalist.org/observations/414681202",
+          "photo_id": 763256437,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 180066
         }
       ]
     },
@@ -4883,16 +4743,6 @@
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
           "size": "medium",
           "bytes": 55634
-        },
-        {
-          "file": "p1_abies_beshanzuensis__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "Raúl González Molina · CC BY-SA 3.0",
-          "url": "https://plantlust.com/plants/33327/abies-beshanzuensis/",
-          "photo_id": null,
-          "derived_from": "p1_abies_beshanzuensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 18872
         }
       ]
     },
@@ -4940,16 +4790,6 @@
           "license_url": "https://creativecommons.org/licenses/by/4.0/",
           "size": "large",
           "bytes": 94131
-        },
-        {
-          "file": "p1_thuja_sutchuenensis__rot5.jpg",
-          "license": "cc-by",
-          "attribution": "Royal Botanic Gardens, Kew · CC BY 4.0",
-          "url": "https://www.gbif.org/occurrence/912137908",
-          "photo_id": null,
-          "derived_from": "p1_thuja_sutchuenensis__pool1.jpg",
-          "size": "crop",
-          "bytes": 122983
         }
       ]
     },
@@ -4975,34 +4815,34 @@
           "size": "medium"
         },
         {
-          "file": "p1_adiantum_reniforme__rot3.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Vítor Jorge, some rights reserved (CC BY), uploaded by Vítor Jorge",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176204459/medium.jpeg",
-          "photo_id": 176204459,
-          "derived_from": "p1_adiantum_reniforme__pool1.jpg",
-          "size": "crop",
-          "bytes": 24355
+          "file": "p1_adiantum_reniforme__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/64306757",
+          "photo_id": 103365672,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 115998
         },
         {
-          "file": "p1_adiantum_reniforme__rot4.jpg",
-          "license": "cc-by",
-          "attribution": "(c) Vítor Jorge, some rights reserved (CC BY), uploaded by Vítor Jorge",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176204459/medium.jpeg",
-          "photo_id": 176204459,
-          "derived_from": "p1_adiantum_reniforme__pool1.jpg",
-          "size": "crop",
-          "bytes": 28179
+          "file": "p1_adiantum_reniforme__real4.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/64306757",
+          "photo_id": 103365679,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 120145
         },
         {
-          "file": "p1_adiantum_reniforme__rot5.jpg",
+          "file": "p1_adiantum_reniforme__real5.jpg",
           "license": "cc-by",
-          "attribution": "(c) Vítor Jorge, some rights reserved (CC BY), uploaded by Vítor Jorge",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/176204459/medium.jpeg",
-          "photo_id": 176204459,
-          "derived_from": "p1_adiantum_reniforme__pool1.jpg",
-          "size": "crop",
-          "bytes": 18661
+          "attribution": "(c) Donald Davesne, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/268598205",
+          "photo_id": 482820270,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 113168
         }
       ]
     },
@@ -5028,34 +4868,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_ailuropoda_melanoleuca__rot3.jpg",
+          "file": "a1_ailuropoda_melanoleuca__real3.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved, uploaded by James Eaton",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351209016/medium.jpeg",
-          "photo_id": 351209016,
-          "derived_from": "a1_ailuropoda_melanoleuca__pool1.jpg",
-          "size": "crop",
-          "bytes": 36881
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/199176824",
+          "photo_id": 351209014,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 184771
         },
         {
-          "file": "a1_ailuropoda_melanoleuca__rot4.jpg",
+          "file": "a1_ailuropoda_melanoleuca__real4.jpg",
           "license": "cc0",
-          "attribution": "no rights reserved, uploaded by James Eaton",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351209016/medium.jpeg",
-          "photo_id": 351209016,
-          "derived_from": "a1_ailuropoda_melanoleuca__pool1.jpg",
-          "size": "crop",
-          "bytes": 42717
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/199176824",
+          "photo_id": 351209013,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 160566
         },
         {
-          "file": "a1_ailuropoda_melanoleuca__rot5.jpg",
-          "license": "cc0",
-          "attribution": "no rights reserved, uploaded by James Eaton",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/351209016/medium.jpeg",
-          "photo_id": 351209016,
-          "derived_from": "a1_ailuropoda_melanoleuca__pool1.jpg",
-          "size": "crop",
-          "bytes": 28961
+          "file": "a1_ailuropoda_melanoleuca__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) David George, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/15508778",
+          "photo_id": 23249314,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 280627
         }
       ]
     },
@@ -5081,34 +4921,34 @@
           "size": "medium"
         },
         {
-          "file": "a1_rhinopithecus_roxellana__rot3.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Jack Hynes, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95986791/medium.jpg",
-          "photo_id": 95986791,
-          "derived_from": "a1_rhinopithecus_roxellana__pool1.jpg",
-          "size": "crop",
-          "bytes": 29414
+          "file": "a1_rhinopithecus_roxellana__real3.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/288656575",
+          "photo_id": 519130721,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 146072
         },
         {
-          "file": "a1_rhinopithecus_roxellana__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Jack Hynes, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95986791/medium.jpg",
-          "photo_id": 95986791,
-          "derived_from": "a1_rhinopithecus_roxellana__pool1.jpg",
-          "size": "crop",
-          "bytes": 34646
+          "file": "a1_rhinopithecus_roxellana__real4.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/288656575",
+          "photo_id": 519130790,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 126266
         },
         {
-          "file": "a1_rhinopithecus_roxellana__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Jack Hynes, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/95986791/medium.jpg",
-          "photo_id": 95986791,
-          "derived_from": "a1_rhinopithecus_roxellana__pool1.jpg",
-          "size": "crop",
-          "bytes": 24787
+          "file": "a1_rhinopithecus_roxellana__real5.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "https://www.inaturalist.org/observations/288656575",
+          "photo_id": 519130882,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 158733
         }
       ]
     },
@@ -9730,24 +9570,24 @@
           "size": "medium"
         },
         {
-          "file": "liriodendron_chinense__rot4.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Kenpei, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11129672/medium.jpg",
-          "photo_id": null,
-          "derived_from": "liriodendron_chinense__codex1.jpg",
-          "size": "crop",
-          "bytes": 33838
+          "file": "liriodendron_chinense__real4.jpg",
+          "license": "cc-by",
+          "attribution": "(c) mister_bumble, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/57186021",
+          "photo_id": 91195745,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 146811
         },
         {
-          "file": "liriodendron_chinense__rot5.jpg",
-          "license": "cc-by-sa",
-          "attribution": "(c) Kenpei, some rights reserved (CC BY-SA)",
-          "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/11129672/medium.jpg",
-          "photo_id": null,
-          "derived_from": "liriodendron_chinense__codex1.jpg",
-          "size": "crop",
-          "bytes": 24127
+          "file": "liriodendron_chinense__real5.jpg",
+          "license": "cc-by",
+          "attribution": "(c) mister_bumble, some rights reserved (CC BY)",
+          "url": "https://www.inaturalist.org/observations/57186021",
+          "photo_id": 91195755,
+          "source": "iNaturalist",
+          "size": "large",
+          "bytes": 132951
         }
       ]
     },

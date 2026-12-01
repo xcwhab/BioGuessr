@@ -87818,9 +87818,9 @@ window.BIOGUESSR_DATA = {
    "imgs": [
     "assets/images/tiger__cand1.jpg",
     "assets/images/tiger__cand2.jpg",
-    "assets/images/tiger__rot3.jpg",
-    "assets/images/tiger__rot4.jpg",
-    "assets/images/tiger__rot5.jpg"
+    "assets/images/tiger__real3.jpg",
+    "assets/images/tiger__real4.jpg",
+    "assets/images/tiger__real5.jpg"
    ]
   },
   {
@@ -87829,7 +87829,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Felis catus",
    "genus": "41956",
    "img": "assets/images/cat__cand1.jpg",
-   "credit": "Sawyer Baran · CC BY",
+   "credit": "Sawyer Baran · CC BY；Alexis Godin · CC BY",
    "imgs": [
     "assets/images/cat__cand1.jpg",
     "assets/images/cat__cand2.jpg"
@@ -87841,7 +87841,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Canis lupus",
    "genus": "42044",
    "img": "assets/images/wolf__cand1.jpg",
-   "credit": "Andrew Simon · CC BY",
+   "credit": "Andrew Simon · CC BY；Matt Muir · CC BY",
    "imgs": [
     "assets/images/wolf__cand1.jpg",
     "assets/images/wolf__cand2.jpg"
@@ -87865,7 +87865,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Coccinella septempunctata",
    "genus": "51703",
    "img": "assets/images/ladybug__cand1.jpg",
-   "credit": "Victor Heng · CC BY",
+   "credit": "Victor Heng · CC BY；Anna Petrosyan · CC BY",
    "imgs": [
     "assets/images/ladybug__cand1.jpg",
     "assets/images/ladybug__cand2.jpg"
@@ -87877,13 +87877,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Ginkgo biloba",
    "genus": "64355",
    "img": "assets/images/ginkgo__cand1.jpg",
-   "credit": "Summit Metro Parks · CC BY",
+   "credit": "Summit Metro Parks · CC BY；Andrew Conboy · CC BY；James Hardcastle · CC BY",
    "imgs": [
     "assets/images/ginkgo__cand1.jpg",
     "assets/images/ginkgo__cand2.jpg",
-    "assets/images/ginkgo__rot3.jpg",
-    "assets/images/ginkgo__rot4.jpg",
-    "assets/images/ginkgo__rot5.jpg"
+    "assets/images/ginkgo__real3.jpg",
+    "assets/images/ginkgo__real4.jpg",
+    "assets/images/ginkgo__real5.jpg"
    ]
   },
   {
@@ -87892,7 +87892,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Prunus serrulata",
    "genus": "47351",
    "img": "assets/images/cherry__cand1.jpg",
-   "credit": "Jon Sullivan · CC BY",
+   "credit": "CC0；Jon Sullivan · CC BY",
    "imgs": [
     "assets/images/cherry__cand1.jpg",
     "assets/images/cherry__cand2.jpg"
@@ -87904,7 +87904,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Helianthus annuus",
    "genus": "56955",
    "img": "assets/images/sunflower__cand1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Jay Pruett · CC BY",
    "imgs": [
     "assets/images/sunflower__cand1.jpg",
     "assets/images/sunflower__cand2.jpg"
@@ -88323,7 +88323,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Eriocheir sinensis",
    "genus": "63040",
    "img": "assets/images/eriocheir_sinensis__cand1.jpg",
-   "credit": "Kim, Hyun-tae · CC BY",
+   "credit": "Kim · CC BY",
    "imgs": [
     "assets/images/eriocheir_sinensis__cand1.jpg"
    ]
@@ -89016,7 +89016,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Graphosoma rubrolineatum",
    "genus": "61969",
    "img": "assets/images/graphosoma_rubrolineatum__cand1.jpg",
-   "credit": "Kim, Hyun-tae · CC BY",
+   "credit": "Kim · CC BY",
    "imgs": [
     "assets/images/graphosoma_rubrolineatum__cand1.jpg"
    ]
@@ -89027,7 +89027,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Timomenus komarowi",
    "genus": "334886",
    "img": "assets/images/timomenus_komarowi__cand1.jpg",
-   "credit": "Kim, Hyun-tae · CC BY",
+   "credit": "Kim · CC BY",
    "imgs": [
     "assets/images/timomenus_komarowi__cand1.jpg"
    ]
@@ -89269,13 +89269,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Ailuropoda melanoleuca",
    "genus": "41658",
    "img": "assets/images/a1_ailuropoda_melanoleuca__pool1.jpg",
-   "credit": "no rights reserved, uploaded by James Eaton",
+   "credit": "James Eaton · CC0；CC0；David George · CC BY",
    "imgs": [
     "assets/images/a1_ailuropoda_melanoleuca__pool1.jpg",
     "assets/images/a1_ailuropoda_melanoleuca__pool2.jpg",
-    "assets/images/a1_ailuropoda_melanoleuca__rot3.jpg",
-    "assets/images/a1_ailuropoda_melanoleuca__rot4.jpg",
-    "assets/images/a1_ailuropoda_melanoleuca__rot5.jpg"
+    "assets/images/a1_ailuropoda_melanoleuca__real3.jpg",
+    "assets/images/a1_ailuropoda_melanoleuca__real4.jpg",
+    "assets/images/a1_ailuropoda_melanoleuca__real5.jpg"
    ]
   },
   {
@@ -89284,13 +89284,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinopithecus roxellana",
    "genus": "71906",
    "img": "assets/images/a1_rhinopithecus_roxellana__pool1.jpg",
-   "credit": "(c) Jack Hynes, some rights reserved (CC BY-SA)",
+   "credit": "Jack Hynes · CC BY-SA；CC0",
    "imgs": [
     "assets/images/a1_rhinopithecus_roxellana__pool1.jpg",
     "assets/images/a1_rhinopithecus_roxellana__pool2.jpg",
-    "assets/images/a1_rhinopithecus_roxellana__rot3.jpg",
-    "assets/images/a1_rhinopithecus_roxellana__rot4.jpg",
-    "assets/images/a1_rhinopithecus_roxellana__rot5.jpg"
+    "assets/images/a1_rhinopithecus_roxellana__real3.jpg",
+    "assets/images/a1_rhinopithecus_roxellana__real4.jpg",
+    "assets/images/a1_rhinopithecus_roxellana__real5.jpg"
    ]
   },
   {
@@ -89299,13 +89299,12 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinopithecus bieti",
    "genus": "71906",
    "img": "assets/images/a1_rhinopithecus_bieti__pool1.jpg",
-   "credit": "(c) Wang (Tom) ZiYi, some rights reserved (CC BY)",
+   "credit": "Wang (Tom) ZiYi · CC BY；CC0",
    "imgs": [
     "assets/images/a1_rhinopithecus_bieti__pool1.jpg",
     "assets/images/a1_rhinopithecus_bieti__pool2.jpg",
-    "assets/images/a1_rhinopithecus_bieti__rot3.jpg",
-    "assets/images/a1_rhinopithecus_bieti__rot4.jpg",
-    "assets/images/a1_rhinopithecus_bieti__rot5.jpg"
+    "assets/images/a1_rhinopithecus_bieti__real3.jpg",
+    "assets/images/a1_rhinopithecus_bieti__real4.jpg"
    ]
   },
   {
@@ -89314,13 +89313,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Panthera uncia",
    "genus": "41962",
    "img": "assets/images/a1_panthera_uncia__pool1.jpg",
-   "credit": "(c) Biray Pinar, some rights reserved (CC BY)",
+   "credit": "Biray Pinar · CC BY；Graham Whittaker · CC BY",
    "imgs": [
     "assets/images/a1_panthera_uncia__pool1.jpg",
     "assets/images/a1_panthera_uncia__pool2.jpg",
-    "assets/images/a1_panthera_uncia__rot3.jpg",
-    "assets/images/a1_panthera_uncia__rot4.jpg",
-    "assets/images/a1_panthera_uncia__rot5.jpg"
+    "assets/images/a1_panthera_uncia__real3.jpg",
+    "assets/images/a1_panthera_uncia__real4.jpg",
+    "assets/images/a1_panthera_uncia__real5.jpg"
    ]
   },
   {
@@ -89329,13 +89328,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Panthera pardus",
    "genus": "41962",
    "img": "assets/images/a1_panthera_pardus__pool1.jpg",
-   "credit": "(c) Raja bandi, some rights reserved (CC BY), uploaded by Raja bandi",
+   "credit": "Raja bandi · CC BY；CC0",
    "imgs": [
     "assets/images/a1_panthera_pardus__pool1.jpg",
     "assets/images/a1_panthera_pardus__pool2.jpg",
-    "assets/images/a1_panthera_pardus__rot3.jpg",
-    "assets/images/a1_panthera_pardus__rot4.jpg",
-    "assets/images/a1_panthera_pardus__rot5.jpg"
+    "assets/images/a1_panthera_pardus__real3.jpg",
+    "assets/images/a1_panthera_pardus__real4.jpg",
+    "assets/images/a1_panthera_pardus__real5.jpg"
    ]
   },
   {
@@ -89344,13 +89343,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Neofelis nebulosa",
    "genus": "41971",
    "img": "assets/images/a1_neofelis_nebulosa__pool1.jpg",
-   "credit": "(c) Ian Dugdale, some rights reserved (CC BY), uploaded by Ian Dugdale",
+   "credit": "Ian Dugdale · CC BY",
    "imgs": [
     "assets/images/a1_neofelis_nebulosa__pool1.jpg",
     "assets/images/a1_neofelis_nebulosa__pool2.jpg",
-    "assets/images/a1_neofelis_nebulosa__rot3.jpg",
-    "assets/images/a1_neofelis_nebulosa__rot4.jpg",
-    "assets/images/a1_neofelis_nebulosa__rot5.jpg"
+    "assets/images/a1_neofelis_nebulosa__real3.jpg",
+    "assets/images/a1_neofelis_nebulosa__real4.jpg",
+    "assets/images/a1_neofelis_nebulosa__real5.jpg"
    ]
   },
   {
@@ -89359,13 +89358,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Elephas maximus",
    "genus": "43696",
    "img": "assets/images/a1_elephas_maximus__pool1.jpg",
-   "credit": "(c) Morten Ross, some rights reserved (CC BY)",
+   "credit": "Morten Ross · CC BY",
    "imgs": [
     "assets/images/a1_elephas_maximus__pool1.jpg",
     "assets/images/a1_elephas_maximus__pool2.jpg",
-    "assets/images/a1_elephas_maximus__rot3.jpg",
-    "assets/images/a1_elephas_maximus__rot4.jpg",
-    "assets/images/a1_elephas_maximus__rot5.jpg"
+    "assets/images/a1_elephas_maximus__real3.jpg",
+    "assets/images/a1_elephas_maximus__real4.jpg",
+    "assets/images/a1_elephas_maximus__real5.jpg"
    ]
   },
   {
@@ -89374,13 +89373,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Pantholops hodgsonii",
    "genus": "42381",
    "img": "assets/images/a1_pantholops_hodgsonii__pool1.jpg",
-   "credit": "(c) 6-A04-W96-K38-S41-V38, some rights reserved (CC BY-SA)",
+   "credit": "6-A04-W96-K38-S41-V38 · CC BY-SA；Acabashi · CC BY；CC0",
    "imgs": [
     "assets/images/a1_pantholops_hodgsonii__pool1.jpg",
     "assets/images/a1_pantholops_hodgsonii__pool2.jpg",
-    "assets/images/a1_pantholops_hodgsonii__rot3.jpg",
-    "assets/images/a1_pantholops_hodgsonii__rot4.jpg",
-    "assets/images/a1_pantholops_hodgsonii__rot5.jpg"
+    "assets/images/a1_pantholops_hodgsonii__real3.jpg",
+    "assets/images/a1_pantholops_hodgsonii__real4.jpg",
+    "assets/images/a1_pantholops_hodgsonii__real5.jpg"
    ]
   },
   {
@@ -89389,13 +89388,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Nipponia nippon",
    "genus": "3773",
    "img": "assets/images/a1_nipponia_nippon__pool1.jpg",
-   "credit": "(c) Jiro Iguchi, some rights reserved (CC BY)",
+   "credit": "Jiro Iguchi · CC BY；Marco Mussita · CC BY；CC0",
    "imgs": [
     "assets/images/a1_nipponia_nippon__pool1.jpg",
-    "assets/images/a1_nipponia_nippon__rot2.jpg",
-    "assets/images/a1_nipponia_nippon__rot3.jpg",
-    "assets/images/a1_nipponia_nippon__rot4.jpg",
-    "assets/images/a1_nipponia_nippon__rot5.jpg"
+    "assets/images/a1_nipponia_nippon__real2.jpg",
+    "assets/images/a1_nipponia_nippon__real3.jpg",
+    "assets/images/a1_nipponia_nippon__real4.jpg",
+    "assets/images/a1_nipponia_nippon__real5.jpg"
    ]
   },
   {
@@ -89404,13 +89403,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Grus japonensis",
    "genus": "508058",
    "img": "assets/images/a1_grus_japonensis__pool1.jpg",
-   "credit": "(c) \nNesnad, some rights reserved (CC BY)",
+   "credit": "Nesnad · CC BY；Morten Ross · CC BY；Austin 0201 · CC BY",
    "imgs": [
     "assets/images/a1_grus_japonensis__pool1.jpg",
     "assets/images/a1_grus_japonensis__pool2.jpg",
-    "assets/images/a1_grus_japonensis__rot3.jpg",
-    "assets/images/a1_grus_japonensis__rot4.jpg",
-    "assets/images/a1_grus_japonensis__rot5.jpg"
+    "assets/images/a1_grus_japonensis__real3.jpg",
+    "assets/images/a1_grus_japonensis__real4.jpg",
+    "assets/images/a1_grus_japonensis__real5.jpg"
    ]
   },
   {
@@ -89419,13 +89418,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Grus nigricollis",
    "genus": "508058",
    "img": "assets/images/a1_grus_nigricollis__pool1.jpg",
-   "credit": "(c) egorbirder, some rights reserved (CC BY)",
+   "credit": "egorbirder · CC BY；Johannes S. · CC BY；CC0；林孫鋒(Lin Sun Fong) · CC BY-SA",
    "imgs": [
     "assets/images/a1_grus_nigricollis__pool1.jpg",
     "assets/images/a1_grus_nigricollis__pool2.jpg",
-    "assets/images/a1_grus_nigricollis__rot3.jpg",
-    "assets/images/a1_grus_nigricollis__rot4.jpg",
-    "assets/images/a1_grus_nigricollis__rot5.jpg"
+    "assets/images/a1_grus_nigricollis__real3.jpg",
+    "assets/images/a1_grus_nigricollis__real4.jpg",
+    "assets/images/a1_grus_nigricollis__real5.jpg"
    ]
   },
   {
@@ -89434,13 +89433,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Pavo muticus",
    "genus": "1199",
    "img": "assets/images/a1_pavo_muticus__pool1.jpg",
-   "credit": "(c) William Stephens, some rights reserved (CC BY), uploaded by William Stephens",
+   "credit": "William Stephens · CC BY；scaup · CC BY；CC0；Tristan Jobin · CC BY；Jan Ebr &amp; Ivana Ebrová · CC BY",
    "imgs": [
     "assets/images/a1_pavo_muticus__pool1.jpg",
     "assets/images/a1_pavo_muticus__pool2.jpg",
-    "assets/images/a1_pavo_muticus__rot3.jpg",
-    "assets/images/a1_pavo_muticus__rot4.jpg",
-    "assets/images/a1_pavo_muticus__rot5.jpg"
+    "assets/images/a1_pavo_muticus__real3.jpg",
+    "assets/images/a1_pavo_muticus__real4.jpg",
+    "assets/images/a1_pavo_muticus__real5.jpg"
    ]
   },
   {
@@ -89449,13 +89448,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Crossoptilon mantchuricum",
    "genus": "1166",
    "img": "assets/images/a1_crossoptilon_mantchuricum__pool1.jpg",
-   "credit": "no rights reserved",
+   "credit": "CC0；夏仲归 · CC BY；Oleksandr Shynder · CC BY",
    "imgs": [
     "assets/images/a1_crossoptilon_mantchuricum__pool1.jpg",
     "assets/images/a1_crossoptilon_mantchuricum__pool2.jpg",
-    "assets/images/a1_crossoptilon_mantchuricum__rot3.jpg",
-    "assets/images/a1_crossoptilon_mantchuricum__rot4.jpg",
-    "assets/images/a1_crossoptilon_mantchuricum__rot5.jpg"
+    "assets/images/a1_crossoptilon_mantchuricum__real3.jpg",
+    "assets/images/a1_crossoptilon_mantchuricum__real4.jpg",
+    "assets/images/a1_crossoptilon_mantchuricum__real5.jpg"
    ]
   },
   {
@@ -89464,13 +89463,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Mergus squamatus",
    "genus": "6995",
    "img": "assets/images/a1_mergus_squamatus__pool1.jpg",
-   "credit": "(c) DickDaniels, some rights reserved (CC BY-SA)",
+   "credit": "DickDaniels · CC BY-SA；BS Thurner Hof · CC BY-SA；CC0；Patrick Hacker · CC BY",
    "imgs": [
     "assets/images/a1_mergus_squamatus__pool1.jpg",
     "assets/images/a1_mergus_squamatus__pool2.jpg",
-    "assets/images/a1_mergus_squamatus__rot3.jpg",
-    "assets/images/a1_mergus_squamatus__rot4.jpg",
-    "assets/images/a1_mergus_squamatus__rot5.jpg"
+    "assets/images/a1_mergus_squamatus__real3.jpg",
+    "assets/images/a1_mergus_squamatus__real4.jpg",
+    "assets/images/a1_mergus_squamatus__real5.jpg"
    ]
   },
   {
@@ -89479,13 +89478,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Alligator sinensis",
    "genus": "26154",
    "img": "assets/images/a1_alligator_sinensis__pool1.jpg",
-   "credit": "no rights reserved",
+   "credit": "CC0",
    "imgs": [
     "assets/images/a1_alligator_sinensis__pool1.jpg",
     "assets/images/a1_alligator_sinensis__pool2.jpg",
-    "assets/images/a1_alligator_sinensis__rot3.jpg",
-    "assets/images/a1_alligator_sinensis__rot4.jpg",
-    "assets/images/a1_alligator_sinensis__rot5.jpg"
+    "assets/images/a1_alligator_sinensis__real3.jpg",
+    "assets/images/a1_alligator_sinensis__real4.jpg",
+    "assets/images/a1_alligator_sinensis__real5.jpg"
    ]
   },
   {
@@ -89494,13 +89493,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Acipenser sinensis",
    "genus": "49826",
    "img": "assets/images/a1_acipenser_sinensis__pool1.jpg",
-   "credit": "(c) CEphoto, Uwe Aranas, some rights reserved (CC BY-SA)",
+   "credit": "CEphoto · CC BY-SA；Gaeho77 · CC BY-SA；Shizhao · CC BY-SA；Peter Potrowl · CC BY",
    "imgs": [
     "assets/images/a1_acipenser_sinensis__pool1.jpg",
     "assets/images/a1_acipenser_sinensis__pool2.jpg",
-    "assets/images/a1_acipenser_sinensis__rot3.jpg",
-    "assets/images/a1_acipenser_sinensis__rot4.jpg",
-    "assets/images/a1_acipenser_sinensis__rot5.jpg"
+    "assets/images/a1_acipenser_sinensis__real3.jpg",
+    "assets/images/a1_acipenser_sinensis__real4.jpg",
+    "assets/images/a1_acipenser_sinensis__real5.jpg"
    ]
   },
   {
@@ -89509,13 +89508,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Neophocaena asiaeorientalis",
    "genus": "41449",
    "img": "assets/images/a1_neophocaena_asiaeorientalis__pool1.jpg",
-   "credit": "(c) \n냥이, some rights reserved (CC BY-SA)",
+   "credit": "냥이 · CC BY-SA；ori2uru · CC BY；CC0；nayeonyooo · CC BY",
    "imgs": [
     "assets/images/a1_neophocaena_asiaeorientalis__pool1.jpg",
     "assets/images/a1_neophocaena_asiaeorientalis__pool2.jpg",
-    "assets/images/a1_neophocaena_asiaeorientalis__rot3.jpg",
-    "assets/images/a1_neophocaena_asiaeorientalis__rot4.jpg",
-    "assets/images/a1_neophocaena_asiaeorientalis__rot5.jpg"
+    "assets/images/a1_neophocaena_asiaeorientalis__real3.jpg",
+    "assets/images/a1_neophocaena_asiaeorientalis__real4.jpg",
+    "assets/images/a1_neophocaena_asiaeorientalis__real5.jpg"
    ]
   },
   {
@@ -89524,13 +89523,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Manis pentadactyla",
    "genus": "43359",
    "img": "assets/images/a1_manis_pentadactyla__pool1.jpg",
-   "credit": "(c) 雲一百香果, some rights reserved (CC BY)",
+   "credit": "雲一百香果 · CC BY；Mickey Wu · CC BY",
    "imgs": [
     "assets/images/a1_manis_pentadactyla__pool1.jpg",
-    "assets/images/a1_manis_pentadactyla__rot2.jpg",
-    "assets/images/a1_manis_pentadactyla__rot3.jpg",
-    "assets/images/a1_manis_pentadactyla__rot4.jpg",
-    "assets/images/a1_manis_pentadactyla__rot5.jpg"
+    "assets/images/a1_manis_pentadactyla__real2.jpg",
+    "assets/images/a1_manis_pentadactyla__real3.jpg",
+    "assets/images/a1_manis_pentadactyla__real4.jpg",
+    "assets/images/a1_manis_pentadactyla__real5.jpg"
    ]
   },
   {
@@ -89539,13 +89538,11 @@ window.BIOGUESSR_DATA = {
    "sci": "Teinopalpus aureus",
    "genus": "92414",
    "img": "assets/images/a1_teinopalpus_aureus__pool1.jpg",
-   "credit": "no rights reserved",
+   "credit": "CC0；Metacladistics · CC0",
    "imgs": [
     "assets/images/a1_teinopalpus_aureus__pool1.jpg",
     "assets/images/a1_teinopalpus_aureus__pool2.jpg",
-    "assets/images/a1_teinopalpus_aureus__rot3.jpg",
-    "assets/images/a1_teinopalpus_aureus__rot4.jpg",
-    "assets/images/a1_teinopalpus_aureus__rot5.jpg"
+    "assets/images/a1_teinopalpus_aureus__real3.jpg"
    ]
   },
   {
@@ -89554,13 +89551,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Metasequoia glyptostroboides",
    "genus": "69152",
    "img": "assets/images/p1_metasequoia_glyptostroboides__pool1.jpg",
-   "credit": "(c) W Rao, some rights reserved (CC BY), uploaded by W Rao",
+   "credit": "W Rao · CC BY；Andreas Rockstein · CC BY-SA；Colin Meurk · CC BY-SA；harum.koh · CC BY-SA",
    "imgs": [
     "assets/images/p1_metasequoia_glyptostroboides__pool1.jpg",
     "assets/images/p1_metasequoia_glyptostroboides__pool2.jpg",
-    "assets/images/p1_metasequoia_glyptostroboides__rot3.jpg",
-    "assets/images/p1_metasequoia_glyptostroboides__rot4.jpg",
-    "assets/images/p1_metasequoia_glyptostroboides__rot5.jpg"
+    "assets/images/p1_metasequoia_glyptostroboides__real3.jpg",
+    "assets/images/p1_metasequoia_glyptostroboides__real4.jpg",
+    "assets/images/p1_metasequoia_glyptostroboides__real5.jpg"
    ]
   },
   {
@@ -89569,13 +89566,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Davidia involucrata",
    "genus": "128513",
    "img": "assets/images/p1_davidia_involucrata__pool1.jpg",
-   "credit": "no rights reserved",
+   "credit": "CC0；Owen and Carol Fawcett. · CC BY",
    "imgs": [
     "assets/images/p1_davidia_involucrata__pool1.jpg",
     "assets/images/p1_davidia_involucrata__pool2.jpg",
-    "assets/images/p1_davidia_involucrata__rot3.jpg",
-    "assets/images/p1_davidia_involucrata__rot4.jpg",
-    "assets/images/p1_davidia_involucrata__rot5.jpg"
+    "assets/images/p1_davidia_involucrata__real3.jpg",
+    "assets/images/p1_davidia_involucrata__real4.jpg",
+    "assets/images/p1_davidia_involucrata__real5.jpg"
    ]
   },
   {
@@ -89584,13 +89581,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Cycas revoluta",
    "genus": "129782",
    "img": "assets/images/p1_cycas_revoluta__pool1.jpg",
-   "credit": "(c) Tzu-Neng Yuan, some rights reserved (CC BY), uploaded by Tzu-Neng Yuan",
+   "credit": "Tzu-Neng Yuan · CC BY；胡正恆(Jackson Hu) · CC BY；zebedeugalinha · CC BY",
    "imgs": [
     "assets/images/p1_cycas_revoluta__pool1.jpg",
     "assets/images/p1_cycas_revoluta__pool2.jpg",
-    "assets/images/p1_cycas_revoluta__rot3.jpg",
-    "assets/images/p1_cycas_revoluta__rot4.jpg",
-    "assets/images/p1_cycas_revoluta__rot5.jpg"
+    "assets/images/p1_cycas_revoluta__real3.jpg",
+    "assets/images/p1_cycas_revoluta__real4.jpg",
+    "assets/images/p1_cycas_revoluta__real5.jpg"
    ]
   },
   {
@@ -89599,13 +89596,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Taiwania cryptomerioides",
    "genus": "127875",
    "img": "assets/images/p1_taiwania_cryptomerioides__pool1.jpg",
-   "credit": "(c) 呂一起(Lyu yi-chi), some rights reserved (CC BY)",
+   "credit": "呂一起(Lyu yi-chi) · CC BY",
    "imgs": [
     "assets/images/p1_taiwania_cryptomerioides__pool1.jpg",
     "assets/images/p1_taiwania_cryptomerioides__pool2.jpg",
-    "assets/images/p1_taiwania_cryptomerioides__rot3.jpg",
-    "assets/images/p1_taiwania_cryptomerioides__rot4.jpg",
-    "assets/images/p1_taiwania_cryptomerioides__rot5.jpg"
+    "assets/images/p1_taiwania_cryptomerioides__real3.jpg",
+    "assets/images/p1_taiwania_cryptomerioides__real4.jpg",
+    "assets/images/p1_taiwania_cryptomerioides__real5.jpg"
    ]
   },
   {
@@ -89614,13 +89611,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Bretschneidera sinensis",
    "genus": "184538",
    "img": "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
-   "credit": "no rights reserved, uploaded by 葉子",
+   "credit": "葉子 · CC0；CC0",
    "imgs": [
     "assets/images/p1_bretschneidera_sinensis__pool1.jpg",
     "assets/images/p1_bretschneidera_sinensis__pool2.jpg",
-    "assets/images/p1_bretschneidera_sinensis__rot3.jpg",
-    "assets/images/p1_bretschneidera_sinensis__rot4.jpg",
-    "assets/images/p1_bretschneidera_sinensis__rot5.jpg"
+    "assets/images/p1_bretschneidera_sinensis__real3.jpg",
+    "assets/images/p1_bretschneidera_sinensis__real4.jpg",
+    "assets/images/p1_bretschneidera_sinensis__real5.jpg"
    ]
   },
   {
@@ -89629,13 +89626,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Taxus chinensis",
    "genus": "47555",
    "img": "assets/images/p1_taxus_chinensis__codex1.jpg",
-   "credit": "Matt Benjamin · CC BY",
+   "credit": "Matt Benjamin · CC BY；CC0；Grzegorz Grzejszczak · CC BY-SA",
    "imgs": [
     "assets/images/p1_taxus_chinensis__codex1.jpg",
-    "assets/images/p1_taxus_chinensis__rot2.jpg",
-    "assets/images/p1_taxus_chinensis__rot3.jpg",
-    "assets/images/p1_taxus_chinensis__rot4.jpg",
-    "assets/images/p1_taxus_chinensis__rot5.jpg"
+    "assets/images/p1_taxus_chinensis__real2.jpg",
+    "assets/images/p1_taxus_chinensis__real3.jpg",
+    "assets/images/p1_taxus_chinensis__real4.jpg",
+    "assets/images/p1_taxus_chinensis__real5.jpg"
    ]
   },
   {
@@ -89647,10 +89644,10 @@ window.BIOGUESSR_DATA = {
    "credit": "Andrew Conboy · CC BY",
    "imgs": [
     "assets/images/p1_glyptostrobus_pensilis__codex1.jpg",
-    "assets/images/p1_glyptostrobus_pensilis__rot2.jpg",
-    "assets/images/p1_glyptostrobus_pensilis__rot3.jpg",
-    "assets/images/p1_glyptostrobus_pensilis__rot4.jpg",
-    "assets/images/p1_glyptostrobus_pensilis__rot5.jpg"
+    "assets/images/p1_glyptostrobus_pensilis__real2.jpg",
+    "assets/images/p1_glyptostrobus_pensilis__real3.jpg",
+    "assets/images/p1_glyptostrobus_pensilis__real4.jpg",
+    "assets/images/p1_glyptostrobus_pensilis__real5.jpg"
    ]
   },
   {
@@ -89659,13 +89656,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Panax ginseng",
    "genus": "116336",
    "img": "assets/images/p1_panax_ginseng__pool1.jpg",
-   "credit": "(c) Nina Filippova, some rights reserved (CC BY)",
+   "credit": "Nina Filippova · CC BY；Maria Khoreva · CC BY",
    "imgs": [
     "assets/images/p1_panax_ginseng__pool1.jpg",
-    "assets/images/p1_panax_ginseng__rot2.jpg",
-    "assets/images/p1_panax_ginseng__rot3.jpg",
-    "assets/images/p1_panax_ginseng__rot4.jpg",
-    "assets/images/p1_panax_ginseng__rot5.jpg"
+    "assets/images/p1_panax_ginseng__real2.jpg",
+    "assets/images/p1_panax_ginseng__real3.jpg",
+    "assets/images/p1_panax_ginseng__real4.jpg",
+    "assets/images/p1_panax_ginseng__real5.jpg"
    ]
   },
   {
@@ -89677,10 +89674,8 @@ window.BIOGUESSR_DATA = {
    "credit": "CC0",
    "imgs": [
     "assets/images/p1_carpinus_putoensis__codex1.jpg",
-    "assets/images/p1_carpinus_putoensis__rot2.jpg",
-    "assets/images/p1_carpinus_putoensis__rot3.jpg",
-    "assets/images/p1_carpinus_putoensis__rot4.jpg",
-    "assets/images/p1_carpinus_putoensis__rot5.jpg"
+    "assets/images/p1_carpinus_putoensis__real2.jpg",
+    "assets/images/p1_carpinus_putoensis__real3.jpg"
    ]
   },
   {
@@ -89689,13 +89684,12 @@ window.BIOGUESSR_DATA = {
    "sci": "Parashorea chinensis",
    "genus": "185212",
    "img": "assets/images/p1_parashorea_chinensis__codex1.jpg",
-   "credit": "Jiao Sun (孙娇) · CC BY",
+   "credit": "Jiao Sun (孙娇) · CC BY；Yi CHEN · CC BY",
    "imgs": [
     "assets/images/p1_parashorea_chinensis__codex1.jpg",
-    "assets/images/p1_parashorea_chinensis__rot2.jpg",
-    "assets/images/p1_parashorea_chinensis__rot3.jpg",
-    "assets/images/p1_parashorea_chinensis__rot4.jpg",
-    "assets/images/p1_parashorea_chinensis__rot5.jpg"
+    "assets/images/p1_parashorea_chinensis__real2.jpg",
+    "assets/images/p1_parashorea_chinensis__real3.jpg",
+    "assets/images/p1_parashorea_chinensis__real4.jpg"
    ]
   },
   {
@@ -89704,13 +89698,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Camellia nitidissima",
    "genus": "83058",
    "img": "assets/images/p1_camellia_nitidissima__pool1.jpg",
-   "credit": "Daderot · CC0",
+   "credit": "Daderot · CC0；Fumikas Sagisavas · CC0；CC0",
    "imgs": [
     "assets/images/p1_camellia_nitidissima__pool1.jpg",
     "assets/images/p1_camellia_nitidissima__pool2.jpg",
-    "assets/images/p1_camellia_nitidissima__rot3.jpg",
-    "assets/images/p1_camellia_nitidissima__rot4.jpg",
-    "assets/images/p1_camellia_nitidissima__rot5.jpg"
+    "assets/images/p1_camellia_nitidissima__real3.jpg",
+    "assets/images/p1_camellia_nitidissima__real4.jpg",
+    "assets/images/p1_camellia_nitidissima__real5.jpg"
    ]
   },
   {
@@ -89719,13 +89713,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Cathaya argyrophylla",
    "genus": "129803",
    "img": "assets/images/p1_cathaya_argyrophylla__pool1.jpg",
-   "credit": "(c) Kristine Paulus, some rights reserved (CC BY)",
+   "credit": "Kristine Paulus · CC BY；Karlostachys · CC BY-SA；Aaron Liston · CC BY",
    "imgs": [
     "assets/images/p1_cathaya_argyrophylla__pool1.jpg",
     "assets/images/p1_cathaya_argyrophylla__pool2.jpg",
-    "assets/images/p1_cathaya_argyrophylla__rot3.jpg",
-    "assets/images/p1_cathaya_argyrophylla__rot4.jpg",
-    "assets/images/p1_cathaya_argyrophylla__rot5.jpg"
+    "assets/images/p1_cathaya_argyrophylla__real3.jpg",
+    "assets/images/p1_cathaya_argyrophylla__real4.jpg",
+    "assets/images/p1_cathaya_argyrophylla__real5.jpg"
    ]
   },
   {
@@ -89734,13 +89728,10 @@ window.BIOGUESSR_DATA = {
    "sci": "Paphiopedilum armeniacum",
    "genus": "47848",
    "img": "assets/images/p1_paphiopedilum_armeniacum__pool1.jpg",
-   "credit": "(c) Orchi, some rights reserved (CC BY-SA)",
+   "credit": "Orchi · CC BY-SA；CC0",
    "imgs": [
     "assets/images/p1_paphiopedilum_armeniacum__pool1.jpg",
-    "assets/images/p1_paphiopedilum_armeniacum__rot2.jpg",
-    "assets/images/p1_paphiopedilum_armeniacum__rot3.jpg",
-    "assets/images/p1_paphiopedilum_armeniacum__rot4.jpg",
-    "assets/images/p1_paphiopedilum_armeniacum__rot5.jpg"
+    "assets/images/p1_paphiopedilum_armeniacum__real2.jpg"
    ]
   },
   {
@@ -89752,10 +89743,7 @@ window.BIOGUESSR_DATA = {
    "credit": "王天明 · CC BY",
    "imgs": [
     "assets/images/p1_ostrya_rehderiana__codex1.jpg",
-    "assets/images/p1_ostrya_rehderiana__rot2.jpg",
-    "assets/images/p1_ostrya_rehderiana__rot3.jpg",
-    "assets/images/p1_ostrya_rehderiana__rot4.jpg",
-    "assets/images/p1_ostrya_rehderiana__rot5.jpg"
+    "assets/images/p1_ostrya_rehderiana__real2.jpg"
    ]
   },
   {
@@ -89764,13 +89752,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Cupressus gigantea",
    "genus": "49292",
    "img": "assets/images/p1_cupressus_gigantea__pool1.jpg",
-   "credit": "(c) 卢传雄, some rights reserved (CC BY-SA)",
+   "credit": "卢传雄 · CC BY-SA；Sinéad Tuttle-Lerner · CC BY",
    "imgs": [
     "assets/images/p1_cupressus_gigantea__pool1.jpg",
     "assets/images/p1_cupressus_gigantea__pool2.jpg",
-    "assets/images/p1_cupressus_gigantea__rot3.jpg",
-    "assets/images/p1_cupressus_gigantea__rot4.jpg",
-    "assets/images/p1_cupressus_gigantea__rot5.jpg"
+    "assets/images/p1_cupressus_gigantea__real3.jpg",
+    "assets/images/p1_cupressus_gigantea__real4.jpg",
+    "assets/images/p1_cupressus_gigantea__real5.jpg"
    ]
   },
   {
@@ -89782,10 +89770,8 @@ window.BIOGUESSR_DATA = {
    "credit": "CC0",
    "imgs": [
     "assets/images/p1_manglietiastrum_sinicum__codex1.jpg",
-    "assets/images/p1_manglietiastrum_sinicum__rot2.jpg",
-    "assets/images/p1_manglietiastrum_sinicum__rot3.jpg",
-    "assets/images/p1_manglietiastrum_sinicum__rot4.jpg",
-    "assets/images/p1_manglietiastrum_sinicum__rot5.jpg"
+    "assets/images/p1_manglietiastrum_sinicum__real2.jpg",
+    "assets/images/p1_manglietiastrum_sinicum__real3.jpg"
    ]
   },
   {
@@ -89794,13 +89780,12 @@ window.BIOGUESSR_DATA = {
    "sci": "Abies beshanzuensis",
    "genus": "54262",
    "img": "assets/images/p1_abies_beshanzuensis__pool1.jpg",
-   "credit": "Raúl González Molina · CC BY-SA 3.0",
+   "credit": "Raúl González Molina · CC BY-SA",
    "imgs": [
     "assets/images/p1_abies_beshanzuensis__pool1.jpg",
     "assets/images/p1_abies_beshanzuensis__pool2.jpg",
     "assets/images/p1_abies_beshanzuensis__pool3.jpg",
-    "assets/images/p1_abies_beshanzuensis__pool4.jpg",
-    "assets/images/p1_abies_beshanzuensis__rot5.jpg"
+    "assets/images/p1_abies_beshanzuensis__pool4.jpg"
    ]
   },
   {
@@ -89809,13 +89794,12 @@ window.BIOGUESSR_DATA = {
    "sci": "Thuja sutchuenensis",
    "genus": "48253",
    "img": "assets/images/p1_thuja_sutchuenensis__pool1.jpg",
-   "credit": "Royal Botanic Gardens, Kew · CC BY 4.0",
+   "credit": "Royal Botanic Gardens, Kew · CC BY",
    "imgs": [
     "assets/images/p1_thuja_sutchuenensis__pool1.jpg",
     "assets/images/p1_thuja_sutchuenensis__pool2.jpg",
     "assets/images/p1_thuja_sutchuenensis__pool3.jpg",
-    "assets/images/p1_thuja_sutchuenensis__pool4.jpg",
-    "assets/images/p1_thuja_sutchuenensis__rot5.jpg"
+    "assets/images/p1_thuja_sutchuenensis__pool4.jpg"
    ]
   },
   {
@@ -89824,13 +89808,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Adiantum reniforme",
    "genus": "48436",
    "img": "assets/images/p1_adiantum_reniforme__pool1.jpg",
-   "credit": "(c) Vítor Jorge, some rights reserved (CC BY), uploaded by Vítor Jorge",
+   "credit": "Vítor Jorge · CC BY；CC0；Donald Davesne · CC BY",
    "imgs": [
     "assets/images/p1_adiantum_reniforme__pool1.jpg",
     "assets/images/p1_adiantum_reniforme__pool2.jpg",
-    "assets/images/p1_adiantum_reniforme__rot3.jpg",
-    "assets/images/p1_adiantum_reniforme__rot4.jpg",
-    "assets/images/p1_adiantum_reniforme__rot5.jpg"
+    "assets/images/p1_adiantum_reniforme__real3.jpg",
+    "assets/images/p1_adiantum_reniforme__real4.jpg",
+    "assets/images/p1_adiantum_reniforme__real5.jpg"
    ]
   },
   {
@@ -89839,7 +89823,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anemonia viridis",
    "genus": "118896",
    "img": "assets/images/anemonia_viridis__pool1.jpg",
-   "credit": "ffnaturalist · CC BY",
+   "credit": "ffnaturalist · CC BY；nyawiens · CC BY",
    "imgs": [
     "assets/images/anemonia_viridis__pool1.jpg",
     "assets/images/anemonia_viridis__pool2.jpg"
@@ -89863,7 +89847,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pityopsis aspera",
    "genus": "156595",
    "img": "assets/images/pityopsis_aspera__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Alan Weakley · CC0；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/pityopsis_aspera__pool1.jpg",
     "assets/images/pityopsis_aspera__pool2.jpg"
@@ -89875,7 +89859,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pityopsis falcata",
    "genus": "156595",
    "img": "assets/images/pityopsis_falcata__pool1.jpg",
-   "credit": "Zihao Wang · CC BY",
+   "credit": "Zihao Wang · CC BY；W Rao · CC BY",
    "imgs": [
     "assets/images/pityopsis_falcata__pool1.jpg",
     "assets/images/pityopsis_falcata__pool2.jpg"
@@ -89887,7 +89871,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Chione elevata",
    "genus": "172092",
    "img": "assets/images/chione_elevata__pool1.jpg",
-   "credit": "Michele Jones · CC BY",
+   "credit": "Michele Jones · CC BY；Even Dankowicz · CC BY",
    "imgs": [
     "assets/images/chione_elevata__pool1.jpg",
     "assets/images/chione_elevata__pool2.jpg"
@@ -89899,7 +89883,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Chione californiensis",
    "genus": "172092",
    "img": "assets/images/chione_californiensis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Jesse Rorabaugh · CC0；Lisa Biasillo · CC BY",
    "imgs": [
     "assets/images/chione_californiensis__pool1.jpg",
     "assets/images/chione_californiensis__pool2.jpg"
@@ -90006,7 +89990,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tetragnatha laboriosa",
    "genus": "47550",
    "img": "assets/images/tetragnatha_laboriosa__pool1.jpg",
-   "credit": "Annika Lindqvist · CC BY",
+   "credit": "Annika Lindqvist · CC BY；dhasdf · CC BY",
    "imgs": [
     "assets/images/tetragnatha_laboriosa__pool1.jpg",
     "assets/images/tetragnatha_laboriosa__pool2.jpg"
@@ -90018,7 +90002,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tortella squarrosa",
    "genus": "134216",
    "img": "assets/images/tortella_squarrosa__pool1.jpg",
-   "credit": "Michel Langeveld · CC BY",
+   "credit": "Michel Langeveld · CC BY；Naturalista · CC BY",
    "imgs": [
     "assets/images/tortella_squarrosa__pool1.jpg",
     "assets/images/tortella_squarrosa__pool2.jpg"
@@ -90030,7 +90014,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tortella inclinata",
    "genus": "134216",
    "img": "assets/images/tortella_inclinata__pool1.jpg",
-   "credit": "Daniel Buczkiewicz · CC BY",
+   "credit": "Daniel Buczkiewicz · CC BY；Christian Berg · CC BY",
    "imgs": [
     "assets/images/tortella_inclinata__pool1.jpg",
     "assets/images/tortella_inclinata__pool2.jpg"
@@ -90042,7 +90026,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Labidura riparia",
    "genus": "89284",
    "img": "assets/images/labidura_riparia__pool1.jpg",
-   "credit": "Eli · CC BY",
+   "credit": "Eli · CC BY；Michelle W. （鍾偉瑋） · CC BY",
    "imgs": [
     "assets/images/labidura_riparia__pool1.jpg",
     "assets/images/labidura_riparia__pool2.jpg"
@@ -90054,7 +90038,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Labidura truncata",
    "genus": "89284",
    "img": "assets/images/labidura_truncata__pool1.jpg",
-   "credit": "pimelea · CC BY",
+   "credit": "pimelea · CC BY；Thomas Mesaglio · CC BY",
    "imgs": [
     "assets/images/labidura_truncata__pool1.jpg",
     "assets/images/labidura_truncata__pool2.jpg"
@@ -90078,7 +90062,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Turtur tympanistria",
    "genus": "3325",
    "img": "assets/images/turtur_tympanistria__pool1.jpg",
-   "credit": "Neil Strickland · CC BY",
+   "credit": "Neil Strickland · CC BY；Dave Brown · CC0",
    "imgs": [
     "assets/images/turtur_tympanistria__pool1.jpg",
     "assets/images/turtur_tympanistria__pool2.jpg"
@@ -90090,7 +90074,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dipsacus fullonum",
    "genus": "53030",
    "img": "assets/images/dipsacus_fullonum__pool1.jpg",
-   "credit": "Andreas Rockstein · CC BY-SA",
+   "credit": "Andreas Rockstein · CC BY-SA；Gavin Slater · CC BY",
    "imgs": [
     "assets/images/dipsacus_fullonum__pool1.jpg",
     "assets/images/dipsacus_fullonum__pool2.jpg"
@@ -90102,7 +90086,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dipsacus laciniatus",
    "genus": "53030",
    "img": "assets/images/dipsacus_laciniatus__pool1.jpg",
-   "credit": "Brian Finzel · CC BY-SA",
+   "credit": "Brian Finzel · CC BY-SA；Daniel Barrows · CC BY",
    "imgs": [
     "assets/images/dipsacus_laciniatus__pool1.jpg",
     "assets/images/dipsacus_laciniatus__pool2.jpg"
@@ -90138,7 +90122,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bicyclus safitza",
    "genus": "149042",
    "img": "assets/images/bicyclus_safitza__pool1.jpg",
-   "credit": "Vinayaraj · CC BY-SA",
+   "credit": "Vinayaraj · CC BY-SA；JMK · CC BY-SA",
    "imgs": [
     "assets/images/bicyclus_safitza__pool1.jpg",
     "assets/images/bicyclus_safitza__pool2.jpg"
@@ -90150,7 +90134,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bicyclus anynana",
    "genus": "149042",
    "img": "assets/images/bicyclus_anynana__pool1.jpg",
-   "credit": "Brian du Preez · CC BY-SA",
+   "credit": "Brian du Preez · CC BY-SA；Judy Gallagher · CC BY-SA",
    "imgs": [
     "assets/images/bicyclus_anynana__pool1.jpg",
     "assets/images/bicyclus_anynana__pool2.jpg"
@@ -90162,7 +90146,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Arremonops rufivirgatus",
    "genus": "10172",
    "img": "assets/images/arremonops_rufivirgatus__pool1.jpg",
-   "credit": "Francesco Veronesi · CC BY-SA",
+   "credit": "Francesco Veronesi · CC BY-SA；Forest Botial-Jarvis · CC BY",
    "imgs": [
     "assets/images/arremonops_rufivirgatus__pool1.jpg",
     "assets/images/arremonops_rufivirgatus__pool2.jpg"
@@ -90174,7 +90158,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Arremonops conirostris",
    "genus": "10172",
    "img": "assets/images/arremonops_conirostris__pool1.jpg",
-   "credit": "Kathy & sam · CC BY",
+   "credit": "Kathy & sam · CC BY；Alejandro  Bayer Tamayo · CC BY-SA",
    "imgs": [
     "assets/images/arremonops_conirostris__pool1.jpg",
     "assets/images/arremonops_conirostris__pool2.jpg"
@@ -90186,7 +90170,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lamium orientale",
    "genus": "55460",
    "img": "assets/images/lamium_orientale__pool1.jpg",
-   "credit": "Andre Hosper · CC BY",
+   "credit": "Andre Hosper · CC BY；Umut Hasanoglu · CC BY",
    "imgs": [
     "assets/images/lamium_orientale__pool1.jpg",
     "assets/images/lamium_orientale__pool2.jpg"
@@ -90210,7 +90194,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Diaphania hyalinata",
    "genus": "51949",
    "img": "assets/images/diaphania_hyalinata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Hugo Hulsberg · CC0；Judy Gallagher · CC BY-SA",
    "imgs": [
     "assets/images/diaphania_hyalinata__pool1.jpg",
     "assets/images/diaphania_hyalinata__pool2.jpg"
@@ -90222,7 +90206,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Erythrina herbacea",
    "genus": "82771",
    "img": "assets/images/erythrina_herbacea__pool1.jpg",
-   "credit": "Megan Hansen · CC BY-SA",
+   "credit": "Megan Hansen · CC BY-SA；Joey Santore · CC BY",
    "imgs": [
     "assets/images/erythrina_herbacea__pool1.jpg",
     "assets/images/erythrina_herbacea__pool2.jpg"
@@ -90234,7 +90218,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Erythrina crista-galli",
    "genus": "82771",
    "img": "assets/images/erythrina_crista_galli__pool1.jpg",
-   "credit": "Florencia Grattarola · CC BY",
+   "credit": "Florencia Grattarola · CC BY；Rafael Tosi · CC BY",
    "imgs": [
     "assets/images/erythrina_crista_galli__pool1.jpg",
     "assets/images/erythrina_crista_galli__pool2.jpg"
@@ -90246,7 +90230,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Melozone crissalis",
    "genus": "9522",
    "img": "assets/images/melozone_crissalis__pool1.jpg",
-   "credit": "Channel City Camera Club · CC BY",
+   "credit": "Channel City Camera Club · CC BY；Julie Wittmann · CC BY-SA",
    "imgs": [
     "assets/images/melozone_crissalis__pool1.jpg",
     "assets/images/melozone_crissalis__pool2.jpg"
@@ -90282,7 +90266,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Butorides virescens",
    "genus": "5019",
    "img": "assets/images/butorides_virescens__pool1.jpg",
-   "credit": "lwolfartist · CC BY",
+   "credit": "lwolfartist · CC BY；Tom Kennedy · CC BY",
    "imgs": [
     "assets/images/butorides_virescens__pool1.jpg",
     "assets/images/butorides_virescens__pool2.jpg"
@@ -90294,7 +90278,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Butorides atricapilla",
    "genus": "5019",
    "img": "assets/images/butorides_atricapilla__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Rajan Rao · CC BY",
    "imgs": [
     "assets/images/butorides_atricapilla__pool1.jpg",
     "assets/images/butorides_atricapilla__pool2.jpg"
@@ -90306,7 +90290,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tangara gyrola",
    "genus": "979963",
    "img": "assets/images/tangara_gyrola__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Chrissy McClarren and Andy Reago · CC0；julian londono · CC BY-SA",
    "imgs": [
     "assets/images/tangara_gyrola__pool1.jpg",
     "assets/images/tangara_gyrola__pool2.jpg"
@@ -90318,7 +90302,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tangara seledon",
    "genus": "979963",
    "img": "assets/images/tangara_seledon__pool1.jpg",
-   "credit": "Dario Sanches · CC BY-SA",
+   "credit": "Dario Sanches · CC BY-SA；Bruno Siqueira · CC BY",
    "imgs": [
     "assets/images/tangara_seledon__pool1.jpg",
     "assets/images/tangara_seledon__pool2.jpg"
@@ -90353,7 +90337,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gorilla gorilla",
    "genus": "43579",
    "img": "assets/images/gorilla_gorilla__pool1.jpg",
-   "credit": "Thomas Fuhrmann · CC BY-SA",
+   "credit": "Thomas Fuhrmann · CC BY-SA；Matt Muir · CC BY",
    "imgs": [
     "assets/images/gorilla_gorilla__pool1.jpg",
     "assets/images/gorilla_gorilla__pool2.jpg"
@@ -90365,7 +90349,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gorilla beringei",
    "genus": "43579",
    "img": "assets/images/gorilla_beringei__pool1.jpg",
-   "credit": "Annika Lindqvist · CC BY",
+   "credit": "Annika Lindqvist · CC BY；Thomas Fuhrmann · CC BY-SA",
    "imgs": [
     "assets/images/gorilla_beringei__pool1.jpg",
     "assets/images/gorilla_beringei__pool2.jpg"
@@ -90401,7 +90385,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Galinsoga quadriradiata",
    "genus": "48177",
    "img": "assets/images/galinsoga_quadriradiata__pool1.jpg",
-   "credit": "Gilles San Martin · CC BY-SA",
+   "credit": "Gilles San Martin · CC BY-SA；Mario Bassini · CC BY",
    "imgs": [
     "assets/images/galinsoga_quadriradiata__pool1.jpg",
     "assets/images/galinsoga_quadriradiata__pool2.jpg"
@@ -90413,7 +90397,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Galinsoga parviflora",
    "genus": "48177",
    "img": "assets/images/galinsoga_parviflora__pool1.jpg",
-   "credit": "Sol Quipildor · CC BY-SA",
+   "credit": "Sol Quipildor · CC BY-SA；Antonio W. Salas · CC BY",
    "imgs": [
     "assets/images/galinsoga_parviflora__pool1.jpg",
     "assets/images/galinsoga_parviflora__pool2.jpg"
@@ -90425,7 +90409,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Erechthias zebrina",
    "genus": "347896",
    "img": "assets/images/erechthias_zebrina__pool1.jpg",
-   "credit": "sk2 · CC BY-SA",
+   "credit": "sk2 · CC BY-SA；Thomas Irvine · CC BY",
    "imgs": [
     "assets/images/erechthias_zebrina__pool1.jpg",
     "assets/images/erechthias_zebrina__pool2.jpg"
@@ -90449,7 +90433,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cheilinus undulatus",
    "genus": "82356",
    "img": "assets/images/cheilinus_undulatus__pool1.jpg",
-   "credit": "Sockrosma · CC BY",
+   "credit": "Sockrosma · CC BY；Rolf Lawrenz · CC BY",
    "imgs": [
     "assets/images/cheilinus_undulatus__pool1.jpg",
     "assets/images/cheilinus_undulatus__pool2.jpg"
@@ -90461,7 +90445,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cheilinus chlorourus",
    "genus": "82356",
    "img": "assets/images/cheilinus_chlorourus__pool1.jpg",
-   "credit": "Hugo Innes · CC BY",
+   "credit": "Hugo Innes · CC BY；Belinda Forbes · CC BY",
    "imgs": [
     "assets/images/cheilinus_chlorourus__pool1.jpg",
     "assets/images/cheilinus_chlorourus__pool2.jpg"
@@ -90497,7 +90481,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Guettarda speciosa",
    "genus": "157221",
    "img": "assets/images/guettarda_speciosa__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0；Hannah Hickli · CC BY",
    "imgs": [
     "assets/images/guettarda_speciosa__pool1.jpg",
     "assets/images/guettarda_speciosa__pool2.jpg"
@@ -90520,7 +90504,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Poliocephalus poliocephalus",
    "genus": "4230",
    "img": "assets/images/poliocephalus_poliocephalus__pool1.jpg",
-   "credit": "William Harland · CC BY",
+   "credit": "William Harland · CC BY；Ben Keen · CC0",
    "imgs": [
     "assets/images/poliocephalus_poliocephalus__pool1.jpg",
     "assets/images/poliocephalus_poliocephalus__pool2.jpg"
@@ -90568,7 +90552,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gonocarpus tetragynus",
    "genus": "157290",
    "img": "assets/images/gonocarpus_tetragynus__pool1.jpg",
-   "credit": "Rosalie Lawrence · CC BY",
+   "credit": "Rosalie Lawrence · CC BY；CC0",
    "imgs": [
     "assets/images/gonocarpus_tetragynus__pool1.jpg",
     "assets/images/gonocarpus_tetragynus__pool2.jpg"
@@ -90580,7 +90564,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gonocarpus micranthus",
    "genus": "157290",
    "img": "assets/images/gonocarpus_micranthus__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；ronavery · CC BY",
    "imgs": [
     "assets/images/gonocarpus_micranthus__pool1.jpg",
     "assets/images/gonocarpus_micranthus__pool2.jpg"
@@ -90604,7 +90588,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tigrisoma lineatum",
    "genus": "5047",
    "img": "assets/images/tigrisoma_lineatum__pool1.jpg",
-   "credit": "Vincent A. Vos · CC BY",
+   "credit": "Vincent A. Vos · CC BY；Christoph Moning · CC BY",
    "imgs": [
     "assets/images/tigrisoma_lineatum__pool1.jpg",
     "assets/images/tigrisoma_lineatum__pool2.jpg"
@@ -90640,7 +90624,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Melochia pyramidata",
    "genus": "157724",
    "img": "assets/images/melochia_pyramidata__pool1.jpg",
-   "credit": "Kurt Miller · CC BY-SA",
+   "credit": "Kurt Miller · CC BY-SA；Sam Kieschnick · CC BY",
    "imgs": [
     "assets/images/melochia_pyramidata__pool1.jpg",
     "assets/images/melochia_pyramidata__pool2.jpg"
@@ -90652,7 +90636,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Melochia tomentosa",
    "genus": "157724",
    "img": "assets/images/melochia_tomentosa__pool1.jpg",
-   "credit": "Alexis López Hernández · CC BY",
+   "credit": "Alexis López Hernández · CC BY；Tereso Hernández Morales · CC BY",
    "imgs": [
     "assets/images/melochia_tomentosa__pool1.jpg",
     "assets/images/melochia_tomentosa__pool2.jpg"
@@ -90676,7 +90660,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lestes sponsa",
    "genus": "89475",
    "img": "assets/images/lestes_sponsa__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Christoph Moning · CC BY",
    "imgs": [
     "assets/images/lestes_sponsa__pool1.jpg",
     "assets/images/lestes_sponsa__pool2.jpg"
@@ -90688,7 +90672,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Laburnum anagyroides",
    "genus": "51811",
    "img": "assets/images/laburnum_anagyroides__pool1.jpg",
-   "credit": "Daniel Cahen · CC BY",
+   "credit": "Daniel Cahen · CC BY；Patrick Hacker · CC BY",
    "imgs": [
     "assets/images/laburnum_anagyroides__pool1.jpg",
     "assets/images/laburnum_anagyroides__pool2.jpg"
@@ -90722,7 +90706,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Atractocarpus chartaceus",
    "genus": "184382",
    "img": "assets/images/atractocarpus_chartaceus__pool1.jpg",
-   "credit": "Greg Tasney · CC BY-SA",
+   "credit": "Greg Tasney · CC BY-SA；Samuel Frankel · CC BY",
    "imgs": [
     "assets/images/atractocarpus_chartaceus__pool1.jpg",
     "assets/images/atractocarpus_chartaceus__pool2.jpg"
@@ -90734,7 +90718,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Protambulyx eurycles",
    "genus": "130065",
    "img": "assets/images/protambulyx_eurycles__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Bernard DUPONT · CC BY",
    "imgs": [
     "assets/images/protambulyx_eurycles__pool1.jpg",
     "assets/images/protambulyx_eurycles__pool2.jpg"
@@ -90758,7 +90742,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pierella helvina",
    "genus": "61260",
    "img": "assets/images/pierella_helvina__pool1.jpg",
-   "credit": "Paul Bedell · CC BY-SA",
+   "credit": "Paul Bedell · CC BY-SA；jmmaes · CC BY-SA",
    "imgs": [
     "assets/images/pierella_helvina__pool1.jpg",
     "assets/images/pierella_helvina__pool2.jpg"
@@ -90770,7 +90754,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pierella luna",
    "genus": "61260",
    "img": "assets/images/pierella_luna__pool1.jpg",
-   "credit": "Rosario Douglas · CC BY",
+   "credit": "Rosario Douglas · CC BY；Kai Squires · CC BY",
    "imgs": [
     "assets/images/pierella_luna__pool1.jpg",
     "assets/images/pierella_luna__pool2.jpg"
@@ -90782,7 +90766,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Paederia foetida",
    "genus": "126582",
    "img": "assets/images/paederia_foetida__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/paederia_foetida__pool1.jpg",
     "assets/images/paederia_foetida__pool2.jpg"
@@ -90794,7 +90778,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Paederia cavaleriei",
    "genus": "126582",
    "img": "assets/images/paederia_cavaleriei__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/paederia_cavaleriei__pool1.jpg",
     "assets/images/paederia_cavaleriei__pool2.jpg"
@@ -90830,7 +90814,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Melacoryphus lateralis",
    "genus": "120219",
    "img": "assets/images/melacoryphus_lateralis__pool1.jpg",
-   "credit": "Katja Schulz · CC BY",
+   "credit": "Katja Schulz · CC BY；Hawk T. · CC BY",
    "imgs": [
     "assets/images/melacoryphus_lateralis__pool1.jpg",
     "assets/images/melacoryphus_lateralis__pool2.jpg"
@@ -90842,7 +90826,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Melacoryphus rubicollis",
    "genus": "120219",
    "img": "assets/images/melacoryphus_rubicollis__pool1.jpg",
-   "credit": "Mike Ostrowski · CC BY-SA",
+   "credit": "Mike Ostrowski · CC BY-SA；Andrew Meeds · CC BY",
    "imgs": [
     "assets/images/melacoryphus_rubicollis__pool1.jpg",
     "assets/images/melacoryphus_rubicollis__pool2.jpg"
@@ -90854,7 +90838,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Nigma walckenaeri",
    "genus": "84524",
    "img": "assets/images/nigma_walckenaeri__pool1.jpg",
-   "credit": "Katja Schulz · CC BY",
+   "credit": "Katja Schulz · CC BY；Alexis Tinker-Tsavalas · CC BY",
    "imgs": [
     "assets/images/nigma_walckenaeri__pool1.jpg",
     "assets/images/nigma_walckenaeri__pool2.jpg"
@@ -90878,7 +90862,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Oxypetalum solanoides",
    "genus": "83147",
    "img": "assets/images/oxypetalum_solanoides__pool1.jpg",
-   "credit": "Luis Parravicini · CC BY",
+   "credit": "Luis Parravicini · CC BY；Monica Morixe · CC BY",
    "imgs": [
     "assets/images/oxypetalum_solanoides__pool1.jpg",
     "assets/images/oxypetalum_solanoides__pool2.jpg"
@@ -90902,7 +90886,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Galeruca tanaceti",
    "genus": "120065",
    "img": "assets/images/galeruca_tanaceti__pool1.jpg",
-   "credit": "Kjetil Fjellheim · CC BY",
+   "credit": "Kjetil Fjellheim · CC BY；Alexis Tinker-Tsavalas · CC BY",
    "imgs": [
     "assets/images/galeruca_tanaceti__pool1.jpg",
     "assets/images/galeruca_tanaceti__pool2.jpg"
@@ -90914,7 +90898,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Galeruca pomonae",
    "genus": "120065",
    "img": "assets/images/galeruca_pomonae__pool1.jpg",
-   "credit": "Stephan Mende · CC BY",
+   "credit": "Stephan Mende · CC BY；Поляков Александр · CC BY",
    "imgs": [
     "assets/images/galeruca_pomonae__pool1.jpg",
     "assets/images/galeruca_pomonae__pool2.jpg"
@@ -90926,7 +90910,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Polia nebulosa",
    "genus": "133547",
    "img": "assets/images/polia_nebulosa__pool1.jpg",
-   "credit": "Ирина Хохрякова · CC BY",
+   "credit": "Ирина Хохрякова · CC BY；Светлана Самусенко · CC BY",
    "imgs": [
     "assets/images/polia_nebulosa__pool1.jpg",
     "assets/images/polia_nebulosa__pool2.jpg"
@@ -90950,7 +90934,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Limnoporus canaliculatus",
    "genus": "128707",
    "img": "assets/images/limnoporus_canaliculatus__pool1.jpg",
-   "credit": "Cole Shoemaker · CC BY",
+   "credit": "Cole Shoemaker · CC BY；Tyler Bishop · CC BY",
    "imgs": [
     "assets/images/limnoporus_canaliculatus__pool1.jpg",
     "assets/images/limnoporus_canaliculatus__pool2.jpg"
@@ -90962,7 +90946,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Limnoporus notabilis",
    "genus": "128707",
    "img": "assets/images/limnoporus_notabilis__pool1.jpg",
-   "credit": "Mike Duran · CC BY",
+   "credit": "Mike Duran · CC BY；Katja Schulz · CC BY",
    "imgs": [
     "assets/images/limnoporus_notabilis__pool1.jpg",
     "assets/images/limnoporus_notabilis__pool2.jpg"
@@ -90974,7 +90958,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Globularia nudicaulis",
    "genus": "128588",
    "img": "assets/images/globularia_nudicaulis__pool1.jpg",
-   "credit": "Jason Grant · CC BY",
+   "credit": "Jason Grant · CC BY；Philipp Pavelka · CC BY",
    "imgs": [
     "assets/images/globularia_nudicaulis__pool1.jpg",
     "assets/images/globularia_nudicaulis__pool2.jpg"
@@ -90998,7 +90982,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ochroma pyramidale",
    "genus": "62820",
    "img": "assets/images/ochroma_pyramidale__pool1.jpg",
-   "credit": "Tony Rebelo · CC BY-SA",
+   "credit": "Tony Rebelo · CC BY-SA；Kyle Van Houtan · CC BY",
    "imgs": [
     "assets/images/ochroma_pyramidale__pool1.jpg",
     "assets/images/ochroma_pyramidale__pool2.jpg"
@@ -91010,7 +90994,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Archimantis latistyla",
    "genus": "202126",
    "img": "assets/images/archimantis_latistyla__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；Tony Eales · CC BY-SA",
    "imgs": [
     "assets/images/archimantis_latistyla__pool1.jpg",
     "assets/images/archimantis_latistyla__pool2.jpg"
@@ -91022,7 +91006,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Archimantis sobrina",
    "genus": "202126",
    "img": "assets/images/archimantis_sobrina__pool1.jpg",
-   "credit": "pimelea · CC BY",
+   "credit": "pimelea · CC BY；Andrew Thornhill · CC BY",
    "imgs": [
     "assets/images/archimantis_sobrina__pool1.jpg",
     "assets/images/archimantis_sobrina__pool2.jpg"
@@ -91034,7 +91018,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Eumyias thalassinus",
    "genus": "13197",
    "img": "assets/images/eumyias_thalassinus__pool1.jpg",
-   "credit": "Cheongweei Gan · CC BY",
+   "credit": "Cheongweei Gan · CC BY；Sevin Dee · CC BY",
    "imgs": [
     "assets/images/eumyias_thalassinus__pool1.jpg",
     "assets/images/eumyias_thalassinus__pool2.jpg"
@@ -91058,7 +91042,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Carmenta ithacae",
    "genus": "62713",
    "img": "assets/images/carmenta_ithacae__pool1.jpg",
-   "credit": "Curtis Meyers · CC BY-SA",
+   "credit": "Curtis Meyers · CC BY-SA；CC0",
    "imgs": [
     "assets/images/carmenta_ithacae__pool1.jpg",
     "assets/images/carmenta_ithacae__pool2.jpg"
@@ -91070,7 +91054,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Carmenta bassiformis",
    "genus": "62713",
    "img": "assets/images/carmenta_bassiformis__pool1.jpg",
-   "credit": "John A. Gerwin · CC BY",
+   "credit": "John A. Gerwin · CC BY；Bill Keim · CC BY",
    "imgs": [
     "assets/images/carmenta_bassiformis__pool1.jpg",
     "assets/images/carmenta_bassiformis__pool2.jpg"
@@ -91082,7 +91066,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Psaliodes cronia",
    "genus": "538956",
    "img": "assets/images/psaliodes_cronia__pool1.jpg",
-   "credit": "Zihao Wang · CC BY",
+   "credit": "Zihao Wang · CC BY；CC0",
    "imgs": [
     "assets/images/psaliodes_cronia__pool1.jpg",
     "assets/images/psaliodes_cronia__pool2.jpg"
@@ -91106,7 +91090,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Herniaria glabra",
    "genus": "58103",
    "img": "assets/images/herniaria_glabra__pool1.jpg",
-   "credit": "Krzysztof Ziarnek, Kenraiz · CC BY-SA",
+   "credit": "Krzysztof Ziarnek · CC BY-SA",
    "imgs": [
     "assets/images/herniaria_glabra__pool1.jpg",
     "assets/images/herniaria_glabra__pool2.jpg"
@@ -91118,7 +91102,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Herniaria hirsuta",
    "genus": "58103",
    "img": "assets/images/herniaria_hirsuta__pool1.jpg",
-   "credit": "Dr. Nasser Halaweh · CC BY",
+   "credit": "Dr. Nasser Halaweh · CC BY；Ken-ichi Ueda · CC BY",
    "imgs": [
     "assets/images/herniaria_hirsuta__pool1.jpg",
     "assets/images/herniaria_hirsuta__pool2.jpg"
@@ -91142,7 +91126,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sarika resplendens",
    "genus": "504892",
    "img": "assets/images/sarika_resplendens__pool1.jpg",
-   "credit": "Ong Jyh Seng · CC BY",
+   "credit": "Ong Jyh Seng · CC BY；Slunky · CC BY",
    "imgs": [
     "assets/images/sarika_resplendens__pool1.jpg",
     "assets/images/sarika_resplendens__pool2.jpg"
@@ -91154,7 +91138,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meuschenia freycineti",
    "genus": "89902",
    "img": "assets/images/meuschenia_freycineti__pool1.jpg",
-   "credit": "Josh Nitschke · CC BY",
+   "credit": "Josh Nitschke · CC BY；Christopher Mark · CC BY",
    "imgs": [
     "assets/images/meuschenia_freycineti__pool1.jpg",
     "assets/images/meuschenia_freycineti__pool2.jpg"
@@ -91166,7 +91150,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meuschenia trachylepis",
    "genus": "89902",
    "img": "assets/images/meuschenia_trachylepis__pool1.jpg",
-   "credit": "Tim · CC BY",
+   "credit": "Tim · CC BY；Hugh Chan · CC BY",
    "imgs": [
     "assets/images/meuschenia_trachylepis__pool1.jpg",
     "assets/images/meuschenia_trachylepis__pool2.jpg"
@@ -91178,7 +91162,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sorghastrum nutans",
    "genus": "122611",
    "img": "assets/images/sorghastrum_nutans__pool1.jpg",
-   "credit": "aarongunnar · CC BY",
+   "credit": "aarongunnar · CC BY；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/sorghastrum_nutans__pool1.jpg",
     "assets/images/sorghastrum_nutans__pool2.jpg"
@@ -91202,7 +91186,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Saccharum officinarum",
    "genus": "72338",
    "img": "assets/images/saccharum_officinarum__pool1.jpg",
-   "credit": "Tony Rebelo · CC BY-SA",
+   "credit": "Tony Rebelo · CC BY-SA；Ong Jyh Seng · CC BY-SA",
    "imgs": [
     "assets/images/saccharum_officinarum__pool1.jpg",
     "assets/images/saccharum_officinarum__pool2.jpg"
@@ -91214,7 +91198,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Saccharum spontaneum",
    "genus": "72338",
    "img": "assets/images/saccharum_spontaneum__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/saccharum_spontaneum__pool1.jpg",
     "assets/images/saccharum_spontaneum__pool2.jpg"
@@ -91249,7 +91233,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Perimyotis subflavus",
    "genus": "183165",
    "img": "assets/images/perimyotis_subflavus__pool1.jpg",
-   "credit": "Sydney Dragon · CC BY",
+   "credit": "Sydney Dragon · CC BY；CC0",
    "imgs": [
     "assets/images/perimyotis_subflavus__pool1.jpg",
     "assets/images/perimyotis_subflavus__pool2.jpg"
@@ -91273,7 +91257,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Nyctalus noctula",
    "genus": "40570",
    "img": "assets/images/nyctalus_noctula__pool1.jpg",
-   "credit": "Yuliana Leshchenko · CC BY",
+   "credit": "Yuliana Leshchenko · CC BY；Konstantin Grebennikov · CC BY",
    "imgs": [
     "assets/images/nyctalus_noctula__pool1.jpg",
     "assets/images/nyctalus_noctula__pool2.jpg"
@@ -91285,7 +91269,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Nyctalus leisleri",
    "genus": "40570",
    "img": "assets/images/nyctalus_leisleri__pool1.jpg",
-   "credit": "Christoph Moning · CC BY",
+   "credit": "Christoph Moning · CC BY；Jakub Šidlík · CC BY",
    "imgs": [
     "assets/images/nyctalus_leisleri__pool1.jpg",
     "assets/images/nyctalus_leisleri__pool2.jpg"
@@ -91297,7 +91281,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dicaeum hirundinaceum",
    "genus": "13375",
    "img": "assets/images/dicaeum_hirundinaceum__pool1.jpg",
-   "credit": "Graham Winterflood · CC BY-SA",
+   "credit": "Graham Winterflood · CC BY-SA；Wendy F · CC BY",
    "imgs": [
     "assets/images/dicaeum_hirundinaceum__pool1.jpg",
     "assets/images/dicaeum_hirundinaceum__pool2.jpg"
@@ -91345,7 +91329,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Aulagromyza cornigera",
    "genus": "539078",
    "img": "assets/images/aulagromyza_cornigera__pool1.jpg",
-   "credit": "Steven Lamonde · CC BY",
+   "credit": "Steven Lamonde · CC BY；Senna Bryce Robeson · CC BY",
    "imgs": [
     "assets/images/aulagromyza_cornigera__pool1.jpg",
     "assets/images/aulagromyza_cornigera__pool2.jpg"
@@ -91369,7 +91353,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mohavea confertiflora",
    "genus": "50156",
    "img": "assets/images/mohavea_confertiflora__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Ken-ichi Ueda · CC BY",
    "imgs": [
     "assets/images/mohavea_confertiflora__pool1.jpg",
     "assets/images/mohavea_confertiflora__pool2.jpg"
@@ -91428,7 +91412,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Desmodium incanum",
    "genus": "85324",
    "img": "assets/images/desmodium_incanum__pool1.jpg",
-   "credit": "Douglas Goldman · CC BY-SA",
+   "credit": "Douglas Goldman · CC BY-SA；Bob Peterson · CC BY",
    "imgs": [
     "assets/images/desmodium_incanum__pool1.jpg",
     "assets/images/desmodium_incanum__pool2.jpg"
@@ -91440,7 +91424,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Darapsa myron",
    "genus": "118504",
    "img": "assets/images/darapsa_myron__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Raven Dandridge · CC0；David Dodd · CC BY",
    "imgs": [
     "assets/images/darapsa_myron__pool1.jpg",
     "assets/images/darapsa_myron__pool2.jpg"
@@ -91452,7 +91436,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Darapsa choerilus",
    "genus": "118504",
    "img": "assets/images/darapsa_choerilus__pool1.jpg",
-   "credit": "Doug Macaulay · CC BY",
+   "credit": "Doug Macaulay · CC BY；CatherineK · CC BY-SA",
    "imgs": [
     "assets/images/darapsa_choerilus__pool1.jpg",
     "assets/images/darapsa_choerilus__pool2.jpg"
@@ -91464,7 +91448,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Spondylis buprestoides",
    "genus": "333767",
    "img": "assets/images/spondylis_buprestoides__pool1.jpg",
-   "credit": "CC0",
+   "credit": "tikitu · CC0；Alexis Tinker-Tsavalas · CC BY",
    "imgs": [
     "assets/images/spondylis_buprestoides__pool1.jpg",
     "assets/images/spondylis_buprestoides__pool2.jpg"
@@ -91476,7 +91460,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sarcotragus spinosulus",
    "genus": "507767",
    "img": "assets/images/sarcotragus_spinosulus__pool1.jpg",
-   "credit": "Chris Taklis · CC BY",
+   "credit": "Chris Taklis · CC BY；Juraj Ahel · CC BY",
    "imgs": [
     "assets/images/sarcotragus_spinosulus__pool1.jpg",
     "assets/images/sarcotragus_spinosulus__pool2.jpg"
@@ -91500,7 +91484,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mogannia hebes",
    "genus": "358842",
    "img": "assets/images/mogannia_hebes__pool1.jpg",
-   "credit": "陳度度 · CC BY",
+   "credit": "陳度度 · CC BY；Wang J.P. · CC BY",
    "imgs": [
     "assets/images/mogannia_hebes__pool1.jpg",
     "assets/images/mogannia_hebes__pool2.jpg"
@@ -91524,7 +91508,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pyrochroa serraticornis",
    "genus": "51682",
    "img": "assets/images/pyrochroa_serraticornis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Liubov Ilminska · CC0；Julian Oliver · CC BY",
    "imgs": [
     "assets/images/pyrochroa_serraticornis__pool1.jpg",
     "assets/images/pyrochroa_serraticornis__pool2.jpg"
@@ -91548,7 +91532,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anisomorpha buprestoides",
    "genus": "134122",
    "img": "assets/images/anisomorpha_buprestoides__pool1.jpg",
-   "credit": "Steven Joyner · CC BY",
+   "credit": "Steven Joyner · CC BY；CC0",
    "imgs": [
     "assets/images/anisomorpha_buprestoides__pool1.jpg",
     "assets/images/anisomorpha_buprestoides__pool2.jpg"
@@ -91560,7 +91544,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anisomorpha ferruginea",
    "genus": "134122",
    "img": "assets/images/anisomorpha_ferruginea__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Elin Pierce · CC0；Annika Lindqvist · CC BY",
    "imgs": [
     "assets/images/anisomorpha_ferruginea__pool1.jpg",
     "assets/images/anisomorpha_ferruginea__pool2.jpg"
@@ -91572,7 +91556,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Woodwardia areolata",
    "genus": "52686",
    "img": "assets/images/woodwardia_areolata__pool1.jpg",
-   "credit": "Laura Clark · CC BY",
+   "credit": "Laura Clark · CC BY；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/woodwardia_areolata__pool1.jpg",
     "assets/images/woodwardia_areolata__pool2.jpg"
@@ -91584,7 +91568,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Woodwardia fimbriata",
    "genus": "52686",
    "img": "assets/images/woodwardia_fimbriata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Shane Johnson · CC0",
    "imgs": [
     "assets/images/woodwardia_fimbriata__pool1.jpg",
     "assets/images/woodwardia_fimbriata__pool2.jpg"
@@ -91596,7 +91580,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Caenurgia chloropha",
    "genus": "174584",
    "img": "assets/images/caenurgia_chloropha__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；stephen · CC BY",
    "imgs": [
     "assets/images/caenurgia_chloropha__pool1.jpg",
     "assets/images/caenurgia_chloropha__pool2.jpg"
@@ -91608,7 +91592,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Caenurgia togataria",
    "genus": "174584",
    "img": "assets/images/caenurgia_togataria__pool1.jpg",
-   "credit": "John Hibbard · CC BY",
+   "credit": "John Hibbard · CC BY；Scott Loarie · CC0",
    "imgs": [
     "assets/images/caenurgia_togataria__pool1.jpg",
     "assets/images/caenurgia_togataria__pool2.jpg"
@@ -91644,7 +91628,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Artocarpus heterophyllus",
    "genus": "70029",
    "img": "assets/images/artocarpus_heterophyllus__pool1.jpg",
-   "credit": "Dinesh Valke · CC BY-SA",
+   "credit": "Dinesh Valke · CC BY-SA；Gabriel Cardoso Fialho · CC0",
    "imgs": [
     "assets/images/artocarpus_heterophyllus__pool1.jpg",
     "assets/images/artocarpus_heterophyllus__pool2.jpg"
@@ -91656,7 +91640,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Artocarpus altilis",
    "genus": "70029",
    "img": "assets/images/artocarpus_altilis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；John Barkla · CC BY",
    "imgs": [
     "assets/images/artocarpus_altilis__pool1.jpg",
     "assets/images/artocarpus_altilis__pool2.jpg"
@@ -91680,7 +91664,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Thallarcha partita",
    "genus": "355073",
    "img": "assets/images/thallarcha_partita__pool1.jpg",
-   "credit": "Donald Hobern · CC BY",
+   "credit": "Donald Hobern · CC BY；Jared Shorma · CC BY",
    "imgs": [
     "assets/images/thallarcha_partita__pool1.jpg",
     "assets/images/thallarcha_partita__pool2.jpg"
@@ -91692,7 +91676,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Thallarcha phalarota",
    "genus": "355073",
    "img": "assets/images/thallarcha_phalarota__pool1.jpg",
-   "credit": "Steve Kerr · CC BY",
+   "credit": "Steve Kerr · CC BY；Paul Whitington · CC BY",
    "imgs": [
     "assets/images/thallarcha_phalarota__pool1.jpg",
     "assets/images/thallarcha_phalarota__pool2.jpg"
@@ -91716,7 +91700,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gomphus pulchellus",
    "genus": "51129",
    "img": "assets/images/gomphus_pulchellus__pool1.jpg",
-   "credit": "Julia Moning · CC BY",
+   "credit": "Julia Moning · CC BY；purperlibel · CC BY-SA",
    "imgs": [
     "assets/images/gomphus_pulchellus__pool1.jpg",
     "assets/images/gomphus_pulchellus__pool2.jpg"
@@ -91728,7 +91712,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Liocoris tripustulatus",
    "genus": "447130",
    "img": "assets/images/liocoris_tripustulatus__pool1.jpg",
-   "credit": "janet graham · CC BY",
+   "credit": "janet graham · CC BY；Slimguy · CC BY",
    "imgs": [
     "assets/images/liocoris_tripustulatus__pool1.jpg",
     "assets/images/liocoris_tripustulatus__pool2.jpg"
@@ -91740,7 +91724,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Aleiodes politiceps",
    "genus": "250685",
    "img": "assets/images/aleiodes_politiceps__pool1.jpg",
-   "credit": "Michelle W. （鍾偉瑋） · CC BY",
+   "credit": "Michelle W. （鍾偉瑋） · CC BY；Rosario Douglas · CC BY",
    "imgs": [
     "assets/images/aleiodes_politiceps__pool1.jpg",
     "assets/images/aleiodes_politiceps__pool2.jpg"
@@ -91764,7 +91748,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tropinota hirta",
    "genus": "71100",
    "img": "assets/images/tropinota_hirta__pool1.jpg",
-   "credit": "Michael Knapp · CC BY",
+   "credit": "Michael Knapp · CC BY；CC0",
    "imgs": [
     "assets/images/tropinota_hirta__pool1.jpg",
     "assets/images/tropinota_hirta__pool2.jpg"
@@ -91776,7 +91760,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tropinota squalida",
    "genus": "71100",
    "img": "assets/images/tropinota_squalida__pool1.jpg",
-   "credit": "Emanuele Santarelli · CC BY-SA",
+   "credit": "Emanuele Santarelli · CC BY-SA；katunchik · CC BY",
    "imgs": [
     "assets/images/tropinota_squalida__pool1.jpg",
     "assets/images/tropinota_squalida__pool2.jpg"
@@ -91800,7 +91784,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Achaea janata",
    "genus": "204043",
    "img": "assets/images/achaea_janata__pool1.jpg",
-   "credit": "Landcare Research New Zealand Ltd. · CC BY",
+   "credit": "Landcare Research New Zealand Ltd. · CC BY；Aalbert Rebergen · CC BY",
    "imgs": [
     "assets/images/achaea_janata__pool1.jpg",
     "assets/images/achaea_janata__pool2.jpg"
@@ -91812,7 +91796,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Achaea lienardi",
    "genus": "204043",
    "img": "assets/images/achaea_lienardi__pool1.jpg",
-   "credit": "Henry de Lange · CC BY",
+   "credit": "Henry de Lange · CC BY；Sunčana Bradley · CC BY",
    "imgs": [
     "assets/images/achaea_lienardi__pool1.jpg",
     "assets/images/achaea_lienardi__pool2.jpg"
@@ -91824,7 +91808,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ischnomera ruficollis",
    "genus": "131119",
    "img": "assets/images/ischnomera_ruficollis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Dennis White · CC0；Brighton Lee · CC0",
    "imgs": [
     "assets/images/ischnomera_ruficollis__pool1.jpg",
     "assets/images/ischnomera_ruficollis__pool2.jpg"
@@ -91836,7 +91820,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ischnomera puncticollis",
    "genus": "131119",
    "img": "assets/images/ischnomera_puncticollis__pool1.jpg",
-   "credit": "Judy Gallagher · CC BY-SA",
+   "credit": "Judy Gallagher · CC BY-SA；M. Whitson · CC BY",
    "imgs": [
     "assets/images/ischnomera_puncticollis__pool1.jpg",
     "assets/images/ischnomera_puncticollis__pool2.jpg"
@@ -91848,7 +91832,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Aegopodium podagraria",
    "genus": "51742",
    "img": "assets/images/aegopodium_podagraria__pool1.jpg",
-   "credit": "Douglas Goldman · CC BY-SA",
+   "credit": "Douglas Goldman · CC BY-SA；carnifex · CC BY",
    "imgs": [
     "assets/images/aegopodium_podagraria__pool1.jpg",
     "assets/images/aegopodium_podagraria__pool2.jpg"
@@ -91872,7 +91856,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dorosoma cepedianum",
    "genus": "88030",
    "img": "assets/images/dorosoma_cepedianum__pool1.jpg",
-   "credit": "Fishes of Texas team · CC BY-SA",
+   "credit": "Fishes of Texas team · CC BY-SA；Quinn · CC BY",
    "imgs": [
     "assets/images/dorosoma_cepedianum__pool1.jpg",
     "assets/images/dorosoma_cepedianum__pool2.jpg"
@@ -91884,7 +91868,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dorosoma petenense",
    "genus": "88030",
    "img": "assets/images/dorosoma_petenense__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Fishes of Texas team · CC BY-SA",
    "imgs": [
     "assets/images/dorosoma_petenense__pool1.jpg",
     "assets/images/dorosoma_petenense__pool2.jpg"
@@ -91896,7 +91880,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dendraster excentricus",
    "genus": "117702",
    "img": "assets/images/dendraster_excentricus__pool1.jpg",
-   "credit": "Cricket Raspet · CC BY",
+   "credit": "Cricket Raspet · CC BY；Daniel Z · CC BY",
    "imgs": [
     "assets/images/dendraster_excentricus__pool1.jpg",
     "assets/images/dendraster_excentricus__pool2.jpg"
@@ -91920,7 +91904,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhabdophis lateralis",
    "genus": "28826",
    "img": "assets/images/rhabdophis_lateralis__pool1.jpg",
-   "credit": "Repina Tatyana · CC BY",
+   "credit": "Repina Tatyana · CC BY；Alexander A. Fomichev · CC BY",
    "imgs": [
     "assets/images/rhabdophis_lateralis__pool1.jpg",
     "assets/images/rhabdophis_lateralis__pool2.jpg"
@@ -91956,7 +91940,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Danthonia spicata",
    "genus": "57166",
    "img": "assets/images/danthonia_spicata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Becky Dill · CC0；naturalist charlie · CC BY",
    "imgs": [
     "assets/images/danthonia_spicata__pool1.jpg",
     "assets/images/danthonia_spicata__pool2.jpg"
@@ -91968,7 +91952,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Danthonia californica",
    "genus": "57166",
    "img": "assets/images/danthonia_californica__pool1.jpg",
-   "credit": "Matt Lavin · CC BY-SA",
+   "credit": "Matt Lavin · CC BY-SA；Shane Johnson · CC0",
    "imgs": [
     "assets/images/danthonia_californica__pool1.jpg",
     "assets/images/danthonia_californica__pool2.jpg"
@@ -91980,7 +91964,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ambulyx moorei",
    "genus": "121808",
    "img": "assets/images/ambulyx_moorei__pool1.jpg",
-   "credit": "Dr. Alexey Yakovlev · CC BY",
+   "credit": "Dr. Alexey Yakovlev · CC BY；dhfischer · CC BY",
    "imgs": [
     "assets/images/ambulyx_moorei__pool1.jpg",
     "assets/images/ambulyx_moorei__pool2.jpg"
@@ -92004,7 +91988,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dipoenoides episinoides",
    "genus": "1680885",
    "img": "assets/images/dipoenoides_episinoides__pool1.jpg",
-   "credit": "Atalay Karakuş · CC BY",
+   "credit": "Atalay Karakuş · CC BY；Julien Tchilinguirian · CC BY",
    "imgs": [
     "assets/images/dipoenoides_episinoides__pool1.jpg",
     "assets/images/dipoenoides_episinoides__pool2.jpg"
@@ -92016,7 +92000,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dipoenoides funebris",
    "genus": "1680885",
    "img": "assets/images/dipoenoides_funebris__pool1.jpg",
-   "credit": "Rudolph Steenkamp · CC BY-SA",
+   "credit": "Rudolph Steenkamp · CC BY-SA；John P Friel · CC BY",
    "imgs": [
     "assets/images/dipoenoides_funebris__pool1.jpg",
     "assets/images/dipoenoides_funebris__pool2.jpg"
@@ -92028,7 +92012,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lipoptena cervi",
    "genus": "130394",
    "img": "assets/images/lipoptena_cervi__pool1.jpg",
-   "credit": "Kymi · CC BY",
+   "credit": "Kymi · CC BY；Evgenii Iaitskii · CC BY",
    "imgs": [
     "assets/images/lipoptena_cervi__pool1.jpg",
     "assets/images/lipoptena_cervi__pool2.jpg"
@@ -92064,7 +92048,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Schotia afra",
    "genus": "138595",
    "img": "assets/images/schotia_afra__pool1.jpg",
-   "credit": "nevwright · CC BY",
+   "credit": "nevwright · CC BY；YvettevWijk · CC BY",
    "imgs": [
     "assets/images/schotia_afra__pool1.jpg",
     "assets/images/schotia_afra__pool2.jpg"
@@ -92076,7 +92060,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centropomus undecimalis",
    "genus": "49439",
    "img": "assets/images/centropomus_undecimalis__pool1.jpg",
-   "credit": "Matthew Hoelscher · CC BY-SA",
+   "credit": "Matthew Hoelscher · CC BY-SA；LJ Moore-McClelland · CC BY",
    "imgs": [
     "assets/images/centropomus_undecimalis__pool1.jpg",
     "assets/images/centropomus_undecimalis__pool2.jpg"
@@ -92088,7 +92072,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centropomus parallelus",
    "genus": "49439",
    "img": "assets/images/centropomus_parallelus__pool1.jpg",
-   "credit": "Jose Luis Andrade Campos · CC BY",
+   "credit": "Jose Luis Andrade Campos · CC BY；Carla Isobel Elliff · CC BY",
    "imgs": [
     "assets/images/centropomus_parallelus__pool1.jpg",
     "assets/images/centropomus_parallelus__pool2.jpg"
@@ -92100,7 +92084,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stizoptera bichenovii",
    "genus": "1289295",
    "img": "assets/images/stizoptera_bichenovii__pool1.jpg",
-   "credit": "Eridan Xharahi · CC BY",
+   "credit": "Eridan Xharahi · CC BY；Graham Winterflood · CC BY-SA",
    "imgs": [
     "assets/images/stizoptera_bichenovii__pool1.jpg",
     "assets/images/stizoptera_bichenovii__pool2.jpg"
@@ -92112,7 +92096,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Falcaria vulgaris",
    "genus": "84777",
    "img": "assets/images/falcaria_vulgaris__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Sashko · CC0；Gernot HOCHMUELLER · CC BY",
    "imgs": [
     "assets/images/falcaria_vulgaris__pool1.jpg",
     "assets/images/falcaria_vulgaris__pool2.jpg"
@@ -92124,7 +92108,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Horisme intestinata",
    "genus": "177781",
    "img": "assets/images/horisme_intestinata__pool1.jpg",
-   "credit": "Rose Zappa · CC BY",
+   "credit": "Rose Zappa · CC BY；threelark · CC BY",
    "imgs": [
     "assets/images/horisme_intestinata__pool1.jpg",
     "assets/images/horisme_intestinata__pool2.jpg"
@@ -92136,7 +92120,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Horisme vitalbata",
    "genus": "177781",
    "img": "assets/images/horisme_vitalbata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Julien Renoult · CC BY",
    "imgs": [
     "assets/images/horisme_vitalbata__pool1.jpg",
     "assets/images/horisme_vitalbata__pool2.jpg"
@@ -92148,7 +92132,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pangrapta decoralis",
    "genus": "124242",
    "img": "assets/images/pangrapta_decoralis__pool1.jpg",
-   "credit": "Andy Reago & Chrissy McClarren · CC BY",
+   "credit": "Andy Reago & Chrissy McClarren · CC BY；psweet · CC BY-SA",
    "imgs": [
     "assets/images/pangrapta_decoralis__pool1.jpg",
     "assets/images/pangrapta_decoralis__pool2.jpg"
@@ -92160,7 +92144,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pangrapta perturbans",
    "genus": "124242",
    "img": "assets/images/pangrapta_perturbans__pool1.jpg",
-   "credit": "camellia_l · CC BY",
+   "credit": "camellia_l · CC BY；sk2 · CC BY-SA",
    "imgs": [
     "assets/images/pangrapta_perturbans__pool1.jpg",
     "assets/images/pangrapta_perturbans__pool2.jpg"
@@ -92172,7 +92156,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Nodaria nodosalis",
    "genus": "143289",
    "img": "assets/images/nodaria_nodosalis__pool1.jpg",
-   "credit": "Simon Tamblyn · CC BY",
+   "credit": "Simon Tamblyn · CC BY；Donald Hobern · CC BY",
    "imgs": [
     "assets/images/nodaria_nodosalis__pool1.jpg",
     "assets/images/nodaria_nodosalis__pool2.jpg"
@@ -92196,7 +92180,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meleagris gallopavo",
    "genus": "905",
    "img": "assets/images/meleagris_gallopavo__pool1.jpg",
-   "credit": "Jonathan Eisen · CC BY",
+   "credit": "Jonathan Eisen · CC BY；Judy Gallagher · CC BY",
    "imgs": [
     "assets/images/meleagris_gallopavo__pool1.jpg",
     "assets/images/meleagris_gallopavo__pool2.jpg"
@@ -92208,7 +92192,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meleagris ocellata",
    "genus": "905",
    "img": "assets/images/meleagris_ocellata__pool1.jpg",
-   "credit": "sprcrkwild · CC BY",
+   "credit": "sprcrkwild · CC BY；Juan Cruzado Cortés · CC BY-SA",
    "imgs": [
     "assets/images/meleagris_ocellata__pool1.jpg",
     "assets/images/meleagris_ocellata__pool2.jpg"
@@ -92220,7 +92204,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urocolius indicus",
    "genus": "3688",
    "img": "assets/images/urocolius_indicus__pool1.jpg",
-   "credit": "Paul Hoekman · CC BY",
+   "credit": "Paul Hoekman · CC BY；Dan Vickers · CC BY",
    "imgs": [
     "assets/images/urocolius_indicus__pool1.jpg",
     "assets/images/urocolius_indicus__pool2.jpg"
@@ -92232,7 +92216,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urocolius macrourus",
    "genus": "3688",
    "img": "assets/images/urocolius_macrourus__pool1.jpg",
-   "credit": "Karim Haddad · CC BY",
+   "credit": "Karim Haddad · CC BY；karim Attouche · CC0",
    "imgs": [
     "assets/images/urocolius_macrourus__pool1.jpg",
     "assets/images/urocolius_macrourus__pool2.jpg"
@@ -92244,7 +92228,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gillmeria pallidactyla",
    "genus": "311372",
    "img": "assets/images/gillmeria_pallidactyla__pool1.jpg",
-   "credit": "Donald Hobern · CC BY",
+   "credit": "Donald Hobern · CC BY；Mike Boone · CC BY-SA",
    "imgs": [
     "assets/images/gillmeria_pallidactyla__pool1.jpg",
     "assets/images/gillmeria_pallidactyla__pool2.jpg"
@@ -92256,7 +92240,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gillmeria ochrodactyla",
    "genus": "311372",
    "img": "assets/images/gillmeria_ochrodactyla__pool1.jpg",
-   "credit": "Donald Hobern · CC BY",
+   "credit": "Donald Hobern · CC BY；Andrey Sdobnikov · CC BY",
    "imgs": [
     "assets/images/gillmeria_ochrodactyla__pool1.jpg",
     "assets/images/gillmeria_ochrodactyla__pool2.jpg"
@@ -92268,7 +92252,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sminthurus viridis",
    "genus": "171604",
    "img": "assets/images/sminthurus_viridis__pool1.jpg",
-   "credit": "Stephen Thorpe · CC BY",
+   "credit": "Stephen Thorpe · CC BY；Rupert Lees · CC BY",
    "imgs": [
     "assets/images/sminthurus_viridis__pool1.jpg",
     "assets/images/sminthurus_viridis__pool2.jpg"
@@ -92280,7 +92264,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sminthurus mencenbergae",
    "genus": "171604",
    "img": "assets/images/sminthurus_mencenbergae__pool1.jpg",
-   "credit": "Sarah Abbate · CC BY",
+   "credit": "Sarah Abbate · CC BY；Ezekiel (Zeke) Blankenship · CC BY",
    "imgs": [
     "assets/images/sminthurus_mencenbergae__pool1.jpg",
     "assets/images/sminthurus_mencenbergae__pool2.jpg"
@@ -92292,7 +92276,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Emys orbicularis",
    "genus": "39866",
    "img": "assets/images/emys_orbicularis__pool1.jpg",
-   "credit": "Alexander A. Fomichev · CC BY",
+   "credit": "Alexander A. Fomichev · CC BY；katunchik · CC BY",
    "imgs": [
     "assets/images/emys_orbicularis__pool1.jpg",
     "assets/images/emys_orbicularis__pool2.jpg"
@@ -92316,7 +92300,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lactophrys triqueter",
    "genus": "49960",
    "img": "assets/images/lactophrys_triqueter__pool1.jpg",
-   "credit": "LASZLO ILYES · CC BY",
+   "credit": "LASZLO ILYES · CC BY；Dan Schofield · CC BY",
    "imgs": [
     "assets/images/lactophrys_triqueter__pool1.jpg",
     "assets/images/lactophrys_triqueter__pool2.jpg"
@@ -92328,7 +92312,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lactophrys bicaudalis",
    "genus": "49960",
    "img": "assets/images/lactophrys_bicaudalis__pool1.jpg",
-   "credit": "Roban Kramer · CC BY-SA",
+   "credit": "Roban Kramer · CC BY-SA；Sara Lovotti · CC BY",
    "imgs": [
     "assets/images/lactophrys_bicaudalis__pool1.jpg",
     "assets/images/lactophrys_bicaudalis__pool2.jpg"
@@ -92340,7 +92324,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pseudoroegneria spicata",
    "genus": "156421",
    "img": "assets/images/pseudoroegneria_spicata__pool1.jpg",
-   "credit": "Matt Lavin · CC BY",
+   "credit": "Matt Lavin · CC BY；Eric Knight · CC BY",
    "imgs": [
     "assets/images/pseudoroegneria_spicata__pool1.jpg",
     "assets/images/pseudoroegneria_spicata__pool2.jpg"
@@ -92364,7 +92348,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Terpsiphone paradisi",
    "genus": "8351",
    "img": "assets/images/terpsiphone_paradisi__pool1.jpg",
-   "credit": "Rajesh Balakrishnan · CC BY",
+   "credit": "Rajesh Balakrishnan · CC BY；melianie_max_and_asker · CC BY",
    "imgs": [
     "assets/images/terpsiphone_paradisi__pool1.jpg",
     "assets/images/terpsiphone_paradisi__pool2.jpg"
@@ -92387,7 +92371,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lathraea squamaria",
    "genus": "60096",
    "img": "assets/images/lathraea_squamaria__pool1.jpg",
-   "credit": "nz_willowherb · CC BY",
+   "credit": "nz_willowherb · CC BY；Jörg Hempel · CC BY-SA",
    "imgs": [
     "assets/images/lathraea_squamaria__pool1.jpg",
     "assets/images/lathraea_squamaria__pool2.jpg"
@@ -92399,7 +92383,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lathraea clandestina",
    "genus": "60096",
    "img": "assets/images/lathraea_clandestina__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Francesco Santoro · CC BY",
    "imgs": [
     "assets/images/lathraea_clandestina__pool1.jpg",
     "assets/images/lathraea_clandestina__pool2.jpg"
@@ -92411,7 +92395,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cereus hildmannianus",
    "genus": "49048",
    "img": "assets/images/cereus_hildmannianus__pool1.jpg",
-   "credit": "RAP · CC BY",
+   "credit": "RAP · CC BY；Nicolas Olejnik · CC BY",
    "imgs": [
     "assets/images/cereus_hildmannianus__pool1.jpg",
     "assets/images/cereus_hildmannianus__pool2.jpg"
@@ -92435,7 +92419,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centella asiatica",
    "genus": "156991",
    "img": "assets/images/centella_asiatica__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/centella_asiatica__pool1.jpg",
     "assets/images/centella_asiatica__pool2.jpg"
@@ -92447,7 +92431,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centella erecta",
    "genus": "156991",
    "img": "assets/images/centella_erecta__pool1.jpg",
-   "credit": "Tyler Bishop · CC BY",
+   "credit": "Tyler Bishop · CC BY；Michelle W. （鍾偉瑋） · CC BY",
    "imgs": [
     "assets/images/centella_erecta__pool1.jpg",
     "assets/images/centella_erecta__pool2.jpg"
@@ -92459,7 +92443,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Grewia occidentalis",
    "genus": "68716",
    "img": "assets/images/grewia_occidentalis__pool1.jpg",
-   "credit": "Nicola van Berkel · CC BY-SA",
+   "credit": "Nicola van Berkel · CC BY-SA；Matthew Fainman · CC BY",
    "imgs": [
     "assets/images/grewia_occidentalis__pool1.jpg",
     "assets/images/grewia_occidentalis__pool2.jpg"
@@ -92483,7 +92467,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaurina mira",
    "genus": "84110",
    "img": "assets/images/pisaurina_mira__pool1.jpg",
-   "credit": "Katja Schulz · CC BY",
+   "credit": "Katja Schulz · CC BY；Meghan Cassidy · CC BY-SA",
    "imgs": [
     "assets/images/pisaurina_mira__pool1.jpg",
     "assets/images/pisaurina_mira__pool2.jpg"
@@ -92507,7 +92491,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaurina brevipes",
    "genus": "84110",
    "img": "assets/images/pisaurina_brevipes__pool1.jpg",
-   "credit": "drnancyjackson · CC BY",
+   "credit": "drnancyjackson · CC BY；psweet · CC BY-SA",
    "imgs": [
     "assets/images/pisaurina_brevipes__pool1.jpg",
     "assets/images/pisaurina_brevipes__pool2.jpg"
@@ -92519,7 +92503,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaurina undulata",
    "genus": "84110",
    "img": "assets/images/pisaurina_undulata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Zygy · CC0；Cheryl Stinchcomb · CC BY",
    "imgs": [
     "assets/images/pisaurina_undulata__pool1.jpg",
     "assets/images/pisaurina_undulata__pool2.jpg"
@@ -92554,7 +92538,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tetranychus cinnabarinus",
    "genus": "203334",
    "img": "assets/images/tetranychus_cinnabarinus__pool1.jpg",
-   "credit": "Scot Nelson · CC BY",
+   "credit": "Scot Nelson · CC BY；Noeleen du Toit · CC BY-SA",
    "imgs": [
     "assets/images/tetranychus_cinnabarinus__pool1.jpg",
     "assets/images/tetranychus_cinnabarinus__pool2.jpg"
@@ -92578,7 +92562,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Subulo gouazoubira",
    "genus": "1596091",
    "img": "assets/images/subulo_gouazoubira__pool1.jpg",
-   "credit": "Miguel · CC BY-SA",
+   "credit": "Miguel · CC BY-SA；Fernando Sessegolo · CC0",
    "imgs": [
     "assets/images/subulo_gouazoubira__pool1.jpg",
     "assets/images/subulo_gouazoubira__pool2.jpg"
@@ -92590,7 +92574,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Adonidia merrillii",
    "genus": "180038",
    "img": "assets/images/adonidia_merrillii__pool1.jpg",
-   "credit": "scaup · CC BY",
+   "credit": "scaup · CC BY；CC0",
    "imgs": [
     "assets/images/adonidia_merrillii__pool1.jpg",
     "assets/images/adonidia_merrillii__pool2.jpg"
@@ -92602,7 +92586,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tegenaria domestica",
    "genus": "53666",
    "img": "assets/images/tegenaria_domestica__pool1.jpg",
-   "credit": "Tone Killick · CC BY",
+   "credit": "Tone Killick · CC BY；Ellyne Geurts · CC0",
    "imgs": [
     "assets/images/tegenaria_domestica__pool1.jpg",
     "assets/images/tegenaria_domestica__pool2.jpg"
@@ -92614,7 +92598,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tegenaria ferruginea",
    "genus": "53666",
    "img": "assets/images/tegenaria_ferruginea__pool1.jpg",
-   "credit": "Stanislav Krejčík · CC BY",
+   "credit": "Stanislav Krejčík · CC BY；Dr. Sven Gippner · CC BY",
    "imgs": [
     "assets/images/tegenaria_ferruginea__pool1.jpg",
     "assets/images/tegenaria_ferruginea__pool2.jpg"
@@ -92626,7 +92610,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tegenaria parietina",
    "genus": "53666",
    "img": "assets/images/tegenaria_parietina__pool1.jpg",
-   "credit": "Gilles San Martin · CC BY-SA",
+   "credit": "Gilles San Martin · CC BY-SA；Didier Descouens · CC BY-SA",
    "imgs": [
     "assets/images/tegenaria_parietina__pool1.jpg",
     "assets/images/tegenaria_parietina__pool2.jpg"
@@ -92638,7 +92622,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tegenaria silvestris",
    "genus": "53666",
    "img": "assets/images/tegenaria_silvestris__pool1.jpg",
-   "credit": "Eliane Küpfer · CC BY-SA",
+   "credit": "Eliane Küpfer · CC BY-SA；Tone Killick · CC BY",
    "imgs": [
     "assets/images/tegenaria_silvestris__pool1.jpg",
     "assets/images/tegenaria_silvestris__pool2.jpg"
@@ -92650,7 +92634,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Leptograpsus variegatus",
    "genus": "326098",
    "img": "assets/images/leptograpsus_variegatus__pool1.jpg",
-   "credit": "Saryu Mae 前 朝琉 · CC BY",
+   "credit": "Saryu Mae 前 朝琉 · CC BY；Shaun Lee · CC BY",
    "imgs": [
     "assets/images/leptograpsus_variegatus__pool1.jpg",
     "assets/images/leptograpsus_variegatus__pool2.jpg"
@@ -92662,7 +92646,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anax junius",
    "genus": "51468",
    "img": "assets/images/anax_junius__pool1.jpg",
-   "credit": "Sylvain Eichhorn · CC BY",
+   "credit": "Sylvain Eichhorn · CC BY；Eugene Zelenko · CC BY-SA",
    "imgs": [
     "assets/images/anax_junius__pool1.jpg",
     "assets/images/anax_junius__pool2.jpg"
@@ -92674,7 +92658,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anax imperator",
    "genus": "51468",
    "img": "assets/images/anax_imperator__pool1.jpg",
-   "credit": "Ludivine Lamare · CC BY",
+   "credit": "Ludivine Lamare · CC BY；Frank Sengpiel · CC BY",
    "imgs": [
     "assets/images/anax_imperator__pool1.jpg",
     "assets/images/anax_imperator__pool2.jpg"
@@ -92698,7 +92682,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anax papuensis",
    "genus": "51468",
    "img": "assets/images/anax_papuensis__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；Donald Hobern · CC BY",
    "imgs": [
     "assets/images/anax_papuensis__pool1.jpg",
     "assets/images/anax_papuensis__pool2.jpg"
@@ -92710,7 +92694,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Scutellastra peronii",
    "genus": "396443",
    "img": "assets/images/scutellastra_peronii__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；tobyyy · CC BY-SA",
    "imgs": [
     "assets/images/scutellastra_peronii__pool1.jpg",
     "assets/images/scutellastra_peronii__pool2.jpg"
@@ -92722,7 +92706,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Scutellastra chapmani",
    "genus": "396443",
    "img": "assets/images/scutellastra_chapmani__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；Tim · CC BY",
    "imgs": [
     "assets/images/scutellastra_chapmani__pool1.jpg",
     "assets/images/scutellastra_chapmani__pool2.jpg"
@@ -92734,7 +92718,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Scutellastra granularis",
    "genus": "396443",
    "img": "assets/images/scutellastra_granularis__pool1.jpg",
-   "credit": "Brian du Preez · CC BY-SA",
+   "credit": "Brian du Preez · CC BY-SA；Nicola van Berkel · CC BY-SA",
    "imgs": [
     "assets/images/scutellastra_granularis__pool1.jpg",
     "assets/images/scutellastra_granularis__pool2.jpg"
@@ -92746,7 +92730,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Scutellastra longicosta",
    "genus": "396443",
    "img": "assets/images/scutellastra_longicosta__pool1.jpg",
-   "credit": "Noeleen du Toit · CC BY-SA",
+   "credit": "Noeleen du Toit · CC BY-SA；Andrew Deacon · CC0",
    "imgs": [
     "assets/images/scutellastra_longicosta__pool1.jpg",
     "assets/images/scutellastra_longicosta__pool2.jpg"
@@ -92758,7 +92742,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mirbelia rubiifolia",
    "genus": "205118",
    "img": "assets/images/mirbelia_rubiifolia__pool1.jpg",
-   "credit": "Petra Holland · CC BY",
+   "credit": "Petra Holland · CC BY；Vale Jenny Conolly · CC0",
    "imgs": [
     "assets/images/mirbelia_rubiifolia__pool1.jpg",
     "assets/images/mirbelia_rubiifolia__pool2.jpg"
@@ -92770,7 +92754,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mirbelia dilatata",
    "genus": "205118",
    "img": "assets/images/mirbelia_dilatata__pool1.jpg",
-   "credit": "Ilena · CC BY-SA",
+   "credit": "Ilena · CC BY-SA；Cal Wood · CC BY",
    "imgs": [
     "assets/images/mirbelia_dilatata__pool1.jpg",
     "assets/images/mirbelia_dilatata__pool2.jpg"
@@ -92782,7 +92766,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Mirbelia speciosa",
    "genus": "205118",
    "img": "assets/images/mirbelia_speciosa__pool1.jpg",
-   "credit": "Jesse de Vries · CC BY",
+   "credit": "Jesse de Vries · CC BY；Greg Tasney · CC BY-SA",
    "imgs": [
     "assets/images/mirbelia_speciosa__pool1.jpg",
     "assets/images/mirbelia_speciosa__pool2.jpg"
@@ -92806,7 +92790,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tivela stultorum",
    "genus": "206912",
    "img": "assets/images/tivela_stultorum__pool1.jpg",
-   "credit": "Millie Basden · CC BY",
+   "credit": "Millie Basden · CC BY；Cricket Raspet · CC BY",
    "imgs": [
     "assets/images/tivela_stultorum__pool1.jpg",
     "assets/images/tivela_stultorum__pool2.jpg"
@@ -92818,7 +92802,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tivela mactroides",
    "genus": "206912",
    "img": "assets/images/tivela_mactroides__pool1.jpg",
-   "credit": "Steven Bodzin · CC BY",
+   "credit": "Steven Bodzin · CC BY；B. Phalan · CC BY",
    "imgs": [
     "assets/images/tivela_mactroides__pool1.jpg",
     "assets/images/tivela_mactroides__pool2.jpg"
@@ -92866,7 +92850,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Widdringtonia nodiflora",
    "genus": "129786",
    "img": "assets/images/widdringtonia_nodiflora__pool1.jpg",
-   "credit": "Tony Rebelo · CC BY-SA",
+   "credit": "Tony Rebelo · CC BY-SA；Nicola van Berkel · CC BY-SA",
    "imgs": [
     "assets/images/widdringtonia_nodiflora__pool1.jpg",
     "assets/images/widdringtonia_nodiflora__pool2.jpg"
@@ -92902,7 +92886,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Widdringtonia whytei",
    "genus": "129786",
    "img": "assets/images/widdringtonia_whytei__pool1.jpg",
-   "credit": "Amanita Phalloides · CC BY-SA",
+   "credit": "Amanita Phalloides · CC BY-SA；Tony Rebelo · CC BY-SA",
    "imgs": [
     "assets/images/widdringtonia_whytei__pool1.jpg",
     "assets/images/widdringtonia_whytei__pool2.jpg"
@@ -92914,7 +92898,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dyssodia papposa",
    "genus": "72106",
    "img": "assets/images/dyssodia_papposa__pool1.jpg",
-   "credit": "Ryan Donnelly · CC BY",
+   "credit": "Ryan Donnelly · CC BY；CC0",
    "imgs": [
     "assets/images/dyssodia_papposa__pool1.jpg",
     "assets/images/dyssodia_papposa__pool2.jpg"
@@ -92938,7 +92922,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dyssodia pinnata",
    "genus": "72106",
    "img": "assets/images/dyssodia_pinnata__pool1.jpg",
-   "credit": "Carlos Martorell · CC BY",
+   "credit": "Carlos Martorell · CC BY；Oscar Alejandro Morales Juárez · CC BY-SA",
    "imgs": [
     "assets/images/dyssodia_pinnata__pool1.jpg",
     "assets/images/dyssodia_pinnata__pool2.jpg"
@@ -92998,7 +92982,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Clathria curacaoensis",
    "genus": "63671",
    "img": "assets/images/clathria_curacaoensis__pool1.jpg",
-   "credit": "Robin White · CC BY",
+   "credit": "Robin White · CC BY；Jay Brasher · CC BY",
    "imgs": [
     "assets/images/clathria_curacaoensis__pool1.jpg",
     "assets/images/clathria_curacaoensis__pool2.jpg"
@@ -93010,7 +92994,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urocissa erythroryncha",
    "genus": "8413",
    "img": "assets/images/urocissa_erythroryncha__pool1.jpg",
-   "credit": "Koshy Koshy · CC BY",
+   "credit": "Koshy Koshy · CC BY；Savithri Singh · CC BY-SA",
    "imgs": [
     "assets/images/urocissa_erythroryncha__pool1.jpg",
     "assets/images/urocissa_erythroryncha__pool2.jpg"
@@ -93034,7 +93018,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urocissa flavirostris",
    "genus": "8413",
    "img": "assets/images/urocissa_flavirostris__pool1.jpg",
-   "credit": "Lip Kee · CC BY-SA",
+   "credit": "Lip Kee · CC BY-SA；Ron Knight · CC BY",
    "imgs": [
     "assets/images/urocissa_flavirostris__pool1.jpg",
     "assets/images/urocissa_flavirostris__pool2.jpg"
@@ -93058,7 +93042,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pleurobranchus peronii",
    "genus": "49905",
    "img": "assets/images/pleurobranchus_peronii__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Sylke Rohrlach · CC BY-SA",
    "imgs": [
     "assets/images/pleurobranchus_peronii__pool1.jpg",
     "assets/images/pleurobranchus_peronii__pool2.jpg"
@@ -93070,7 +93054,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pleurobranchus forskalii",
    "genus": "49905",
    "img": "assets/images/pleurobranchus_forskalii__pool1.jpg",
-   "credit": "Ewout Knoester · CC BY-SA",
+   "credit": "Ewout Knoester · CC BY-SA；Susan Prior · CC BY",
    "imgs": [
     "assets/images/pleurobranchus_forskalii__pool1.jpg",
     "assets/images/pleurobranchus_forskalii__pool2.jpg"
@@ -93106,7 +93090,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Maniola jurtina",
    "genus": "55654",
    "img": "assets/images/maniola_jurtina__pool1.jpg",
-   "credit": "gailhampshire · CC BY",
+   "credit": "gailhampshire · CC BY；Céline · CC BY",
    "imgs": [
     "assets/images/maniola_jurtina__pool1.jpg",
     "assets/images/maniola_jurtina__pool2.jpg"
@@ -93118,7 +93102,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Maniola telmessia",
    "genus": "55654",
    "img": "assets/images/maniola_telmessia__pool1.jpg",
-   "credit": "Dmitry Babin · CC BY",
+   "credit": "Dmitry Babin · CC BY；CC0",
    "imgs": [
     "assets/images/maniola_telmessia__pool1.jpg",
     "assets/images/maniola_telmessia__pool2.jpg"
@@ -93142,7 +93126,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ophion peregrinus",
    "genus": "47993",
    "img": "assets/images/ophion_peregrinus__pool1.jpg",
-   "credit": "Steve Kerr · CC BY",
+   "credit": "Steve Kerr · CC BY；Jon Sullivan · CC BY",
    "imgs": [
     "assets/images/ophion_peregrinus__pool1.jpg",
     "assets/images/ophion_peregrinus__pool2.jpg"
@@ -93166,7 +93150,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urticina felina",
    "genus": "47795",
    "img": "assets/images/urticina_felina__pool1.jpg",
-   "credit": "Rebekah Bajkó · CC BY",
+   "credit": "Rebekah Bajkó · CC BY；Micha Baum · CC BY-SA",
    "imgs": [
     "assets/images/urticina_felina__pool1.jpg",
     "assets/images/urticina_felina__pool2.jpg"
@@ -93178,7 +93162,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Urticina piscivora",
    "genus": "47795",
    "img": "assets/images/urticina_piscivora__pool1.jpg",
-   "credit": "Ed Bierman · CC BY",
+   "credit": "Ed Bierman · CC BY；NOAA Photo Library · CC BY",
    "imgs": [
     "assets/images/urticina_piscivora__pool1.jpg",
     "assets/images/urticina_piscivora__pool2.jpg"
@@ -93202,7 +93186,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sayornis phoebe",
    "genus": "17007",
    "img": "assets/images/sayornis_phoebe__pool1.jpg",
-   "credit": "Wes Anderson · CC BY",
+   "credit": "Wes Anderson · CC BY；Mark Connolly · CC0",
    "imgs": [
     "assets/images/sayornis_phoebe__pool1.jpg",
     "assets/images/sayornis_phoebe__pool2.jpg"
@@ -93214,7 +93198,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sayornis nigricans",
    "genus": "17007",
    "img": "assets/images/sayornis_nigricans__pool1.jpg",
-   "credit": "Don Faulkner · CC BY-SA",
+   "credit": "Don Faulkner · CC BY-SA；Channel City Camera Club · CC BY",
    "imgs": [
     "assets/images/sayornis_nigricans__pool1.jpg",
     "assets/images/sayornis_nigricans__pool2.jpg"
@@ -93238,7 +93222,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Kleidocerys resedae",
    "genus": "249058",
    "img": "assets/images/kleidocerys_resedae__pool1.jpg",
-   "credit": "Alexis Tinker-Tsavalas · CC BY",
+   "credit": "Alexis Tinker-Tsavalas · CC BY；Katja Schulz · CC BY",
    "imgs": [
     "assets/images/kleidocerys_resedae__pool1.jpg",
     "assets/images/kleidocerys_resedae__pool2.jpg"
@@ -93250,7 +93234,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Kleidocerys ericae",
    "genus": "249058",
    "img": "assets/images/kleidocerys_ericae__pool1.jpg",
-   "credit": "Barry Walter · CC BY",
+   "credit": "Barry Walter · CC BY；Mario Bassini · CC BY",
    "imgs": [
     "assets/images/kleidocerys_ericae__pool1.jpg",
     "assets/images/kleidocerys_ericae__pool2.jpg"
@@ -93274,7 +93258,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stachys sylvatica",
    "genus": "51229",
    "img": "assets/images/stachys_sylvatica__pool1.jpg",
-   "credit": "Patrick Hacker · CC BY",
+   "credit": "Patrick Hacker · CC BY；Ivar Leidus · CC BY-SA",
    "imgs": [
     "assets/images/stachys_sylvatica__pool1.jpg",
     "assets/images/stachys_sylvatica__pool2.jpg"
@@ -93286,7 +93270,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stachys palustris",
    "genus": "51229",
    "img": "assets/images/stachys_palustris__pool1.jpg",
-   "credit": "KAnatoliy · CC BY",
+   "credit": "KAnatoliy · CC BY；Patrick Hacker · CC BY",
    "imgs": [
     "assets/images/stachys_palustris__pool1.jpg",
     "assets/images/stachys_palustris__pool2.jpg"
@@ -93298,7 +93282,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stachys recta",
    "genus": "51229",
    "img": "assets/images/stachys_recta__pool1.jpg",
-   "credit": "agujaceratops · CC BY",
+   "credit": "agujaceratops · CC BY；Jason Grant · CC BY",
    "imgs": [
     "assets/images/stachys_recta__pool1.jpg",
     "assets/images/stachys_recta__pool2.jpg"
@@ -93322,7 +93306,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Eudyptula minor",
    "genus": "3816",
    "img": "assets/images/eudyptula_minor__pool1.jpg",
-   "credit": "Spencer McIntyre · CC BY",
+   "credit": "Spencer McIntyre · CC BY；Jacqui Geux · CC BY",
    "imgs": [
     "assets/images/eudyptula_minor__pool1.jpg",
     "assets/images/eudyptula_minor__pool2.jpg"
@@ -93334,7 +93318,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Reynoutria japonica",
    "genus": "379255",
    "img": "assets/images/reynoutria_japonica__pool1.jpg",
-   "credit": "Tyler Ekholm · CC BY",
+   "credit": "Tyler Ekholm · CC BY；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/reynoutria_japonica__pool1.jpg",
     "assets/images/reynoutria_japonica__pool2.jpg"
@@ -93346,7 +93330,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Reynoutria sachalinensis",
    "genus": "379255",
    "img": "assets/images/reynoutria_sachalinensis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Daniel Atha · CC0",
    "imgs": [
     "assets/images/reynoutria_sachalinensis__pool1.jpg",
     "assets/images/reynoutria_sachalinensis__pool2.jpg"
@@ -93358,7 +93342,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Reynoutria compacta",
    "genus": "379255",
    "img": "assets/images/reynoutria_compacta__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Tom Erler · CC0；Ben Keen · CC0",
    "imgs": [
     "assets/images/reynoutria_compacta__pool1.jpg",
     "assets/images/reynoutria_compacta__pool2.jpg"
@@ -93442,7 +93426,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Brunia replana",
    "genus": "125961",
    "img": "assets/images/brunia_replana__pool1.jpg",
-   "credit": "Greg Tasney · CC BY-SA",
+   "credit": "Greg Tasney · CC BY-SA；Donald Hobern · CC BY",
    "imgs": [
     "assets/images/brunia_replana__pool1.jpg",
     "assets/images/brunia_replana__pool2.jpg"
@@ -93454,7 +93438,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Brunia dorsalis",
    "genus": "125961",
    "img": "assets/images/brunia_dorsalis__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；Donald Hobern · CC BY",
    "imgs": [
     "assets/images/brunia_dorsalis__pool1.jpg",
     "assets/images/brunia_dorsalis__pool2.jpg"
@@ -93466,7 +93450,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Brunia vicaria",
    "genus": "125961",
    "img": "assets/images/brunia_vicaria__pool1.jpg",
-   "credit": "Judy Gallagher · CC BY-SA",
+   "credit": "Judy Gallagher · CC BY-SA；CC0",
    "imgs": [
     "assets/images/brunia_vicaria__pool1.jpg",
     "assets/images/brunia_vicaria__pool2.jpg"
@@ -93490,7 +93474,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Holodiscus argenteus",
    "genus": "53415",
    "img": "assets/images/holodiscus_argenteus__pool1.jpg",
-   "credit": "Dick Culbert · CC BY",
+   "credit": "Dick Culbert · CC BY；Andrés Pereira · CC BY",
    "imgs": [
     "assets/images/holodiscus_argenteus__pool1.jpg",
     "assets/images/holodiscus_argenteus__pool2.jpg"
@@ -93502,7 +93486,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Notamacropus rufogriseus",
    "genus": "1453429",
    "img": "assets/images/notamacropus_rufogriseus__pool1.jpg",
-   "credit": "Ron Knight · CC BY",
+   "credit": "Ron Knight · CC BY；Andrew Allen · CC BY",
    "imgs": [
     "assets/images/notamacropus_rufogriseus__pool1.jpg",
     "assets/images/notamacropus_rufogriseus__pool2.jpg"
@@ -93514,7 +93498,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Notamacropus agilis",
    "genus": "1453429",
    "img": "assets/images/notamacropus_agilis__pool1.jpg",
-   "credit": "pimelea · CC BY",
+   "credit": "pimelea · CC BY；Thomas Mesaglio · CC BY",
    "imgs": [
     "assets/images/notamacropus_agilis__pool1.jpg",
     "assets/images/notamacropus_agilis__pool2.jpg"
@@ -93526,7 +93510,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Notamacropus parryi",
    "genus": "1453429",
    "img": "assets/images/notamacropus_parryi__pool1.jpg",
-   "credit": "dhfischer · CC BY",
+   "credit": "dhfischer · CC BY；Caleb Catto · CC BY",
    "imgs": [
     "assets/images/notamacropus_parryi__pool1.jpg",
     "assets/images/notamacropus_parryi__pool2.jpg"
@@ -93538,7 +93522,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Notamacropus eugenii",
    "genus": "1453429",
    "img": "assets/images/notamacropus_eugenii__pool1.jpg",
-   "credit": "Ann Bentley · CC BY",
+   "credit": "Ann Bentley · CC BY；Jon Sullivan · CC BY",
    "imgs": [
     "assets/images/notamacropus_eugenii__pool1.jpg",
     "assets/images/notamacropus_eugenii__pool2.jpg"
@@ -93610,7 +93594,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhamphomyia vittata",
    "genus": "248293",
    "img": "assets/images/rhamphomyia_vittata__pool1.jpg",
-   "credit": "Kalvin Chan · CC BY",
+   "credit": "Kalvin Chan · CC BY；Ilona · CC BY-SA",
    "imgs": [
     "assets/images/rhamphomyia_vittata__pool1.jpg",
     "assets/images/rhamphomyia_vittata__pool2.jpg"
@@ -93634,7 +93618,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Premna serratifolia",
    "genus": "156565",
    "img": "assets/images/premna_serratifolia__pool1.jpg",
-   "credit": "Dominik Maximilián Ramík · CC BY",
+   "credit": "Dominik Maximilián Ramík · CC BY；呂一起(Lyu yi-chi) · CC BY",
    "imgs": [
     "assets/images/premna_serratifolia__pool1.jpg",
     "assets/images/premna_serratifolia__pool2.jpg"
@@ -93658,7 +93642,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Premna tomentosa",
    "genus": "156565",
    "img": "assets/images/premna_tomentosa__pool1.jpg",
-   "credit": "Vikas D Prasad · CC BY-SA",
+   "credit": "Vikas D Prasad · CC BY-SA；unknown|Author · CC BY-SA",
    "imgs": [
     "assets/images/premna_tomentosa__pool1.jpg",
     "assets/images/premna_tomentosa__pool2.jpg"
@@ -93670,7 +93654,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Premna odorata",
    "genus": "156565",
    "img": "assets/images/premna_odorata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；謝麗霦 · CC BY",
    "imgs": [
     "assets/images/premna_odorata__pool1.jpg",
     "assets/images/premna_odorata__pool2.jpg"
@@ -93682,7 +93666,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Oncorhynchus mykiss",
    "genus": "47522",
    "img": "assets/images/oncorhynchus_mykiss__pool1.jpg",
-   "credit": "Mike Heine · CC BY",
+   "credit": "Mike Heine · CC BY；Bruce Deagle · CC BY",
    "imgs": [
     "assets/images/oncorhynchus_mykiss__pool1.jpg",
     "assets/images/oncorhynchus_mykiss__pool2.jpg"
@@ -93694,7 +93678,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Oncorhynchus tshawytscha",
    "genus": "47522",
    "img": "assets/images/oncorhynchus_tshawytscha__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Braden J. Judson · CC0；Owen Strickland · CC BY",
    "imgs": [
     "assets/images/oncorhynchus_tshawytscha__pool1.jpg",
     "assets/images/oncorhynchus_tshawytscha__pool2.jpg"
@@ -93718,7 +93702,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Oncorhynchus nerka",
    "genus": "47522",
    "img": "assets/images/oncorhynchus_nerka__pool1.jpg",
-   "credit": "Cole Wolf · CC BY",
+   "credit": "Cole Wolf · CC BY；Aiva Noringseth · CC BY",
    "imgs": [
     "assets/images/oncorhynchus_nerka__pool1.jpg",
     "assets/images/oncorhynchus_nerka__pool2.jpg"
@@ -93742,7 +93726,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Edgeworthia gardneri",
    "genus": "125415",
    "img": "assets/images/edgeworthia_gardneri__pool1.jpg",
-   "credit": "Sagnik Dutta Roy · CC BY",
+   "credit": "Sagnik Dutta Roy · CC BY；John Kenrick Gibson · CC0",
    "imgs": [
     "assets/images/edgeworthia_gardneri__pool1.jpg",
     "assets/images/edgeworthia_gardneri__pool2.jpg"
@@ -93754,7 +93738,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Sanvitalia procumbens",
    "genus": "72341",
    "img": "assets/images/sanvitalia_procumbens__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Jorge Armín Escalante-Pasos · CC BY",
    "imgs": [
     "assets/images/sanvitalia_procumbens__pool1.jpg",
     "assets/images/sanvitalia_procumbens__pool2.jpg"
@@ -93801,7 +93785,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Macrodactylus subspinosus",
    "genus": "177203",
    "img": "assets/images/macrodactylus_subspinosus__pool1.jpg",
-   "credit": "Katja Schulz · CC BY",
+   "credit": "Katja Schulz · CC BY；christine123 · CC BY",
    "imgs": [
     "assets/images/macrodactylus_subspinosus__pool1.jpg",
     "assets/images/macrodactylus_subspinosus__pool2.jpg"
@@ -93813,7 +93797,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Macrodactylus mexicanus",
    "genus": "177203",
    "img": "assets/images/macrodactylus_mexicanus__pool1.jpg",
-   "credit": "Frieda Guerrero · CC BY",
+   "credit": "Frieda Guerrero · CC BY；Carlos Martínez · CC BY",
    "imgs": [
     "assets/images/macrodactylus_mexicanus__pool1.jpg",
     "assets/images/macrodactylus_mexicanus__pool2.jpg"
@@ -93825,7 +93809,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Macrodactylus uniformis",
    "genus": "177203",
    "img": "assets/images/macrodactylus_uniformis__pool1.jpg",
-   "credit": "Sue Carnahan · CC BY",
+   "credit": "Sue Carnahan · CC BY；Katja Schulz · CC BY",
    "imgs": [
     "assets/images/macrodactylus_uniformis__pool1.jpg",
     "assets/images/macrodactylus_uniformis__pool2.jpg"
@@ -93849,7 +93833,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tamiasciurus hudsonicus",
    "genus": "46257",
    "img": "assets/images/tamiasciurus_hudsonicus__pool1.jpg",
-   "credit": "DaPuglet · CC BY-SA",
+   "credit": "DaPuglet · CC BY-SA；oksanaetal · CC BY",
    "imgs": [
     "assets/images/tamiasciurus_hudsonicus__pool1.jpg",
     "assets/images/tamiasciurus_hudsonicus__pool2.jpg"
@@ -93861,7 +93845,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Tamiasciurus douglasii",
    "genus": "46257",
    "img": "assets/images/tamiasciurus_douglasii__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Ken McMillan · CC BY",
    "imgs": [
     "assets/images/tamiasciurus_douglasii__pool1.jpg",
     "assets/images/tamiasciurus_douglasii__pool2.jpg"
@@ -93897,7 +93881,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lycalopex grisea",
    "genus": "325471",
    "img": "assets/images/lycalopex_grisea__pool1.jpg",
-   "credit": "Luciano Massa · CC BY",
+   "credit": "Luciano Massa · CC BY；CC0",
    "imgs": [
     "assets/images/lycalopex_grisea__pool1.jpg",
     "assets/images/lycalopex_grisea__pool2.jpg"
@@ -93909,7 +93893,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lycalopex gymnocerca",
    "genus": "325471",
    "img": "assets/images/lycalopex_gymnocerca__pool1.jpg",
-   "credit": "Pablo G. Fernández-Santiago · CC BY",
+   "credit": "Pablo G. Fernández-Santiago · CC BY；Ezequiel Vera · CC BY",
    "imgs": [
     "assets/images/lycalopex_gymnocerca__pool1.jpg",
     "assets/images/lycalopex_gymnocerca__pool2.jpg"
@@ -93921,7 +93905,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lycalopex sechurae",
    "genus": "325471",
    "img": "assets/images/lycalopex_sechurae__pool1.jpg",
-   "credit": "Eduardo Dios Alemán · CC BY-SA",
+   "credit": "Eduardo Dios Alemán · CC BY-SA；Jim Moore (Maryland) · CC BY",
    "imgs": [
     "assets/images/lycalopex_sechurae__pool1.jpg",
     "assets/images/lycalopex_sechurae__pool2.jpg"
@@ -93945,7 +93929,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ommatius tibialis",
    "genus": "61602",
    "img": "assets/images/ommatius_tibialis__pool1.jpg",
-   "credit": "John B. · CC BY",
+   "credit": "John B. · CC BY；Bill Keim · CC BY",
    "imgs": [
     "assets/images/ommatius_tibialis__pool1.jpg",
     "assets/images/ommatius_tibialis__pool2.jpg"
@@ -93969,7 +93953,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Ommatius gemma",
    "genus": "61602",
    "img": "assets/images/ommatius_gemma__pool1.jpg",
-   "credit": "Paul Bedell · CC BY-SA",
+   "credit": "Paul Bedell · CC BY-SA；CC0",
    "imgs": [
     "assets/images/ommatius_gemma__pool1.jpg",
     "assets/images/ommatius_gemma__pool2.jpg"
@@ -93981,7 +93965,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bonnaya antipoda",
    "genus": "901662",
    "img": "assets/images/bonnaya_antipoda__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/bonnaya_antipoda__pool1.jpg",
     "assets/images/bonnaya_antipoda__pool2.jpg"
@@ -93993,7 +93977,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bonnaya ruelloides",
    "genus": "901662",
    "img": "assets/images/bonnaya_ruelloides__pool1.jpg",
-   "credit": "Yun-Chen Hsieh · CC BY",
+   "credit": "Yun-Chen Hsieh · CC BY；CC0",
    "imgs": [
     "assets/images/bonnaya_ruelloides__pool1.jpg",
     "assets/images/bonnaya_ruelloides__pool2.jpg"
@@ -94005,7 +93989,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Bonnaya ciliata",
    "genus": "901662",
    "img": "assets/images/bonnaya_ciliata__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0；Geetha Ramaswami · CC0",
    "imgs": [
     "assets/images/bonnaya_ciliata__pool1.jpg",
     "assets/images/bonnaya_ciliata__pool2.jpg"
@@ -94029,7 +94013,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Euglyphis submarginalis",
    "genus": "490227",
    "img": "assets/images/euglyphis_submarginalis__pool1.jpg",
-   "credit": "Paul Bedell · CC BY-SA",
+   "credit": "Paul Bedell · CC BY-SA；Lena Struwe · CC BY-SA",
    "imgs": [
     "assets/images/euglyphis_submarginalis__pool1.jpg",
     "assets/images/euglyphis_submarginalis__pool2.jpg"
@@ -94041,7 +94025,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Euglyphis melancholica",
    "genus": "490227",
    "img": "assets/images/euglyphis_melancholica__pool1.jpg",
-   "credit": "Arthur de Jesús Chavarría Pérez · CC BY",
+   "credit": "Arthur de Jesús Chavarría Pérez · CC BY；Chrissy McClarren and Andy Reago · CC0",
    "imgs": [
     "assets/images/euglyphis_melancholica__pool1.jpg",
     "assets/images/euglyphis_melancholica__pool2.jpg"
@@ -94053,7 +94037,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Euglyphis larunda",
    "genus": "490227",
    "img": "assets/images/euglyphis_larunda__pool1.jpg",
-   "credit": "Gerry van Tonder · CC BY",
+   "credit": "Gerry van Tonder · CC BY；desertnaturalist · CC BY",
    "imgs": [
     "assets/images/euglyphis_larunda__pool1.jpg",
     "assets/images/euglyphis_larunda__pool2.jpg"
@@ -94065,7 +94049,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Euglyphis libnites",
    "genus": "490227",
    "img": "assets/images/euglyphis_libnites__pool1.jpg",
-   "credit": "Arthur de Jesús Chavarría Pérez · CC BY",
+   "credit": "Arthur de Jesús Chavarría Pérez · CC BY；Melvin Baker · CC BY-SA",
    "imgs": [
     "assets/images/euglyphis_libnites__pool1.jpg",
     "assets/images/euglyphis_libnites__pool2.jpg"
@@ -94077,7 +94061,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cheumatopsyche analis",
    "genus": "174241",
    "img": "assets/images/cheumatopsyche_analis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "kbkash · CC0；Kevin Faccenda · CC BY",
    "imgs": [
     "assets/images/cheumatopsyche_analis__pool1.jpg",
     "assets/images/cheumatopsyche_analis__pool2.jpg"
@@ -94100,7 +94084,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pinaropappus roseus",
    "genus": "121999",
    "img": "assets/images/pinaropappus_roseus__pool1.jpg",
-   "credit": "Jane Weeden · CC BY",
+   "credit": "Jane Weeden · CC BY；Víctor Alonso Hernández González · CC BY",
    "imgs": [
     "assets/images/pinaropappus_roseus__pool1.jpg",
     "assets/images/pinaropappus_roseus__pool2.jpg"
@@ -94124,7 +94108,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Orthosoma brunneum",
    "genus": "143663",
    "img": "assets/images/orthosoma_brunneum__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Ken Carman · CC0；John P Friel · CC BY",
    "imgs": [
     "assets/images/orthosoma_brunneum__pool1.jpg",
     "assets/images/orthosoma_brunneum__pool2.jpg"
@@ -94160,7 +94144,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lycostomus analis",
    "genus": "355413",
    "img": "assets/images/lycostomus_analis__pool1.jpg",
-   "credit": "kumarkv · CC BY",
+   "credit": "kumarkv · CC BY；renjus box · CC BY",
    "imgs": [
     "assets/images/lycostomus_analis__pool1.jpg",
     "assets/images/lycostomus_analis__pool2.jpg"
@@ -94172,7 +94156,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lycostomus patruelis",
    "genus": "355413",
    "img": "assets/images/lycostomus_patruelis__pool1.jpg",
-   "credit": "Ramnarayan K · CC BY",
+   "credit": "Ramnarayan K · CC BY；Name · CC BY",
    "imgs": [
     "assets/images/lycostomus_patruelis__pool1.jpg",
     "assets/images/lycostomus_patruelis__pool2.jpg"
@@ -94184,7 +94168,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Araniella displicata",
    "genus": "81985",
    "img": "assets/images/araniella_displicata__pool1.jpg",
-   "credit": "Judy Gallagher · CC BY-SA",
+   "credit": "Judy Gallagher · CC BY-SA；Michael Hohner (Mhohner) · CC BY",
    "imgs": [
     "assets/images/araniella_displicata__pool1.jpg",
     "assets/images/araniella_displicata__pool2.jpg"
@@ -94196,7 +94180,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Araniella cucurbitina",
    "genus": "81985",
    "img": "assets/images/araniella_cucurbitina__pool1.jpg",
-   "credit": "Mick Talbot · CC BY",
+   "credit": "Mick Talbot · CC BY；Emanuele Santarelli · CC BY-SA",
    "imgs": [
     "assets/images/araniella_cucurbitina__pool1.jpg",
     "assets/images/araniella_cucurbitina__pool2.jpg"
@@ -94208,7 +94192,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Araniella alpica",
    "genus": "81985",
    "img": "assets/images/araniella_alpica__pool1.jpg",
-   "credit": "Fabien Piednoir · CC BY-SA",
+   "credit": "Fabien Piednoir · CC BY-SA；Bernard DUPONT · CC BY-SA",
    "imgs": [
     "assets/images/araniella_alpica__pool1.jpg",
     "assets/images/araniella_alpica__pool2.jpg"
@@ -94232,7 +94216,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Parthenocissus quinquefolia",
    "genus": "50280",
    "img": "assets/images/parthenocissus_quinquefolia__pool1.jpg",
-   "credit": "Michael J. Papay · CC BY",
+   "credit": "Michael J. Papay · CC BY；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/parthenocissus_quinquefolia__pool1.jpg",
     "assets/images/parthenocissus_quinquefolia__pool2.jpg"
@@ -94244,7 +94228,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Parthenocissus inserta",
    "genus": "50280",
    "img": "assets/images/parthenocissus_inserta__pool1.jpg",
-   "credit": "Douglas Goldman · CC BY-SA",
+   "credit": "Douglas Goldman · CC BY-SA；CC0",
    "imgs": [
     "assets/images/parthenocissus_inserta__pool1.jpg",
     "assets/images/parthenocissus_inserta__pool2.jpg"
@@ -94316,7 +94300,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Thraupis abbas",
    "genus": "10292",
    "img": "assets/images/thraupis_abbas__pool1.jpg",
-   "credit": "Gonzalo Zepeda Martínez · CC BY-SA",
+   "credit": "Gonzalo Zepeda Martínez · CC BY-SA；Leticia Jiménez Hernández · CC BY-SA",
    "imgs": [
     "assets/images/thraupis_abbas__pool1.jpg",
     "assets/images/thraupis_abbas__pool2.jpg"
@@ -94328,7 +94312,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Patelloida alticostata",
    "genus": "246490",
    "img": "assets/images/patelloida_alticostata__pool1.jpg",
-   "credit": "Peter Crowcroft · CC BY",
+   "credit": "Peter Crowcroft · CC BY；Tim · CC BY",
    "imgs": [
     "assets/images/patelloida_alticostata__pool1.jpg",
     "assets/images/patelloida_alticostata__pool2.jpg"
@@ -94340,7 +94324,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Patelloida latistrigata",
    "genus": "246490",
    "img": "assets/images/patelloida_latistrigata__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；ttsquid · CC BY",
    "imgs": [
     "assets/images/patelloida_latistrigata__pool1.jpg",
     "assets/images/patelloida_latistrigata__pool2.jpg"
@@ -94375,7 +94359,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cladara atroliturata",
    "genus": "174248",
    "img": "assets/images/cladara_atroliturata__pool1.jpg",
-   "credit": "Laura Gaudette · CC BY",
+   "credit": "Laura Gaudette · CC BY；CC0",
    "imgs": [
     "assets/images/cladara_atroliturata__pool1.jpg",
     "assets/images/cladara_atroliturata__pool2.jpg"
@@ -94387,7 +94371,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Limnanthes douglasii",
    "genus": "51338",
    "img": "assets/images/limnanthes_douglasii__pool1.jpg",
-   "credit": "Erutuon · CC BY-SA",
+   "credit": "Erutuon · CC BY-SA；Conquest · CC BY",
    "imgs": [
     "assets/images/limnanthes_douglasii__pool1.jpg",
     "assets/images/limnanthes_douglasii__pool2.jpg"
@@ -94411,7 +94395,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Limnanthes macounii",
    "genus": "51338",
    "img": "assets/images/limnanthes_macounii__pool1.jpg",
-   "credit": "Simone Littledale · CC BY",
+   "credit": "Simone Littledale · CC BY；J Straka · CC BY",
    "imgs": [
     "assets/images/limnanthes_macounii__pool1.jpg",
     "assets/images/limnanthes_macounii__pool2.jpg"
@@ -94423,7 +94407,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Limnanthes vinculans",
    "genus": "51338",
    "img": "assets/images/limnanthes_vinculans__pool1.jpg",
-   "credit": "Trevor Van Loon · CC BY",
+   "credit": "Trevor Van Loon · CC BY；Stan Shebs · CC BY-SA",
    "imgs": [
     "assets/images/limnanthes_vinculans__pool1.jpg",
     "assets/images/limnanthes_vinculans__pool2.jpg"
@@ -94435,7 +94419,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dendrolycopodium obscurum",
    "genus": "199978",
    "img": "assets/images/dendrolycopodium_obscurum__pool1.jpg",
-   "credit": "Summit Metro Parks · CC BY",
+   "credit": "Summit Metro Parks · CC BY；djpmapleferryman · CC BY",
    "imgs": [
     "assets/images/dendrolycopodium_obscurum__pool1.jpg",
     "assets/images/dendrolycopodium_obscurum__pool2.jpg"
@@ -94447,7 +94431,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dendrolycopodium dendroideum",
    "genus": "199978",
    "img": "assets/images/dendrolycopodium_dendroideum__pool1.jpg",
-   "credit": "Timothy McNitt · CC BY",
+   "credit": "Timothy McNitt · CC BY；Superior National Forest · CC BY",
    "imgs": [
     "assets/images/dendrolycopodium_dendroideum__pool1.jpg",
     "assets/images/dendrolycopodium_dendroideum__pool2.jpg"
@@ -94471,7 +94455,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dendrolycopodium juniperoideum",
    "genus": "199978",
    "img": "assets/images/dendrolycopodium_juniperoideum__pool1.jpg",
-   "credit": "Cheng-Te Hsu · CC BY",
+   "credit": "Cheng-Te Hsu · CC BY；Yu-Chang Chen · CC BY",
    "imgs": [
     "assets/images/dendrolycopodium_juniperoideum__pool1.jpg",
     "assets/images/dendrolycopodium_juniperoideum__pool2.jpg"
@@ -94483,7 +94467,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaura mirabilis",
    "genus": "55789",
    "img": "assets/images/pisaura_mirabilis__pool1.jpg",
-   "credit": "Alexis Tinker-Tsavalas · CC BY",
+   "credit": "Alexis Tinker-Tsavalas · CC BY；Mathias Krumbholz · CC BY-SA",
    "imgs": [
     "assets/images/pisaura_mirabilis__pool1.jpg",
     "assets/images/pisaura_mirabilis__pool2.jpg"
@@ -94495,7 +94479,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaura consocia",
    "genus": "55789",
    "img": "assets/images/pisaura_consocia__pool1.jpg",
-   "credit": "ramidos · CC BY",
+   "credit": "ramidos · CC BY；yelena_antipova · CC BY",
    "imgs": [
     "assets/images/pisaura_consocia__pool1.jpg",
     "assets/images/pisaura_consocia__pool2.jpg"
@@ -94507,7 +94491,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pisaura lama",
    "genus": "55789",
    "img": "assets/images/pisaura_lama__pool1.jpg",
-   "credit": "りなべる · CC BY",
+   "credit": "りなべる · CC BY；Kim · CC BY",
    "imgs": [
     "assets/images/pisaura_lama__pool1.jpg",
     "assets/images/pisaura_lama__pool2.jpg"
@@ -94531,7 +94515,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meromacrus acutus",
    "genus": "361289",
    "img": "assets/images/meromacrus_acutus__pool1.jpg",
-   "credit": "Christina Butler · CC BY",
+   "credit": "Christina Butler · CC BY；Katja Schulz · CC BY",
    "imgs": [
     "assets/images/meromacrus_acutus__pool1.jpg",
     "assets/images/meromacrus_acutus__pool2.jpg"
@@ -94543,7 +94527,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meromacrus gloriosus",
    "genus": "361289",
    "img": "assets/images/meromacrus_gloriosus__pool1.jpg",
-   "credit": "Catherine C. Galley · CC BY",
+   "credit": "Catherine C. Galley · CC BY；crseaquist · CC BY",
    "imgs": [
     "assets/images/meromacrus_gloriosus__pool1.jpg",
     "assets/images/meromacrus_gloriosus__pool2.jpg"
@@ -94555,7 +94539,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Meromacrus nectarinoides",
    "genus": "361289",
    "img": "assets/images/meromacrus_nectarinoides__pool1.jpg",
-   "credit": "RAP · CC BY",
+   "credit": "RAP · CC BY；CC0",
    "imgs": [
     "assets/images/meromacrus_nectarinoides__pool1.jpg",
     "assets/images/meromacrus_nectarinoides__pool2.jpg"
@@ -94579,7 +94563,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Parentucellia latifolia",
    "genus": "63971",
    "img": "assets/images/parentucellia_latifolia__pool1.jpg",
-   "credit": "Joey Santore · CC BY",
+   "credit": "Joey Santore · CC BY；CC0",
    "imgs": [
     "assets/images/parentucellia_latifolia__pool1.jpg",
     "assets/images/parentucellia_latifolia__pool2.jpg"
@@ -94591,7 +94575,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Parentucellia flaviflora",
    "genus": "63971",
    "img": "assets/images/parentucellia_flaviflora__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Grzegorz Grzejszczak · CC BY-SA",
    "imgs": [
     "assets/images/parentucellia_flaviflora__pool1.jpg",
     "assets/images/parentucellia_flaviflora__pool2.jpg"
@@ -94615,7 +94599,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gasteracantha kuhli",
    "genus": "49541",
    "img": "assets/images/gasteracantha_kuhli__pool1.jpg",
-   "credit": "Sevin Dee · CC BY",
+   "credit": "Sevin Dee · CC BY；Marco Chan · CC BY",
    "imgs": [
     "assets/images/gasteracantha_kuhli__pool1.jpg",
     "assets/images/gasteracantha_kuhli__pool2.jpg"
@@ -94639,7 +94623,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gasteracantha geminata",
    "genus": "49541",
    "img": "assets/images/gasteracantha_geminata__pool1.jpg",
-   "credit": "renjus box · CC BY",
+   "credit": "renjus box · CC BY；Jeevan Jose · CC BY-SA",
    "imgs": [
     "assets/images/gasteracantha_geminata__pool1.jpg",
     "assets/images/gasteracantha_geminata__pool2.jpg"
@@ -94662,7 +94646,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Epirrhoe tristata",
    "genus": "127621",
    "img": "assets/images/epirrhoe_tristata__pool1.jpg",
-   "credit": "Simone Bocca · CC BY-SA",
+   "credit": "Simone Bocca · CC BY-SA；David Sandler · CC BY",
    "imgs": [
     "assets/images/epirrhoe_tristata__pool1.jpg",
     "assets/images/epirrhoe_tristata__pool2.jpg"
@@ -94674,7 +94658,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Epirrhoe galiata",
    "genus": "127621",
    "img": "assets/images/epirrhoe_galiata__pool1.jpg",
-   "credit": "lauraclapham · CC BY",
+   "credit": "lauraclapham · CC BY；CC0",
    "imgs": [
     "assets/images/epirrhoe_galiata__pool1.jpg",
     "assets/images/epirrhoe_galiata__pool2.jpg"
@@ -94686,7 +94670,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Epirrhoe plebeculata",
    "genus": "127621",
    "img": "assets/images/epirrhoe_plebeculata__pool1.jpg",
-   "credit": "John Hibbard · CC BY",
+   "credit": "John Hibbard · CC BY；Ken-ichi Ueda · CC BY",
    "imgs": [
     "assets/images/epirrhoe_plebeculata__pool1.jpg",
     "assets/images/epirrhoe_plebeculata__pool2.jpg"
@@ -94722,7 +94706,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Acanthocardia paucicostata",
    "genus": "363964",
    "img": "assets/images/acanthocardia_paucicostata__pool1.jpg",
-   "credit": "Quentin His · CC BY",
+   "credit": "Quentin His · CC BY；Becky Hamilton · CC BY",
    "imgs": [
     "assets/images/acanthocardia_paucicostata__pool1.jpg",
     "assets/images/acanthocardia_paucicostata__pool2.jpg"
@@ -94734,7 +94718,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Senna alata",
    "genus": "52348",
    "img": "assets/images/senna_alata__pool1.jpg",
-   "credit": "Millie Basden · CC BY",
+   "credit": "Millie Basden · CC BY；Eric Knight · CC BY",
    "imgs": [
     "assets/images/senna_alata__pool1.jpg",
     "assets/images/senna_alata__pool2.jpg"
@@ -94746,7 +94730,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Senna obtusifolia",
    "genus": "52348",
    "img": "assets/images/senna_obtusifolia__pool1.jpg",
-   "credit": "Ben Mowbray · CC BY",
+   "credit": "Ben Mowbray · CC BY；Douglas Goldman · CC BY-SA",
    "imgs": [
     "assets/images/senna_obtusifolia__pool1.jpg",
     "assets/images/senna_obtusifolia__pool2.jpg"
@@ -94758,7 +94742,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Senna lindheimeriana",
    "genus": "52348",
    "img": "assets/images/senna_lindheimeriana__pool1.jpg",
-   "credit": "Turner Brockman · CC BY-SA",
+   "credit": "Turner Brockman · CC BY-SA；Alex Abair · CC BY",
    "imgs": [
     "assets/images/senna_lindheimeriana__pool1.jpg",
     "assets/images/senna_lindheimeriana__pool2.jpg"
@@ -94770,7 +94754,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Senna artemisioides",
    "genus": "52348",
    "img": "assets/images/senna_artemisioides__pool1.jpg",
-   "credit": "Michelle W. （鍾偉瑋） · CC BY",
+   "credit": "Michelle W. （鍾偉瑋） · CC BY；Michael McBain · CC BY",
    "imgs": [
     "assets/images/senna_artemisioides__pool1.jpg",
     "assets/images/senna_artemisioides__pool2.jpg"
@@ -94782,7 +94766,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinella marina",
    "genus": "64819",
    "img": "assets/images/rhinella_marina__pool1.jpg",
-   "credit": "Bernard DUPONT · CC BY-SA",
+   "credit": "Bernard DUPONT · CC BY-SA；Connor Margetts · CC BY",
    "imgs": [
     "assets/images/rhinella_marina__pool1.jpg",
     "assets/images/rhinella_marina__pool2.jpg"
@@ -94794,7 +94778,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinella horribilis",
    "genus": "64819",
    "img": "assets/images/rhinella_horribilis__pool1.jpg",
-   "credit": "Brian Gratwicke · CC BY",
+   "credit": "Brian Gratwicke · CC BY；Joey Santore · CC BY",
    "imgs": [
     "assets/images/rhinella_horribilis__pool1.jpg",
     "assets/images/rhinella_horribilis__pool2.jpg"
@@ -94806,7 +94790,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhinella diptycha",
    "genus": "64819",
    "img": "assets/images/rhinella_diptycha__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Hugo Hulsberg · CC0",
    "imgs": [
     "assets/images/rhinella_diptycha__pool1.jpg"
    ]
@@ -94841,7 +94825,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Agallia quadripunctata",
    "genus": "172805",
    "img": "assets/images/agallia_quadripunctata__pool1.jpg",
-   "credit": "Katja Schulz · CC BY",
+   "credit": "Katja Schulz · CC BY；Sam Kieschnick · CC BY",
    "imgs": [
     "assets/images/agallia_quadripunctata__pool1.jpg",
     "assets/images/agallia_quadripunctata__pool2.jpg"
@@ -94865,7 +94849,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Agallia deleta",
    "genus": "172805",
    "img": "assets/images/agallia_deleta__pool1.jpg",
-   "credit": "David LaMagna · CC BY",
+   "credit": "David LaMagna · CC BY；CC0",
    "imgs": [
     "assets/images/agallia_deleta__pool1.jpg",
     "assets/images/agallia_deleta__pool2.jpg"
@@ -94877,7 +94861,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anampses caeruleopunctatus",
    "genus": "86438",
    "img": "assets/images/anampses_caeruleopunctatus__pool1.jpg",
-   "credit": "luluchouette · CC BY",
+   "credit": "luluchouette · CC BY；Dmitry Ivanov · CC BY",
    "imgs": [
     "assets/images/anampses_caeruleopunctatus__pool1.jpg",
     "assets/images/anampses_caeruleopunctatus__pool2.jpg"
@@ -94889,7 +94873,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anampses meleagrides",
    "genus": "86438",
    "img": "assets/images/anampses_meleagrides__pool1.jpg",
-   "credit": "Daniel Benák · CC BY",
+   "credit": "Daniel Benák · CC BY；Ewout Knoester · CC BY-SA",
    "imgs": [
     "assets/images/anampses_meleagrides__pool1.jpg",
     "assets/images/anampses_meleagrides__pool2.jpg"
@@ -94901,7 +94885,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Anampses twistii",
    "genus": "86438",
    "img": "assets/images/anampses_twistii__pool1.jpg",
-   "credit": "Georgina Jones · CC BY-SA",
+   "credit": "Georgina Jones · CC BY-SA；Roger Rittmaster · CC BY",
    "imgs": [
     "assets/images/anampses_twistii__pool1.jpg",
     "assets/images/anampses_twistii__pool2.jpg"
@@ -94936,7 +94920,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Trachyandra ciliata",
    "genus": "180063",
    "img": "assets/images/trachyandra_ciliata__pool1.jpg",
-   "credit": "Paul Emms · CC BY-SA",
+   "credit": "Paul Emms · CC BY-SA；Martjie Fia Fourie · CC BY",
    "imgs": [
     "assets/images/trachyandra_ciliata__pool1.jpg",
     "assets/images/trachyandra_ciliata__pool2.jpg"
@@ -94960,7 +94944,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Trachyandra revoluta",
    "genus": "180063",
    "img": "assets/images/trachyandra_revoluta__pool1.jpg",
-   "credit": "Jacques van der Merwe · CC BY-SA",
+   "credit": "Jacques van der Merwe · CC BY-SA；magriet b · CC BY-SA",
    "imgs": [
     "assets/images/trachyandra_revoluta__pool1.jpg",
     "assets/images/trachyandra_revoluta__pool2.jpg"
@@ -95008,7 +94992,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Leptogaster murinus",
    "genus": "61685",
    "img": "assets/images/leptogaster_murinus__pool1.jpg",
-   "credit": "hr_dragonfly · CC BY",
+   "credit": "hr_dragonfly · CC BY；kirk gardner · CC BY",
    "imgs": [
     "assets/images/leptogaster_murinus__pool1.jpg",
     "assets/images/leptogaster_murinus__pool2.jpg"
@@ -95032,7 +95016,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pernis ptilorhynchus",
    "genus": "5324",
    "img": "assets/images/pernis_ptilorhynchus__pool1.jpg",
-   "credit": "egorbirder · CC BY",
+   "credit": "egorbirder · CC BY；anukma · CC BY",
    "imgs": [
     "assets/images/pernis_ptilorhynchus__pool1.jpg",
     "assets/images/pernis_ptilorhynchus__pool2.jpg"
@@ -95090,7 +95074,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Campylorhynchus griseus",
    "genus": "7467",
    "img": "assets/images/campylorhynchus_griseus__pool1.jpg",
-   "credit": "cello caruso-turiello · CC BY",
+   "credit": "cello caruso-turiello · CC BY；CC0",
    "imgs": [
     "assets/images/campylorhynchus_griseus__pool1.jpg",
     "assets/images/campylorhynchus_griseus__pool2.jpg"
@@ -95102,7 +95086,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Campylorhynchus zonatus",
    "genus": "7467",
    "img": "assets/images/campylorhynchus_zonatus__pool1.jpg",
-   "credit": "Javier Hernandez · CC BY",
+   "credit": "Javier Hernandez · CC BY；CC0",
    "imgs": [
     "assets/images/campylorhynchus_zonatus__pool1.jpg",
     "assets/images/campylorhynchus_zonatus__pool2.jpg"
@@ -95114,7 +95098,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pectinatella magnifica",
    "genus": "68108",
    "img": "assets/images/pectinatella_magnifica__pool1.jpg",
-   "credit": "Jomegat · CC BY-SA",
+   "credit": "Jomegat · CC BY-SA；mikoikoi · CC0",
    "imgs": [
     "assets/images/pectinatella_magnifica__pool1.jpg",
     "assets/images/pectinatella_magnifica__pool2.jpg"
@@ -95138,7 +95122,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Besbicus conspicuus",
    "genus": "1699294",
    "img": "assets/images/besbicus_conspicuus__pool1.jpg",
-   "credit": "Ken-ichi Ueda · CC BY",
+   "credit": "Ken-ichi Ueda · CC BY；Cricket Raspet · CC BY",
    "imgs": [
     "assets/images/besbicus_conspicuus__pool1.jpg",
     "assets/images/besbicus_conspicuus__pool2.jpg"
@@ -95174,7 +95158,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Freycinetia banksii",
    "genus": "122526",
    "img": "assets/images/freycinetia_banksii__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Bruce Calvert · CC BY",
    "imgs": [
     "assets/images/freycinetia_banksii__pool1.jpg",
     "assets/images/freycinetia_banksii__pool2.jpg"
@@ -95186,7 +95170,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Freycinetia arborea",
    "genus": "122526",
    "img": "assets/images/freycinetia_arborea__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Peter de Lange · CC0",
    "imgs": [
     "assets/images/freycinetia_arborea__pool1.jpg",
     "assets/images/freycinetia_arborea__pool2.jpg"
@@ -95198,7 +95182,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Freycinetia formosana",
    "genus": "122526",
    "img": "assets/images/freycinetia_formosana__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/freycinetia_formosana__pool1.jpg",
     "assets/images/freycinetia_formosana__pool2.jpg"
@@ -95210,7 +95194,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Freycinetia scandens",
    "genus": "122526",
    "img": "assets/images/freycinetia_scandens__pool1.jpg",
-   "credit": "Kai Squires · CC BY",
+   "credit": "Kai Squires · CC BY；Greg Tasney · CC BY-SA",
    "imgs": [
     "assets/images/freycinetia_scandens__pool1.jpg",
     "assets/images/freycinetia_scandens__pool2.jpg"
@@ -95222,7 +95206,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cressa truxillensis",
    "genus": "58134",
    "img": "assets/images/cressa_truxillensis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Alex Heyman · CC0",
    "imgs": [
     "assets/images/cressa_truxillensis__pool1.jpg",
     "assets/images/cressa_truxillensis__pool2.jpg"
@@ -95234,7 +95218,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Cressa cretica",
    "genus": "58134",
    "img": "assets/images/cressa_cretica__pool1.jpg",
-   "credit": "Dinesh Valke · CC BY-SA",
+   "credit": "Dinesh Valke · CC BY-SA；Denis Otkydach · CC BY",
    "imgs": [
     "assets/images/cressa_cretica__pool1.jpg",
     "assets/images/cressa_cretica__pool2.jpg"
@@ -95270,7 +95254,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Geranium maculatum",
    "genus": "47701",
    "img": "assets/images/geranium_maculatum__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Erica Krimmel · CC0",
    "imgs": [
     "assets/images/geranium_maculatum__pool1.jpg",
     "assets/images/geranium_maculatum__pool2.jpg"
@@ -95282,7 +95266,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Geranium sibiricum",
    "genus": "47701",
    "img": "assets/images/geranium_sibiricum__pool1.jpg",
-   "credit": "Natalya Ivanova · CC BY",
+   "credit": "Natalya Ivanova · CC BY；Арина Захарова · CC BY",
    "imgs": [
     "assets/images/geranium_sibiricum__pool1.jpg",
     "assets/images/geranium_sibiricum__pool2.jpg"
@@ -95294,7 +95278,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Geranium nodosum",
    "genus": "47701",
    "img": "assets/images/geranium_nodosum__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Nicholas Moray Williams · CC BY",
    "imgs": [
     "assets/images/geranium_nodosum__pool1.jpg",
     "assets/images/geranium_nodosum__pool2.jpg"
@@ -95318,7 +95302,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Lapeirousia jacquinii",
    "genus": "119383",
    "img": "assets/images/lapeirousia_jacquinii__pool1.jpg",
-   "credit": "Tony Rebelo · CC BY-SA",
+   "credit": "Tony Rebelo · CC BY-SA；magriet b · CC BY-SA",
    "imgs": [
     "assets/images/lapeirousia_jacquinii__pool1.jpg",
     "assets/images/lapeirousia_jacquinii__pool2.jpg"
@@ -95366,7 +95350,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Xanthia icteritia",
    "genus": "178647",
    "img": "assets/images/xanthia_icteritia__pool1.jpg",
-   "credit": "Donald Hobern · CC BY",
+   "credit": "Donald Hobern · CC BY；B. Phalan · CC BY",
    "imgs": [
     "assets/images/xanthia_icteritia__pool1.jpg",
     "assets/images/xanthia_icteritia__pool2.jpg"
@@ -95378,7 +95362,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Xanthia togata",
    "genus": "178647",
    "img": "assets/images/xanthia_togata__pool1.jpg",
-   "credit": "Edmundas Greimas · CC BY",
+   "credit": "Edmundas Greimas · CC BY；Ирина Хохрякова · CC BY",
    "imgs": [
     "assets/images/xanthia_togata__pool1.jpg",
     "assets/images/xanthia_togata__pool2.jpg"
@@ -95414,7 +95398,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhipicephalus sanguineus",
    "genus": "172349",
    "img": "assets/images/rhipicephalus_sanguineus__pool1.jpg",
-   "credit": "@dineshphotography7797 · CC BY",
+   "credit": "@dineshphotography7797 · CC BY；Reynante Martinez · CC BY",
    "imgs": [
     "assets/images/rhipicephalus_sanguineus__pool1.jpg",
     "assets/images/rhipicephalus_sanguineus__pool2.jpg"
@@ -95426,7 +95410,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhipicephalus maculatus",
    "genus": "172349",
    "img": "assets/images/rhipicephalus_maculatus__pool1.jpg",
-   "credit": "Jo Roberts · CC BY",
+   "credit": "Jo Roberts · CC BY；cgmayers · CC0",
    "imgs": [
     "assets/images/rhipicephalus_maculatus__pool1.jpg",
     "assets/images/rhipicephalus_maculatus__pool2.jpg"
@@ -95438,7 +95422,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Rhipicephalus pulchellus",
    "genus": "172349",
    "img": "assets/images/rhipicephalus_pulchellus__pool1.jpg",
-   "credit": "Stan Rullman · CC BY",
+   "credit": "Stan Rullman · CC BY；Jan Ebr &amp; Ivana Ebrová · CC BY",
    "imgs": [
     "assets/images/rhipicephalus_pulchellus__pool1.jpg",
     "assets/images/rhipicephalus_pulchellus__pool2.jpg"
@@ -95450,7 +95434,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dicranopteris linearis",
    "genus": "52494",
    "img": "assets/images/dicranopteris_linearis__pool1.jpg",
-   "credit": "J. Roe · CC BY",
+   "credit": "J. Roe · CC BY；Niki Robertson · CC BY",
    "imgs": [
     "assets/images/dicranopteris_linearis__pool1.jpg",
     "assets/images/dicranopteris_linearis__pool2.jpg"
@@ -95462,7 +95446,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dicranopteris pedata",
    "genus": "52494",
    "img": "assets/images/dicranopteris_pedata__pool1.jpg",
-   "credit": "Michael Meiring · CC BY",
+   "credit": "Michael Meiring · CC BY；Aaron Liston · CC BY",
    "imgs": [
     "assets/images/dicranopteris_pedata__pool1.jpg",
     "assets/images/dicranopteris_pedata__pool2.jpg"
@@ -95486,7 +95470,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Dicranopteris flexuosa",
    "genus": "52494",
    "img": "assets/images/dicranopteris_flexuosa__pool1.jpg",
-   "credit": "Eric Knight · CC BY",
+   "credit": "Eric Knight · CC BY；Brandon Corder · CC BY",
    "imgs": [
     "assets/images/dicranopteris_flexuosa__pool1.jpg",
     "assets/images/dicranopteris_flexuosa__pool2.jpg"
@@ -95498,7 +95482,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Liriodendron tulipifera",
    "genus": "53580",
    "img": "assets/images/liriodendron_tulipifera__pool1.jpg",
-   "credit": "Douglas Goldman · CC BY-SA",
+   "credit": "Douglas Goldman · CC BY-SA；Nicholas A. Tonelli · CC BY",
    "imgs": [
     "assets/images/liriodendron_tulipifera__pool1.jpg",
     "assets/images/liriodendron_tulipifera__pool2.jpg"
@@ -95510,13 +95494,13 @@ window.BIOGUESSR_DATA = {
    "sci": "Liriodendron chinense",
    "genus": "53580",
    "img": "assets/images/liriodendron_chinense__codex1.jpg",
-   "credit": "Kenpei · CC BY-SA",
+   "credit": "Kenpei · CC BY-SA；mister_bumble · CC BY",
    "imgs": [
     "assets/images/liriodendron_chinense__codex1.jpg",
     "assets/images/liriodendron_chinense__pool2.jpg",
     "assets/images/liriodendron_chinense__pool3.jpg",
-    "assets/images/liriodendron_chinense__rot4.jpg",
-    "assets/images/liriodendron_chinense__rot5.jpg"
+    "assets/images/liriodendron_chinense__real4.jpg",
+    "assets/images/liriodendron_chinense__real5.jpg"
    ]
   },
   {
@@ -95561,7 +95545,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Segestria florentina",
    "genus": "172281",
    "img": "assets/images/segestria_florentina__pool1.jpg",
-   "credit": "Hernan Augusto Iuri · CC BY-SA",
+   "credit": "Hernan Augusto Iuri · CC BY-SA；Lmbuga Commons · CC BY-SA",
    "imgs": [
     "assets/images/segestria_florentina__pool1.jpg",
     "assets/images/segestria_florentina__pool2.jpg"
@@ -95585,7 +95569,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Segestria bavarica",
    "genus": "172281",
    "img": "assets/images/segestria_bavarica__pool1.jpg",
-   "credit": "anonymous · CC BY",
+   "credit": "anonymous · CC BY；Alexis Tinker-Tsavalas · CC BY",
    "imgs": [
     "assets/images/segestria_bavarica__pool1.jpg",
     "assets/images/segestria_bavarica__pool2.jpg"
@@ -95597,7 +95581,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Segestria pacifica",
    "genus": "172281",
    "img": "assets/images/segestria_pacifica__pool1.jpg",
-   "credit": "Toby · CC BY",
+   "credit": "Toby · CC BY；Monica Ventrice · CC BY",
    "imgs": [
     "assets/images/segestria_pacifica__pool1.jpg",
     "assets/images/segestria_pacifica__pool2.jpg"
@@ -95609,7 +95593,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centaurium erythraea",
    "genus": "56234",
    "img": "assets/images/centaurium_erythraea__pool1.jpg",
-   "credit": "Harry Podschwit · CC BY",
+   "credit": "Harry Podschwit · CC BY；Andreas Rockstein · CC BY-SA",
    "imgs": [
     "assets/images/centaurium_erythraea__pool1.jpg",
     "assets/images/centaurium_erythraea__pool2.jpg"
@@ -95621,7 +95605,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centaurium pulchellum",
    "genus": "56234",
    "img": "assets/images/centaurium_pulchellum__pool1.jpg",
-   "credit": "CC0",
+   "credit": "葉子 · CC0",
    "imgs": [
     "assets/images/centaurium_pulchellum__pool1.jpg",
     "assets/images/centaurium_pulchellum__pool2.jpg"
@@ -95633,7 +95617,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centaurium tenuiflorum",
    "genus": "56234",
    "img": "assets/images/centaurium_tenuiflorum__pool1.jpg",
-   "credit": "Nachman bones · CC BY",
+   "credit": "Nachman bones · CC BY；Crap Fou · CC BY",
    "imgs": [
     "assets/images/centaurium_tenuiflorum__pool1.jpg",
     "assets/images/centaurium_tenuiflorum__pool2.jpg"
@@ -95645,7 +95629,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Centaurium littorale",
    "genus": "56234",
    "img": "assets/images/centaurium_littorale__pool1.jpg",
-   "credit": "Patrick Hacker · CC BY",
+   "credit": "Patrick Hacker · CC BY；Magdalena Ginko · CC BY",
    "imgs": [
     "assets/images/centaurium_littorale__pool1.jpg",
     "assets/images/centaurium_littorale__pool2.jpg"
@@ -95705,7 +95689,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Secamone alpini",
    "genus": "181955",
    "img": "assets/images/secamone_alpini__pool1.jpg",
-   "credit": "YvettevWijk · CC BY",
+   "credit": "YvettevWijk · CC BY；jillblignaut · CC BY-SA",
    "imgs": [
     "assets/images/secamone_alpini__pool1.jpg",
     "assets/images/secamone_alpini__pool2.jpg"
@@ -95717,7 +95701,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Secamone elliptica",
    "genus": "181955",
    "img": "assets/images/secamone_elliptica__pool1.jpg",
-   "credit": "Mark Marathon · CC BY-SA",
+   "credit": "Mark Marathon · CC BY-SA；Tim Albers · CC BY",
    "imgs": [
     "assets/images/secamone_elliptica__pool1.jpg",
     "assets/images/secamone_elliptica__pool2.jpg"
@@ -95753,7 +95737,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gallus gallus",
    "genus": "879",
    "img": "assets/images/gallus_gallus__pool1.jpg",
-   "credit": "Jacqui Geux · CC BY",
+   "credit": "Jacqui Geux · CC BY；Julien Renoult · CC BY",
    "imgs": [
     "assets/images/gallus_gallus__pool1.jpg",
     "assets/images/gallus_gallus__pool2.jpg"
@@ -95765,7 +95749,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gallus lafayettii",
    "genus": "879",
    "img": "assets/images/gallus_lafayettii__pool1.jpg",
-   "credit": "Steve Garvie · CC BY-SA",
+   "credit": "Steve Garvie · CC BY-SA；avocat · CC BY",
    "imgs": [
     "assets/images/gallus_lafayettii__pool1.jpg",
     "assets/images/gallus_lafayettii__pool2.jpg"
@@ -95813,7 +95797,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Raorchestes akroparallagi",
    "genus": "70907",
    "img": "assets/images/raorchestes_akroparallagi__pool1.jpg",
-   "credit": "Renjith Jacob Mathews · CC BY",
+   "credit": "Renjith Jacob Mathews · CC BY；Ken-ichi Ueda · CC BY",
    "imgs": [
     "assets/images/raorchestes_akroparallagi__pool1.jpg",
     "assets/images/raorchestes_akroparallagi__pool2.jpg"
@@ -95825,7 +95809,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Raorchestes anili",
    "genus": "70907",
    "img": "assets/images/raorchestes_anili__pool1.jpg",
-   "credit": "Seema Merchant · CC BY",
+   "credit": "Seema Merchant · CC BY；Ramesh Shenai · CC BY",
    "imgs": [
     "assets/images/raorchestes_anili__pool1.jpg",
     "assets/images/raorchestes_anili__pool2.jpg"
@@ -95849,7 +95833,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Triantha glutinosa",
    "genus": "72409",
    "img": "assets/images/triantha_glutinosa__pool1.jpg",
-   "credit": "Syd Cannings · CC BY",
+   "credit": "Syd Cannings · CC BY；Joshua Mayer · CC BY-SA",
    "imgs": [
     "assets/images/triantha_glutinosa__pool1.jpg",
     "assets/images/triantha_glutinosa__pool2.jpg"
@@ -95873,7 +95857,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Triantha racemosa",
    "genus": "72409",
    "img": "assets/images/triantha_racemosa__pool1.jpg",
-   "credit": "Rhonda Ridley · CC BY-SA",
+   "credit": "Rhonda Ridley · CC BY-SA；Brian Finzel · CC BY-SA",
    "imgs": [
     "assets/images/triantha_racemosa__pool1.jpg",
     "assets/images/triantha_racemosa__pool2.jpg"
@@ -95897,7 +95881,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Necora puber",
    "genus": "210220",
    "img": "assets/images/necora_puber__pool1.jpg",
-   "credit": "Bernard Picton · CC BY",
+   "credit": "Bernard Picton · CC BY；IES MANUEL GARCÍA BARROS A ESTRADA- PONTEVEDRA · CC BY-SA",
    "imgs": [
     "assets/images/necora_puber__pool1.jpg",
     "assets/images/necora_puber__pool2.jpg"
@@ -95909,7 +95893,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Balearica regulorum",
    "genus": "49",
    "img": "assets/images/balearica_regulorum__pool1.jpg",
-   "credit": "Tony Rebelo · CC BY-SA",
+   "credit": "Tony Rebelo · CC BY-SA；Ronald van der Graaf · CC BY",
    "imgs": [
     "assets/images/balearica_regulorum__pool1.jpg",
     "assets/images/balearica_regulorum__pool2.jpg"
@@ -95921,7 +95905,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Balearica pavonina",
    "genus": "49",
    "img": "assets/images/balearica_pavonina__pool1.jpg",
-   "credit": "Postdlf · CC BY-SA",
+   "credit": "Postdlf · CC BY-SA；Lucy Keith-Diagne · CC BY",
    "imgs": [
     "assets/images/balearica_pavonina__pool1.jpg",
     "assets/images/balearica_pavonina__pool2.jpg"
@@ -95945,7 +95929,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pyractomena angulata",
    "genus": "47882",
    "img": "assets/images/pyractomena_angulata__pool1.jpg",
-   "credit": "skitterbug · CC BY",
+   "credit": "skitterbug · CC BY；psweet · CC BY-SA",
    "imgs": [
     "assets/images/pyractomena_angulata__pool1.jpg",
     "assets/images/pyractomena_angulata__pool2.jpg"
@@ -95969,7 +95953,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Pyractomena lucifera",
    "genus": "47882",
    "img": "assets/images/pyractomena_lucifera__pool1.jpg",
-   "credit": "Patrick Hanly · CC BY",
+   "credit": "Patrick Hanly · CC BY；harrier · CC BY",
    "imgs": [
     "assets/images/pyractomena_lucifera__pool1.jpg",
     "assets/images/pyractomena_lucifera__pool2.jpg"
@@ -95993,7 +95977,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Crocanthes glycina",
    "genus": "355268",
    "img": "assets/images/crocanthes_glycina__pool1.jpg",
-   "credit": "Donald Hobern · CC BY",
+   "credit": "Donald Hobern · CC BY；Aalbert Rebergen · CC BY",
    "imgs": [
     "assets/images/crocanthes_glycina__pool1.jpg",
     "assets/images/crocanthes_glycina__pool2.jpg"
@@ -96017,7 +96001,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Crocanthes perigrapta",
    "genus": "355268",
    "img": "assets/images/crocanthes_perigrapta__pool1.jpg",
-   "credit": "Greg Tasney · CC BY-SA",
+   "credit": "Greg Tasney · CC BY-SA；CC0",
    "imgs": [
     "assets/images/crocanthes_perigrapta__pool1.jpg",
     "assets/images/crocanthes_perigrapta__pool2.jpg"
@@ -96053,7 +96037,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Perezia pungens",
    "genus": "204220",
    "img": "assets/images/perezia_pungens__pool1.jpg",
-   "credit": "Luis Fer JP · CC BY",
+   "credit": "Luis Fer JP · CC BY；Jhon A. Yuca-Palomino · CC BY",
    "imgs": [
     "assets/images/perezia_pungens__pool1.jpg",
     "assets/images/perezia_pungens__pool2.jpg"
@@ -96065,7 +96049,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Perezia linearis",
    "genus": "204220",
    "img": "assets/images/perezia_linearis__pool1.jpg",
-   "credit": "Wolfgang Jauch · CC BY",
+   "credit": "Wolfgang Jauch · CC BY；Matt Berger · CC BY",
    "imgs": [
     "assets/images/perezia_linearis__pool1.jpg",
     "assets/images/perezia_linearis__pool2.jpg"
@@ -96077,7 +96061,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Zygaena filipendulae",
    "genus": "62187",
    "img": "assets/images/zygaena_filipendulae__pool1.jpg",
-   "credit": "Kostas Zontanos · CC BY",
+   "credit": "Kostas Zontanos · CC BY；Louis Imbeau · CC BY",
    "imgs": [
     "assets/images/zygaena_filipendulae__pool1.jpg",
     "assets/images/zygaena_filipendulae__pool2.jpg"
@@ -96089,7 +96073,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Zygaena lonicerae",
    "genus": "62187",
    "img": "assets/images/zygaena_lonicerae__pool1.jpg",
-   "credit": "SteveM4560 · CC BY",
+   "credit": "SteveM4560 · CC BY；Anatoly Mikhaltsov · CC BY-SA",
    "imgs": [
     "assets/images/zygaena_lonicerae__pool1.jpg",
     "assets/images/zygaena_lonicerae__pool2.jpg"
@@ -96101,7 +96085,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Zygaena transalpina",
    "genus": "62187",
    "img": "assets/images/zygaena_transalpina__pool1.jpg",
-   "credit": "gailhampshire · CC BY",
+   "credit": "gailhampshire · CC BY；Drepanostoma · CC BY",
    "imgs": [
     "assets/images/zygaena_transalpina__pool1.jpg",
     "assets/images/zygaena_transalpina__pool2.jpg"
@@ -96125,7 +96109,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Corbicula fluminea",
    "genus": "64009",
    "img": "assets/images/corbicula_fluminea__pool1.jpg",
-   "credit": "anonymous · CC BY",
+   "credit": "anonymous · CC BY；Björn S... · CC BY-SA",
    "imgs": [
     "assets/images/corbicula_fluminea__pool1.jpg",
     "assets/images/corbicula_fluminea__pool2.jpg"
@@ -96149,7 +96133,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Corbicula australis",
    "genus": "64009",
    "img": "assets/images/corbicula_australis__pool1.jpg",
-   "credit": "Thomas Mesaglio · CC BY",
+   "credit": "Thomas Mesaglio · CC BY；Greg Tasney · CC BY-SA",
    "imgs": [
     "assets/images/corbicula_australis__pool1.jpg",
     "assets/images/corbicula_australis__pool2.jpg"
@@ -96173,7 +96157,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Hemigrapsus oregonensis",
    "genus": "48343",
    "img": "assets/images/hemigrapsus_oregonensis__pool1.jpg",
-   "credit": "CC0",
+   "credit": "CC0；Micah Carrick · CC BY",
    "imgs": [
     "assets/images/hemigrapsus_oregonensis__pool1.jpg",
     "assets/images/hemigrapsus_oregonensis__pool2.jpg"
@@ -96185,7 +96169,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Hemigrapsus nudus",
    "genus": "48343",
    "img": "assets/images/hemigrapsus_nudus__pool1.jpg",
-   "credit": "Dan Hershman · CC BY",
+   "credit": "Dan Hershman · CC BY；Thomas Shahan · CC BY",
    "imgs": [
     "assets/images/hemigrapsus_nudus__pool1.jpg",
     "assets/images/hemigrapsus_nudus__pool2.jpg"
@@ -96197,7 +96181,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Hemigrapsus sanguineus",
    "genus": "48343",
    "img": "assets/images/hemigrapsus_sanguineus__pool1.jpg",
-   "credit": "CC0",
+   "credit": "Andra Waagmeester · CC0；Alie / C.A. Kratzer · CC BY-SA",
    "imgs": [
     "assets/images/hemigrapsus_sanguineus__pool1.jpg",
     "assets/images/hemigrapsus_sanguineus__pool2.jpg"
@@ -96221,7 +96205,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gloydius ussuriensis",
    "genus": "31055",
    "img": "assets/images/gloydius_ussuriensis__pool1.jpg",
-   "credit": "Kim, Hyun-tae · CC BY",
+   "credit": "Kim · CC BY",
    "imgs": [
     "assets/images/gloydius_ussuriensis__pool1.jpg",
     "assets/images/gloydius_ussuriensis__pool2.jpg"
@@ -96233,7 +96217,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Gloydius brevicaudus",
    "genus": "31055",
    "img": "assets/images/gloydius_brevicaudus__pool1.jpg",
-   "credit": "Kim, Hyun-tae · CC BY",
+   "credit": "Kim · CC BY",
    "imgs": [
     "assets/images/gloydius_brevicaudus__pool1.jpg",
     "assets/images/gloydius_brevicaudus__pool2.jpg"
@@ -96269,7 +96253,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Monstera deliciosa",
    "genus": "122522",
    "img": "assets/images/monstera_deliciosa__pool1.jpg",
-   "credit": "Jacqui Geux · CC BY",
+   "credit": "Jacqui Geux · CC BY；Trevor Van Loon · CC BY",
    "imgs": [
     "assets/images/monstera_deliciosa__pool1.jpg",
     "assets/images/monstera_deliciosa__pool2.jpg"
@@ -96281,7 +96265,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Monstera adansonii",
    "genus": "122522",
    "img": "assets/images/monstera_adansonii__pool1.jpg",
-   "credit": "Aitor · CC BY",
+   "credit": "Aitor · CC BY；Sterling Sheehy · CC BY",
    "imgs": [
     "assets/images/monstera_adansonii__pool1.jpg",
     "assets/images/monstera_adansonii__pool2.jpg"
@@ -96293,7 +96277,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Monstera dubia",
    "genus": "122522",
    "img": "assets/images/monstera_dubia__pool1.jpg",
-   "credit": "Letizia Weichgrebe · CC BY",
+   "credit": "Letizia Weichgrebe · CC BY；Katja Schulz · CC BY",
    "imgs": [
     "assets/images/monstera_dubia__pool1.jpg",
     "assets/images/monstera_dubia__pool2.jpg"
@@ -96305,7 +96289,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Monstera tuberculata",
    "genus": "122522",
    "img": "assets/images/monstera_tuberculata__pool1.jpg",
-   "credit": "Hersson Ramírez · CC BY",
+   "credit": "Hersson Ramírez · CC BY；Lena Struwe · CC BY-SA",
    "imgs": [
     "assets/images/monstera_tuberculata__pool1.jpg",
     "assets/images/monstera_tuberculata__pool2.jpg"
@@ -96317,7 +96301,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stagmatoptera hyaloptera",
    "genus": "244820",
    "img": "assets/images/stagmatoptera_hyaloptera__pool1.jpg",
-   "credit": "Eduardo Luis Beltrocco · CC BY",
+   "credit": "Eduardo Luis Beltrocco · CC BY；Fátima Helena Yáñez · CC BY",
    "imgs": [
     "assets/images/stagmatoptera_hyaloptera__pool1.jpg",
     "assets/images/stagmatoptera_hyaloptera__pool2.jpg"
@@ -96329,7 +96313,7 @@ window.BIOGUESSR_DATA = {
    "sci": "Stagmatoptera septentrionalis",
    "genus": "244820",
    "img": "assets/images/stagmatoptera_septentrionalis__pool1.jpg",
-   "credit": "Paul Prior · CC BY",
+   "credit": "Paul Prior · CC BY；Barry Cottam · CC BY",
    "imgs": [
     "assets/images/stagmatoptera_septentrionalis__pool1.jpg",
     "assets/images/stagmatoptera_septentrionalis__pool2.jpg"
