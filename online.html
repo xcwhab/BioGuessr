@@ -45,8 +45,14 @@
   .hpbar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; margin-bottom: 14px; }
   .hp-card { border: 2px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
   .hp-card .name { font-size: 13px; font-weight: 800; display: flex; justify-content: space-between; gap: 8px; }
-  .hp-track { height: 8px; margin-top: 7px; background: #e7e4da; border-radius: 999px; overflow: hidden; }
-  .hp-fill { height: 100%; width: 100%; background: var(--accent); transition: width .25s ease; }
+  .hp-track { position: relative; height: 18px; margin-top: 7px; background: #e7e4da; border-radius: 999px; overflow: hidden; border: 1.5px solid #d8d4c8; }
+  .hp-fill { height: 100%; width: 100%; background: var(--accent); transition: width .25s ease, background-color .25s ease; }
+  .hp-val {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 10.5px; font-weight: 900; letter-spacing: .5px; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.55); font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
   .hp-card.opp .hp-fill { background: #5b6fb0; }
   .vs { font-size: 12px; font-weight: 800; color: var(--muted); }
 
@@ -150,13 +156,13 @@
     <div id="game" hidden>
       <div class="hpbar">
         <div class="hp-card me">
-          <div class="name"><span id="meName">我</span><span id="meHp">1500</span></div>
-          <div class="hp-track"><div class="hp-fill" id="meFill"></div></div>
+          <div class="name"><span id="meName">我</span></div>
+          <div class="hp-track"><div class="hp-fill" id="meFill"></div><span class="hp-val" id="meHp">1500</span></div>
         </div>
         <div class="vs">VS</div>
         <div class="hp-card opp">
-          <div class="name"><span id="oppName">对手</span><span id="oppHp">1500</span></div>
-          <div class="hp-track"><div class="hp-fill" id="oppFill"></div></div>
+          <div class="name"><span id="oppName">对手</span></div>
+          <div class="hp-track"><div class="hp-fill" id="oppFill"></div><span class="hp-val" id="oppHp">1500</span></div>
         </div>
       </div>
 
@@ -807,6 +813,11 @@
         renderSelector();
       }
 
+      function hpColor(ratio) {
+        ratio = Math.max(0, Math.min(1, ratio));
+        return 'hsl(' + Math.round(ratio * 120) + ', 68%, 40%)';
+      }
+
       function renderHp(data) {
         var me = S.role === 'p1' ? data.p1 : data.p2;
         var opp = S.role === 'p1' ? data.p2 : data.p1;
@@ -814,8 +825,12 @@
         els.oppName.textContent = (opp.name || '对手') + (opp.mult > 1 ? ' ×' + opp.mult : '');
         els.meHp.textContent = me.hp;
         els.oppHp.textContent = opp.hp;
-        els.meFill.style.width = Math.max(0, Math.min(100, me.hp / MAX_HP * 100)) + '%';
-        els.oppFill.style.width = Math.max(0, Math.min(100, opp.hp / MAX_HP * 100)) + '%';
+        var meRatio = me.hp / MAX_HP;
+        var oppRatio = opp.hp / MAX_HP;
+        els.meFill.style.width = Math.max(0, Math.min(100, meRatio * 100)) + '%';
+        els.oppFill.style.width = Math.max(0, Math.min(100, oppRatio * 100)) + '%';
+        els.meFill.style.background = hpColor(meRatio);
+        els.oppFill.style.background = hpColor(oppRatio);
       }
 
       function clearSubmitCountdown() {

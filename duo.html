@@ -18,6 +18,7 @@
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
 
   [hidden] { display: none !important; }
 
@@ -149,23 +150,50 @@
     color: #fff;
   }
 
-  .hp {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    padding: 2px 8px;
+  .hp-bar {
+    position: relative;
+    height: 20px;
+    margin: 8px 10px 0;
+    border: 2px solid var(--line);
     border-radius: 999px;
-    border: 1.5px solid #dcd8cc;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+    background: #e9e5d9;
+    overflow: hidden;
+    flex: none;
   }
-  .hp.low { color: #b3453f; border-color: #c98b86; }
+  .hp-fill {
+    height: 100%;
+    width: 100%;
+    background: hsl(120, 68%, 40%);
+    transition: width .28s ease, background-color .28s ease;
+  }
+  .hp-text {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,.55);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+  .hp-text.low { color: #fff; }
 
   .winner {
     margin: 12px 0 0;
     font-size: 16px;
     font-weight: 800;
     text-align: center;
+  }
+
+  .damage-note {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
   }
 
   .sel-search { padding: 6px 10px 0; }
@@ -603,8 +631,11 @@
       <section class="selector left" id="selLeft" aria-label="玩家 1 分类选择">
         <div class="sel-head">
           <span class="player"><span class="dot"></span>玩家 1</span>
-          <span class="hp" id="hpLeft">1500</span>
           <span class="status" id="statusLeft">选择中</span>
+        </div>
+        <div class="hp-bar" aria-label="玩家 1 血量">
+          <div class="hp-fill" id="hpFillLeft"></div>
+          <span class="hp-text" id="hpLeft">1500</span>
         </div>
         <div class="breadcrumb" id="crumbLeft"></div>
         <div class="sel-search"><input class="sel-search-input" id="searchLeft" type="text" placeholder="搜索分类或物种…" autocomplete="off"></div>
@@ -636,8 +667,11 @@
       <section class="selector right" id="selRight" aria-label="玩家 2 分类选择">
         <div class="sel-head">
           <span class="player"><span class="dot"></span>玩家 2</span>
-          <span class="hp" id="hpRight">1500</span>
           <span class="status" id="statusRight">选择中</span>
+        </div>
+        <div class="hp-bar" aria-label="玩家 2 血量">
+          <div class="hp-fill" id="hpFillRight"></div>
+          <span class="hp-text" id="hpRight">1500</span>
         </div>
         <div class="breadcrumb" id="crumbRight"></div>
         <div class="sel-search"><input class="sel-search-input" id="searchRight" type="text" placeholder="搜索分类或物种…" autocomplete="off"></div>
@@ -674,6 +708,7 @@
         </div>
       </div>
       <p class="winner" id="winnerLine" hidden></p>
+      <p class="damage-note" id="damageNote" hidden></p>
       <div class="protect-award" id="protectAward" hidden>
         <img class="pa-img" alt="">
         <div class="pa-body">
@@ -686,6 +721,7 @@
       </div>
       <div class="tree" id="resTree"></div>
       <button class="submit" id="nextBtn">下一题</button>
+      <button class="submit" id="replayBtn" hidden>查看复盘</button>
       <button class="result-back" id="menuBtn">返回主菜单</button>
     </div>
   </div>
@@ -869,8 +905,12 @@
         scoreRight: document.getElementById('scoreRight'),
         hpLeft: document.getElementById('hpLeft'),
         hpRight: document.getElementById('hpRight'),
+        hpFillLeft: document.getElementById('hpFillLeft'),
+        hpFillRight: document.getElementById('hpFillRight'),
         winnerLine: document.getElementById('winnerLine'),
+        damageNote: document.getElementById('damageNote'),
         nextBtn: document.getElementById('nextBtn'),
+        replayBtn: document.getElementById('replayBtn'),
         menuBtn: document.getElementById('menuBtn'),
         sides: {
           left: {
@@ -909,9 +949,10 @@
         if (DIFF === 'simple') {
           ui.crumb.innerHTML = '<span class="crumb current">8 选 1</span>';
           var opts = state.options || [];
-          ui.opts.innerHTML = opts.map(function (sp) {
+          ui.opts.innerHTML = opts.map(function (sp, i) {
             return '<li><button type="button" tabindex="-1" class="option simple-choice' +
-              (p.choice === sp.id ? ' active' : '') + '" data-choice="' + sp.id + '"' +
+              (p.choice === sp.id ? ' active' : '') + '" data-index="' + i +
+              '" data-choice="' + sp.id + '"' +
               (p.locked || !state.imageReady ? ' disabled' : '') + '>' +
               '<span class="opt-name">' + escapeHtml(sp.name) +
               '<small>' + escapeHtml(sp.sci || '') + '</small></span></button></li>';
@@ -958,7 +999,7 @@
           }
           return '<li><button type="button" tabindex="-1" class="option' +
                  (i === p.index ? ' active' : '') + '" role="option" aria-selected="' +
-                 (i === p.index ? 'true' : 'false') + '" ' + attr + '>' +
+                 (i === p.index ? 'true' : 'false') + '" data-index="' + i + '" ' + attr + '>' +
                  '<span class="opt-name">' + escapeHtml(name) + '</span>' +
                  '<span class="rank">' + escapeHtml(rank) + '</span>' +
                  '</button></li>';
@@ -1016,7 +1057,14 @@
         }
       }
 
+      function hpColor(ratio) {
+        ratio = Math.max(0, Math.min(1, ratio));
+        return 'hsl(' + Math.round(ratio * 120) + ', 68%, 40%)';
+      }
+
       function renderHp() {
+        var leftRatio = state.hp.left / MAX_HP;
+        var rightRatio = state.hp.right / MAX_HP;
         if (els.hpLeft) {
           els.hpLeft.textContent = state.hp.left;
           els.hpLeft.classList.toggle('low', state.hp.left <= 600);
@@ -1024,6 +1072,14 @@
         if (els.hpRight) {
           els.hpRight.textContent = state.hp.right;
           els.hpRight.classList.toggle('low', state.hp.right <= 600);
+        }
+        if (els.hpFillLeft) {
+          els.hpFillLeft.style.width = Math.max(0, Math.min(100, leftRatio * 100)) + '%';
+          els.hpFillLeft.style.background = hpColor(leftRatio);
+        }
+        if (els.hpFillRight) {
+          els.hpFillRight.style.width = Math.max(0, Math.min(100, rightRatio * 100)) + '%';
+          els.hpFillRight.style.background = hpColor(rightRatio);
         }
       }
 
@@ -1346,7 +1402,6 @@
         if (left.score < right.score) state.hp.left = Math.max(0, state.hp.left - damage);
         else if (right.score < left.score) state.hp.right = Math.max(0, state.hp.right - damage);
         renderHp();
-
         if (left.speciesHit) state.multipliers.left += 0.5;
         if (right.speciesHit) state.multipliers.right += 0.5;
 
@@ -1356,13 +1411,22 @@
           state.coinAwarded = true;
           window.BioCoins.add(DIFF === 'hard' ? 100 : 50);
         }
+
+        els.damageNote.hidden = damageMult <= 1;
+        els.damageNote.textContent = damageMult > 1 ? '本轮伤害倍率 ×' + damageMult : '';
         els.winnerLine.hidden = !matchOver;
         if (matchOver) {
-          els.winnerLine.textContent =
+          var winnerText =
             state.hp.left <= 0 && state.hp.right <= 0 ? '平局' :
             (state.hp.left <= 0 ? '玩家 2 获胜' : '玩家 1 获胜');
-          els.nextBtn.textContent = '再来一局';
+          els.winnerLine.textContent = winnerText +
+            ' · 剩余血量 ' + state.hp.left + ' : ' + state.hp.right +
+            ' · 总分 ' + state.total.left + ' : ' + state.total.right;
+          els.nextBtn.hidden = true;
+          els.replayBtn.hidden = false;
         } else {
+          els.nextBtn.hidden = false;
+          els.replayBtn.hidden = true;
           els.nextBtn.textContent = '下一题';
         }
 
@@ -1671,6 +1735,9 @@
         els.roundLabel.textContent = '第 ' + state.round + ' 题' +
           (dmgMult > 1 ? ' · 伤害 ×' + dmgMult : '');
         els.winnerLine.hidden = true;
+        els.damageNote.hidden = true;
+        els.nextBtn.hidden = false;
+        els.replayBtn.hidden = true;
         els.nextBtn.textContent = '下一题';
         renderHp();
         els.nameLeft.textContent = '玩家 1';
@@ -1715,6 +1782,25 @@
         ui.opts.addEventListener('click', function (e) {
           var b = e.target.closest('.option');
           if (!b || p.locked || state.over) return;
+          var idx = parseInt(b.getAttribute('data-index'), 10);
+          if (isNaN(idx)) return;
+          p.index = idx;
+          var choice = b.getAttribute('data-choice');
+          if (choice) p.choice = choice;
+          ui.opts.querySelectorAll('.option').forEach(function (btn, i) {
+            var on = i === idx;
+            btn.classList.toggle('active', on);
+            btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+        });
+
+        ui.opts.addEventListener('dblclick', function (e) {
+          var b = e.target.closest('.option');
+          if (!b || p.locked || state.over) return;
+          var idx = parseInt(b.getAttribute('data-index'), 10);
+          if (isNaN(idx)) return;
+          p.index = idx;
+
           var choice = b.getAttribute('data-choice');
           if (choice) {
             if (!state.imageReady) return;
@@ -1723,12 +1809,14 @@
             confirm(side);
             return;
           }
+
           var spId = b.getAttribute('data-species');
           if (spId) {
             var sp = SPECIES.find(function (s) { return s.id === spId; });
             if (sp) selectSpecies(p, sp);
             return;
           }
+
           p.current = b.getAttribute('data-id');
           p.index = 0;
           p.search = '';
@@ -1758,10 +1846,6 @@
         if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA')) return;
 
         if (state.over) {
-          if (e.code === 'Enter' || e.code === 'NumpadEnter' || e.code === 'Space') {
-            e.preventDefault();
-            nextRound();
-          }
           return;
         }
 
@@ -1791,6 +1875,7 @@
       });
 
       els.nextBtn.addEventListener('click', nextRound);
+      els.replayBtn.addEventListener('click', function () { location.href = 'history.html'; });
       els.menuBtn.addEventListener('click', function () { location.href = 'index.html'; });
 
       els.stageImg.addEventListener('error', function () {
