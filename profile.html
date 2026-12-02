@@ -897,24 +897,48 @@
   }
   .link-btn:hover { color: var(--ink); }
 
-  .title-presets {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-  .title-chip {
-    border: 1.5px solid #d8d4c7;
-    background: #fff;
-    color: var(--muted);
+  .title-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 66px;
+    padding: 4px 14px;
+    border: 2px solid var(--line);
     border-radius: 999px;
-    padding: 4px 10px;
-    font-family: inherit;
-    font-size: 11.5px;
-    font-weight: 700;
+    background: #fbfaf6;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.3;
+  }
+  .title-badge.admin {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fbfaf6;
+  }
+  .title-badge.dev {
+    border: 0;
+    border-radius: 0;
+    background: #224b36;
+    color: #f6f4ec;
+    padding-left: 17px;
+    padding-right: 17px;
+    clip-path: polygon(9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%, 0 50%);
+  }
+
+  .title-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .title-choice {
+    border: 0;
+    background: none;
+    padding: 2px;
+    border-radius: 999px;
     cursor: pointer;
   }
-  .title-chip:hover { border-color: var(--ink); color: var(--ink); }
+  .title-choice.active { box-shadow: 0 0 0 3px rgba(34, 75, 54, .16); }
+  .title-choice:hover { opacity: .86; }
+
+  .home-title { margin: 0 0 12px; }
 
   .edit-actions { margin-top: 26px; }
 
@@ -1179,8 +1203,20 @@
         return '观察员';
       }
 
+      function allowedTitlesFor(u) {
+        if (u && u.role === 'dev') return ['开发者', '管理员', '观察员'];
+        if (u && u.role === 'admin') return ['管理员', '观察员'];
+        return ['观察员'];
+      }
+
+      function titleBadgeHTML(title) {
+        var cls = title === '开发者' ? 'dev' : (title === '管理员' ? 'admin' : 'observer');
+        return '<span class="title-badge ' + cls + '">' + escapeHtml(title) + '</span>';
+      }
+
       function displayTitle() {
-        return (user && user.title) || roleLabelOf(user);
+        var allowed = allowedTitlesFor(user);
+        return user && allowed.indexOf(user.title) >= 0 ? user.title : roleLabelOf(user);
       }
 
       function saveUser() {
@@ -1219,6 +1255,7 @@
       var currentTab = 'home';
       var codexCat = 0;
       var editDraft = null; // null=未改动，''=移除头像，dataURL=新头像
+      var selectedTitle = '';
       var CODEX_CATS = (window.CODEX_DATA && window.CODEX_DATA.categories) || [];
 
       function tabFromHash() {
@@ -1671,8 +1708,8 @@
           return sum + (window.BioCollection ? window.BioCollection.level(k) : 0);
         }, 0);
         var coins = window.BioCoins ? window.BioCoins.load() : 0;
-        var roleLabel = roleLabelOf(user);
         var title = displayTitle();
+        selectedTitle = title;
         var avatarSrc = user.avatar || '';
 
         var slots = '';
@@ -1703,7 +1740,7 @@
               avatarMarkup(avatarSrc, user.name) +
             '</div>' +
             '<h2 class="home-name">' + escapeHtml(user.name) + '</h2>' +
-            '<p class="home-tag">' + escapeHtml(title) + '</p>' +
+            '<div class="home-title">' + titleBadgeHTML(title) + '</div>' +
             (user.uid ? '<p class="home-uid">UID ' + escapeHtml(String(user.uid)) + '</p>' : '') +
             '<div class="home-stats">' +
               '<div class="home-stat"><span class="label">积分</span>' +
@@ -1798,13 +1835,14 @@
               '<input id="editName" type="text" maxlength="16" value="' + escapeHtml(user.name) + '" autocomplete="nickname">' +
             '</div>' +
             '<div class="field">' +
-              '<label for="editTitle">头衔</label>' +
-              '<input id="editTitle" type="text" maxlength="10" value="' + escapeHtml(user.title || '') + '" placeholder="' + escapeHtml(roleLabel) + '">' +
-              '<div class="title-presets">' +
-                ['观察员', '研究员', '博物学者', '护林员'].map(function (t) {
-                  return '<button class="title-chip" type="button" data-title="' + t + '">' + t + '</button>';
+              '<label>头衔</label>' +
+              '<div class="title-options">' +
+                allowedTitlesFor(user).map(function (t) {
+                  return '<button class="title-choice' + (t === title ? ' active' : '') +
+                    '" type="button" data-title="' + t + '">' + titleBadgeHTML(t) + '</button>';
                 }).join('') +
               '</div>' +
+              '<p class="hint">头衔随账号权限开放，不可自定义。</p>' +
             '</div>' +
             '<div class="edit-actions">' +
               '<button class="btn block" id="saveProfile" type="button">保存修改</button>' +
@@ -1992,7 +2030,6 @@
         var avatarInput = document.getElementById('avatarInput');
         var avatarClear = document.getElementById('avatarClear');
         var nameInput = document.getElementById('editName');
-        var titleInput = document.getElementById('editTitle');
 
         if (avatarPick && avatarInput) {
           avatarPick.addEventListener('click', function () { avatarInput.click(); });
@@ -2026,11 +2063,12 @@
           });
         }
 
-        view.querySelectorAll('.title-chip').forEach(function (chip) {
-          chip.addEventListener('click', function () {
-            if (!titleInput) return;
-            titleInput.value = chip.getAttribute('data-title') || '';
-            titleInput.focus();
+        view.querySelectorAll('.title-choice').forEach(function (choice) {
+          choice.addEventListener('click', function () {
+            selectedTitle = choice.getAttribute('data-title') || '';
+            view.querySelectorAll('.title-choice').forEach(function (b) {
+              b.classList.toggle('active', b === choice);
+            });
           });
         });
 
@@ -2041,7 +2079,8 @@
             if (nameInput) nameInput.focus();
             return;
           }
-          var title = titleInput ? titleInput.value.trim().slice(0, 10) : '';
+          var allowedTitles = allowedTitlesFor(user);
+          var title = allowedTitles.indexOf(selectedTitle) >= 0 ? selectedTitle : roleLabelOf(user);
           user.name = name;
           user.title = title;
           if (editDraft !== null) user.avatar = editDraft;
