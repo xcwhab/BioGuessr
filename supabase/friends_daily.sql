@@ -34,12 +34,10 @@ begin
 
   insert into public.daily_scores (user_id, day, score, name, uid, updated_at)
   values (me, p_day, greatest(0, least(10000, coalesce(p_score, 0))), p.name, p.uid, now())
-  on conflict (user_id, day) do update
-    set score = greatest(public.daily_scores.score, excluded.score),
-        name = excluded.name,
-        uid = excluded.uid,
-        updated_at = now();
+  on conflict (user_id, day) do nothing;
 
+  -- Only the first submitted score of the day counts. Replays may still be
+  -- played, but they never overwrite the recorded score.
   select score into best from public.daily_scores where user_id = me and day = p_day;
   return jsonb_build_object('ok', true, 'score', best);
 end;

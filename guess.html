@@ -1242,17 +1242,23 @@
         var myUid = null;
         try { myUid = JSON.parse(localStorage.getItem('bioguessr_user_v1') || '{}').uid; } catch (e) {}
         var day = todayKey();
+        var firstScore = null;
         window.BioCloud.rpc('submit_daily_score', { p_day: day, p_score: state.totalScore })
-          .then(function () {
+          .then(function (res) {
+            firstScore = res && res.score != null ? Number(res.score) : null;
             return window.BioCloud.rpc('daily_leaderboard', { p_day: day });
           })
           .then(function (rows) {
             rows = Array.isArray(rows) ? rows.slice(0, 10) : [];
+            var head = '<h3>全服排名 · 今日</h3>';
+            if (firstScore != null && firstScore !== state.totalScore) {
+              head += '<p class="result-line">今日只记录第一次成绩：' + firstScore + '</p>';
+            }
             if (!rows.length) {
-              el.innerHTML = '<h3>全服排名 · 今日</h3><p class="result-line">今天还没有人上榜</p>';
+              el.innerHTML = head + '<p class="result-line">今天还没有人上榜</p>';
               return;
             }
-            el.innerHTML = '<h3>全服排名 · 今日</h3>' +
+            el.innerHTML = head +
               rows.map(function (r) {
                 var me = myUid != null && Number(r.uid) === Number(myUid);
                 return '<div class="rank-row' + (me ? ' me' : '') + '">' +
