@@ -14,7 +14,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $Dest "data") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $Dest "assets\css") | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $Dest "assets\codex") | Out-Null
 
-$htmlFiles = @("index.html", "guess.html", "duo.html", "gacha.html", "codex.html", "history.html")
+$htmlFiles = @("index.html", "guess.html", "duo.html", "gacha.html", "codex.html")
 $dataFiles = @("tree.js", "collection.js", "coins.js", "codex.js", "gacha_rates.js", "name_sort.js", "protected.js")
 
 foreach ($f in $htmlFiles) {

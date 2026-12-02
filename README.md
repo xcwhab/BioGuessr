@@ -23,7 +23,7 @@ online.html         在线匹配（大厅 + 对局）
 gacha.html          抽卡（生态币、整卡金光）
 codex.html          图鉴（等级、边框、解锁进度）
 profile.html        个人中心（积分、生态币、签到、装备）
-history.html        对局复盘
+profile.html        个人中心 / 图鉴 / 对局记录 / 好友
 admin.html          管理后台（开发者/管理员）
 export.html         导出动态新增的属
 

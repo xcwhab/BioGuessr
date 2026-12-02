@@ -705,19 +705,6 @@
 
   .home-actions { display: flex; flex-direction: column; gap: 10px; }
 
-  .home-history { margin: 0 0 18px; text-align: left; }
-  .home-history-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
-  .home-history-head h3 { margin: 0; font-size: 13px; letter-spacing: 1px; }
-  .home-history-head a { font-size: 11.5px; color: var(--muted); text-decoration: none; font-weight: 700; }
-  .home-history-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    width: 100%; padding: 7px 2px; border: 0; border-bottom: 1.5px solid #e2ded2;
-    background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
-  }
-  .home-history-row strong { display: block; font-size: 12.5px; }
-  .home-history-row small { font-size: 10.5px; color: var(--muted); }
-  .home-history-score { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-
   /* ---------- 卡牌仓库 ---------- */
   .cards-wrap { max-width: 820px; margin: 0 auto; }
 
@@ -988,6 +975,21 @@
     .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .cards-wrap { max-width: none; }
 
+  /* ---------- 对局记录 ---------- */
+  .history-panel { max-width: 720px; margin: 0 auto; }
+  .history-panel-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .history-panel-head h2 { margin: 0; }
+  .history-list { border-top: 1.5px solid #e2ded2; }
+  .history-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    width: 100%; padding: 12px 4px; border: 0; border-bottom: 1.5px solid #e2ded2;
+    background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .history-row:hover { background: #f4f1e8; }
+  .history-main strong { display: block; font-size: 14px; }
+  .history-main small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+  .history-arrow { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
   /* ---------- 好友 ---------- */
   .friends { max-width: 720px; margin: 0 auto; }
   .friends h2 { margin: 0 0 16px; }
@@ -1212,7 +1214,7 @@
       }
 
       /* ---------- 标签页 / 资料 ---------- */
-      var TABS = ['home', 'cards', 'friends', 'edit'];
+      var TABS = ['home', 'cards', 'history', 'friends', 'edit'];
       var currentTab = 'home';
       var codexCat = 0;
       var editDraft = null; // null=未改动，''=移除头像，dataURL=新头像
@@ -1708,19 +1710,6 @@
               '<div class="home-stat"><span class="label">生态币</span>' +
                 '<strong style="font-size:' + numberSize(coins) + 'px">' + coins + '</strong></div>' +
             '</div>' +
-            (function () {
-              var hist = loadHistory().slice(0, 3);
-              var rows = hist.length ? hist.map(function (h, i) {
-                var label = h.mode === 'daily' ? '每日挑战' : (h.mode === 'duo' ? '双人' : '单人');
-                return '<button class="home-history-row" data-home-history="' + i + '">' +
-                  '<span><strong>' + label + '</strong><small>' + formatDate(h.ts) + '</small></span>' +
-                  '<span class="home-history-score">' + (h.total || 0) + '</span>' +
-                '</button>';
-              }).join('') : '<p class="hint">还没有对局记录</p>';
-              return '<div class="home-history">' +
-                '<div class="home-history-head"><h3>对局记录</h3>' +
-                  '<a href="history.html">全部 ›</a></div>' + rows + '</div>';
-            })() +
             '<div class="home-actions">' +
               adminBtn +
               '<button class="btn ghost block" id="logoutBtn">退出登录</button>' +
@@ -1748,6 +1737,25 @@
             '<div class="cards-foot"><button class="btn block" id="goGachaBtn">去抽卡</button></div>' +
           '</div>' +
           '<div class="codex-section">' + codexHTML() + '</div>';
+
+        var historyList = loadHistory();
+        var historyRows = historyList.length ? historyList.map(function (h, i) {
+          var label = h.mode === 'daily' ? '每日挑战' : (h.mode === 'duo' ? '双人' : '单人');
+          var score = h.total != null ? h.total :
+            ((h.left && h.left.score) || 0) + ((h.right && h.right.score) || 0);
+          return '<button class="history-row" data-history="' + i + '">' +
+            '<span class="history-main"><strong>' + label + '</strong>' +
+              '<small>' + formatDate(h.ts) + ' · 总分 ' + score + '</small></span>' +
+            '<span class="history-arrow">查看复盘 ›</span>' +
+          '</button>';
+        }).join('') : '<p class="hint">还没有对局记录</p>';
+
+        var historyPanel =
+          '<div class="history-panel">' +
+            '<div class="history-panel-head"><h2>对局记录</h2>' +
+              '<span class="warehouse-count">' + historyList.length + ' 场</span></div>' +
+            '<div class="history-list">' + historyRows + '</div>' +
+          '</div>';
 
         var friendsPanel =
           '<div class="friends">' +
@@ -1807,12 +1815,14 @@
             '<div class="tabbar" role="tablist" aria-label="个人中心分页">' +
               '<button class="tab" role="tab" data-tab="home" aria-controls="panel-home">主页</button>' +
               '<button class="tab" role="tab" data-tab="cards" aria-controls="panel-cards">卡牌仓库</button>' +
+              '<button class="tab" role="tab" data-tab="history" aria-controls="panel-history">对局记录</button>' +
               '<button class="tab" role="tab" data-tab="friends" aria-controls="panel-friends">好友</button>' +
               '<button class="tab" role="tab" data-tab="edit" aria-controls="panel-edit">编辑资料</button>' +
             '</div>' +
             '<div class="browser-panel">' +
               '<section class="tab-panel" id="panel-home" data-panel="home" role="tabpanel">' + homePanel + '</section>' +
               '<section class="tab-panel" id="panel-cards" data-panel="cards" role="tabpanel">' + cardsPanel + '</section>' +
+              '<section class="tab-panel" id="panel-history" data-panel="history" role="tabpanel">' + historyPanel + '</section>' +
               '<section class="tab-panel" id="panel-friends" data-panel="friends" role="tabpanel">' + friendsPanel + '</section>' +
               '<section class="tab-panel" id="panel-edit" data-panel="edit" role="tabpanel">' + editPanel + '</section>' +
             '</div>' +
@@ -1855,18 +1865,18 @@
         });
 
         /* ---- 主页 ---- */
-        view.querySelectorAll('[data-home-history]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var idx = parseInt(btn.getAttribute('data-home-history'), 10);
-            var hist = loadHistory();
-            if (hist[idx]) openReplay(hist[idx]);
-          });
-        });
-
         var adminBtn = document.getElementById('adminBtn');
         if (adminBtn) {
           adminBtn.addEventListener('click', function () { location.href = 'admin.html'; });
         }
+
+        /* ---- 对局记录 ---- */
+        view.querySelectorAll('[data-history]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-history'), 10);
+            if (historyList[idx]) openReplay(historyList[idx]);
+          });
+        });
 
         document.getElementById('logoutBtn').addEventListener('click', function () {
           function done() {
