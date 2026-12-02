@@ -1518,7 +1518,6 @@
           return sum + (window.BioCollection ? window.BioCollection.level(k) : 0);
         }, 0);
         var coins = window.BioCoins ? window.BioCoins.load() : 0;
-        var checked = window.BioCoins ? window.BioCoins.checkedToday() : false;
         var roleLabel = roleLabelOf(user);
         var title = displayTitle();
         var avatarSrc = user.avatar || '';
@@ -1541,7 +1540,6 @@
         }
 
         var editPreviewSrc = editDraft !== null ? editDraft : avatarSrc;
-        var checkinLabel = checked ? '今日已签到' : '每日签到 +50';
         var adminBtn = (user.role === 'dev' || user.role === 'admin')
           ? '<button class="btn block" id="adminBtn">管理后台</button>'
           : '';
@@ -1561,7 +1559,6 @@
                 '<strong style="font-size:' + numberSize(coins) + 'px">' + coins + '</strong></div>' +
             '</div>' +
             '<div class="home-actions">' +
-              '<button class="btn block" id="checkinBtn"' + (checked ? ' disabled' : '') + '>' + checkinLabel + '</button>' +
               adminBtn +
               '<button class="btn block" id="historyBtn">对局记录</button>' +
               '<button class="btn ghost block" id="logoutBtn">退出登录</button>' +
@@ -1671,17 +1668,6 @@
         });
 
         /* ---- 主页 ---- */
-        var checkinBtn = document.getElementById('checkinBtn');
-        if (checkinBtn) {
-          checkinBtn.addEventListener('click', function () {
-            if (!window.BioCoins) return;
-            var r = window.BioCoins.checkin();
-            if (!r.ok) { toast('今天已经签到过了'); return; }
-            toast('签到成功，生态币 +50');
-            renderLoggedIn();
-          });
-        }
-
         var adminBtn = document.getElementById('adminBtn');
         if (adminBtn) {
           adminBtn.addEventListener('click', function () { location.href = 'admin.html'; });

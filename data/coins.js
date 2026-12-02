@@ -18,9 +18,14 @@
     try { localStorage.setItem(KEY, String(Math.max(0, n | 0))); } catch (e) { /* ignore */ }
   }
 
-  function add(n) {
+  function addLocal(n) {
     var v = load() + (n || 0);
     save(v);
+    return v;
+  }
+
+  function add(n) {
+    var v = addLocal(n);
     // Persist the reward server-side immediately; the debounced cloud push
     // is too easy to lose when the player leaves the page right after a game.
     if (window.BioCloud && typeof window.BioCloud.awardCoins === 'function') {
@@ -54,8 +59,13 @@
 
   function checkin() {
     if (checkedToday()) return { ok: false, reason: 'done', coins: load() };
-    add(DAILY);
+    addLocal(DAILY);
     try { localStorage.setItem(CHECK, today()); } catch (e) { /* ignore */ }
+    // Check-in is local-first: push the absolute value once, without also
+    // calling awardCoins (that would risk crediting twice).
+    if (window.BioCloud && typeof window.BioCloud.pushNow === 'function') {
+      window.BioCloud.pushNow();
+    }
     return { ok: true, coins: load() };
   }
 

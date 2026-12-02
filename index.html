@@ -78,6 +78,23 @@
     margin-top: 2px;
   }
 
+  .checkin-btn {
+    width: 34px;
+    height: 34px;
+    border: 2.5px solid var(--line);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background .15s ease, color .15s ease, transform .15s ease;
+  }
+  .checkin-btn:hover { background: var(--ink); color: #f4f2ec; transform: translateY(-1px); }
+  .checkin-btn svg { width: 18px; height: 18px; }
+  .checkin-btn.done { background: #e7e4da; color: #8a8779; border-color: #c9c4b7; cursor: default; transform: none; }
+
   .profile-btn {
     display: flex;
     align-items: center;
@@ -259,6 +276,13 @@
           </svg>
         </span>
         <span>BioGuessr<small>看图猜物种</small></span>
+        <button class="checkin-btn" id="checkinBtn" type="button" aria-label="每日签到" title="每日签到">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+            <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+            <path d="M8 13h2M14 13h2M8 16.5h2M14 16.5h2"/>
+          </svg>
+        </button>
       </div>
 
       <a class="profile-btn" id="profileBtn" href="profile.html" aria-label="打开个人中心">
@@ -351,6 +375,9 @@
     </div>
   </div>
 
+  <script src="data/coins.js"></script>
+  <script src="data/cloud_config.js"></script>
+  <script src="data/cloud.js"></script>
   <script>
     (function () {
       'use strict';
@@ -465,10 +492,41 @@
 
       // 在其它标签页（个人中心）登录或退出后，回到这里能立即看到最新状态
       window.addEventListener('storage', function (e) {
+        if (e.key === 'bioguessr_checkin_v1') {
+          refreshCheckin();
+          return;
+        }
         if (e.key !== STORAGE_KEY && e.key !== null) return;
         user = loadUser();
         renderProfileBtn();
       });
+
+      var checkinBtn = document.getElementById('checkinBtn');
+      function refreshCheckin() {
+        if (!checkinBtn || !window.BioCoins) return;
+        var done = window.BioCoins.checkedToday();
+        checkinBtn.classList.toggle('done', done);
+        checkinBtn.disabled = done;
+        checkinBtn.title = done ? '今日已签到' : '每日签到';
+      }
+
+      if (checkinBtn) {
+        checkinBtn.addEventListener('click', function () {
+          if (!window.BioCoins) return;
+          var r = window.BioCoins.checkin();
+          if (!r.ok) {
+            toast('今天已经签到过了');
+            refreshCheckin();
+            return;
+          }
+          toast('签到成功，生态币 +50');
+          refreshCheckin();
+        });
+      }
+      if (window.BioCloud && typeof window.BioCloud.onChange === 'function') {
+        window.BioCloud.onChange(function () { refreshCheckin(); });
+      }
+      refreshCheckin();
 
       /* ---------- 初始化 ---------- */
       user = loadUser();

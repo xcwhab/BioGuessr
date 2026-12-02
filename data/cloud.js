@@ -161,6 +161,18 @@
       // Only overwrite keys that exist in the cloud snapshot. Keys added
       // later (e.g. history) must survive a pull instead of being deleted.
       if (state && Object.prototype.hasOwnProperty.call(state, key)) {
+        // A check-in performed just before a refresh may not have reached the
+        // cloud yet. Keep the newer local date instead of allowing a second
+        // check-in on the same day.
+        if (key === 'bioguessr_coins_v1') {
+          var localCheckin = localStorage.getItem('bioguessr_checkin_v1');
+          var cloudCheckin = state['bioguessr_checkin_v1'];
+          if (localCheckin && (!cloudCheckin || localCheckin > cloudCheckin)) return;
+        }
+        if (key === 'bioguessr_checkin_v1') {
+          var local = localStorage.getItem(key);
+          if (local && state[key] && local > state[key]) return;
+        }
         nativeSet.call(localStorage, key, state[key]);
       }
     });
