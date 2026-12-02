@@ -788,6 +788,14 @@
         sortChildren();
       }
 
+      function formatObs(n) {
+        n = Number(n) || 0;
+        if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, '') + 'b';
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+      }
+
       function childrenOf(id, mode) {
         var ids = (CHILDREN[id] || []).slice();
         if (mode === 'obs') {
@@ -990,11 +998,11 @@
           var name, rank, attr;
           if (it.kind === 'species') {
             name = it.name;
-            rank = '种 · ' + (it.obs || 0);
+            rank = '种 · ' + formatObs(it.obs || 0);
             attr = 'data-species="' + it.id + '"';
           } else {
             name = TREE[it.id].name;
-            rank = TREE[it.id].rank + (p.sortMode === 'obs' && TREE[it.id].obs ? ' · ' + TREE[it.id].obs : '');
+            rank = TREE[it.id].rank + (p.sortMode === 'obs' && TREE[it.id].obs ? ' · ' + formatObs(TREE[it.id].obs) : '');
             attr = 'data-id="' + it.id + '"';
           }
           return '<li><button type="button" tabindex="-1" class="option' +
@@ -1768,25 +1776,26 @@
           });
         }
 
-        var p = state.players[side];
         var ui = els.sides[side];
 
         if (ui.search) {
           ui.search.addEventListener('input', function () {
-            p.search = this.value;
-            p.index = 0;
+            var player = state.players[side];
+            player.search = this.value;
+            player.index = 0;
             renderSide(side);
           });
         }
 
         ui.opts.addEventListener('click', function (e) {
+          var player = state.players[side];
           var b = e.target.closest('.option');
-          if (!b || p.locked || state.over) return;
+          if (!b || player.locked || state.over) return;
           var idx = parseInt(b.getAttribute('data-index'), 10);
           if (isNaN(idx)) return;
-          p.index = idx;
+          player.index = idx;
           var choice = b.getAttribute('data-choice');
-          if (choice) p.choice = choice;
+          if (choice) player.choice = choice;
           ui.opts.querySelectorAll('.option').forEach(function (btn, i) {
             var on = i === idx;
             btn.classList.toggle('active', on);
@@ -1795,16 +1804,17 @@
         });
 
         ui.opts.addEventListener('dblclick', function (e) {
+          var player = state.players[side];
           var b = e.target.closest('.option');
-          if (!b || p.locked || state.over) return;
+          if (!b || player.locked || state.over) return;
           var idx = parseInt(b.getAttribute('data-index'), 10);
           if (isNaN(idx)) return;
-          p.index = idx;
+          player.index = idx;
 
           var choice = b.getAttribute('data-choice');
           if (choice) {
             if (!state.imageReady) return;
-            p.choice = choice;
+            player.choice = choice;
             renderSide(side);
             confirm(side);
             return;
@@ -1813,25 +1823,26 @@
           var spId = b.getAttribute('data-species');
           if (spId) {
             var sp = SPECIES.find(function (s) { return s.id === spId; });
-            if (sp) selectSpecies(p, sp);
+            if (sp) selectSpecies(player, sp);
             return;
           }
 
-          p.current = b.getAttribute('data-id');
-          p.index = 0;
-          p.search = '';
+          player.current = b.getAttribute('data-id');
+          player.index = 0;
+          player.search = '';
           if (ui.search) ui.search.value = '';
           if (ui.spInput) ui.spInput.value = '';
           renderSide(side);
-          maybeLoadGenera(p);
+          maybeLoadGenera(player);
         });
 
         ui.sortBtns.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            p.sortMode = btn.getAttribute('data-sort');
-            p.search = '';
+            var player = state.players[side];
+            player.sortMode = btn.getAttribute('data-sort');
+            player.search = '';
             if (ui.search) ui.search.value = '';
-            p.index = 0;
+            player.index = 0;
             ui.sortBtns.forEach(function (b) {
               b.classList.toggle('active', b === btn);
             });

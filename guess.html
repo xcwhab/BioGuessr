@@ -632,6 +632,14 @@
       };
 
       /* ---------------- 分类工具 ---------------- */
+      function formatObs(n) {
+        n = Number(n) || 0;
+        if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, '') + 'b';
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+      }
+
       function childrenOf(id) {
         var ids = id === 'root'
           ? Object.keys(TREE).filter(function (k) { return TREE[k].parent === null; })
@@ -709,7 +717,7 @@
           return;
         }
         els.options.innerHTML = ids.map(function (id) {
-          var rank = TREE[id].rank + (selectorSort === 'obs' && TREE[id].obs ? ' · ' + TREE[id].obs : '');
+          var rank = TREE[id].rank + (selectorSort === 'obs' && TREE[id].obs ? ' · ' + formatObs(TREE[id].obs) : '');
           return '<li><button class="option" data-id="' + id + '">' +
                  '<span>' + escapeHtml(TREE[id].name) + '</span>' +
                  '<span class="rank">' + escapeHtml(rank) + '</span>' +
@@ -773,13 +781,13 @@
           if (h.kind === 'species') {
             return '<li><button class="option" data-species="' + h.id + '">' +
                    '<span>' + escapeHtml(h.name) + '</span>' +
-                   '<span class="rank">种 · ' + h.obs + '</span>' +
+                   '<span class="rank">种 · ' + formatObs(h.obs) + '</span>' +
                    '</button></li>';
           }
           return '<li><button class="option" data-id="' + h.id + '">' +
                  '<span>' + escapeHtml(h.name) + '</span>' +
                  '<span class="rank">' + escapeHtml(h.rank || '') +
-                 (selectorSort === 'obs' ? ' · ' + h.obs : '') + '</span>' +
+                 (selectorSort === 'obs' ? ' · ' + formatObs(h.obs) : '') + '</span>' +
                  '</button></li>';
         }).join('');
       }

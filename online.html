@@ -407,6 +407,14 @@
         if (!document.hidden) stopFlash();
       });
 
+      function formatObs(n) {
+        n = Number(n) || 0;
+        if (n >= 1000000000) return (n / 1000000000).toFixed(1).replace(/\.0$/, '') + 'b';
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'm';
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+      }
+
       function childrenOf(id) {
         var ids = Object.keys(TREE).filter(function (k) {
           return id === 'root' ? TREE[k].parent === null : TREE[k].parent === id;
@@ -713,7 +721,7 @@
         var kids = childrenOf(S.current);
         els.options.innerHTML = kids.map(function (id) {
           var rank = (TREE[id] ? TREE[id].rank : '') +
-            (S.sortMode === 'obs' && TREE[id] && TREE[id].obs ? ' · ' + TREE[id].obs : '');
+            (S.sortMode === 'obs' && TREE[id] && TREE[id].obs ? ' · ' + formatObs(TREE[id].obs) : '');
           return '<li><button class="option" data-go="' + id + '">' +
             '<span>' + escXml(TREE[id] ? TREE[id].name : id) + '</span>' +
             '<span class="rank">' + escXml(rank) + '</span>' +
@@ -751,12 +759,12 @@
           if (h.kind === 'species') {
             return '<li><button class="option" data-species="' + h.id + '">' +
               '<span>' + escXml(h.name) + '</span>' +
-              '<span class="rank">种 · ' + h.obs + '</span></button></li>';
+              '<span class="rank">种 · ' + formatObs(h.obs) + '</span></button></li>';
           }
           return '<li><button class="option" data-go="' + h.id + '">' +
             '<span>' + escXml(h.name) + '</span>' +
             '<span class="rank">' + escXml(h.rank || '') +
-            (S.sortMode === 'obs' ? ' · ' + h.obs : '') + '</span></button></li>';
+            (S.sortMode === 'obs' ? ' · ' + formatObs(h.obs) : '') + '</span></button></li>';
         }).join('');
       }
 
