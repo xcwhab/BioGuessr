@@ -591,6 +591,7 @@
     font-weight: 800;
     letter-spacing: 0.5px;
     cursor: pointer;
+    text-decoration: none;
     transition: background .14s ease, color .14s ease;
   }
   .tab:hover { background: #f1eee5; color: var(--ink); }
@@ -973,6 +974,28 @@
     .home-stat strong { font-size: 26px; }
     .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .cards-wrap { max-width: none; }
+
+  /* ---------- 好友 ---------- */
+  .friends { max-width: 720px; margin: 0 auto; }
+  .friends h2 { margin: 0 0 16px; }
+  .friends h3 { margin: 20px 0 8px; font-size: 14px; }
+  .friend-search { display: flex; gap: 8px; align-items: stretch; }
+  .friend-search input {
+    flex: 1; min-width: 0; padding: 11px 12px; border: 2px solid var(--line);
+    border-radius: 10px; font-family: inherit; font-size: 14px; background: #fff; color: var(--ink);
+  }
+  .friend-search .btn { width: auto; margin: 0; padding: 10px 18px; white-space: nowrap; }
+  .friend-result { margin-top: 10px; }
+  .friend-section { margin-top: 8px; }
+  .friend-list { border-top: 1.5px solid #e2ded2; }
+  .friend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 2px; border-bottom: 1.5px solid #e2ded2;
+  }
+  .friend-row strong { display: block; font-size: 14px; }
+  .friend-row span { font-size: 11px; color: var(--muted); }
+  .friend-actions { display: flex; gap: 6px; }
+  .friend-actions .btn, .friend-row .btn.small { width: auto; margin: 0; padding: 6px 11px; font-size: 12px; }
     .codex-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .edit-avatar { gap: 14px; }
   }
@@ -1164,7 +1187,7 @@
       }
 
       /* ---------- 标签页 / 资料 ---------- */
-      var TABS = ['home', 'cards', 'edit'];
+      var TABS = ['home', 'cards', 'friends', 'edit'];
       var currentTab = 'home';
       var codexCat = 0;
       var editDraft = null; // null=未改动，''=移除头像，dataURL=新头像
@@ -1317,6 +1340,7 @@
             bar.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }
+        if (name === 'friends') loadFriends();
       }
 
       /* ---------- 对局记录 / 复盘 ---------- */
@@ -1334,6 +1358,107 @@
         function p(n) { return n < 10 ? '0' + n : '' + n; }
         return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
                ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+
+      function loadFriends() {
+        var reqEl = document.getElementById('friendRequests');
+        var listEl = document.getElementById('friendList');
+        var resultEl = document.getElementById('friendSearchResult');
+        var searchBtn = document.getElementById('friendSearchBtn');
+        var uidInput = document.getElementById('friendUid');
+        if (!reqEl || !listEl || !resultEl) return;
+
+        if (!window.BioCloud || !window.BioCloud.hasSession() || !user || !user.uid) {
+          reqEl.innerHTML = '<p class="hint">登录后可查看好友申请</p>';
+          listEl.innerHTML = '<p class="hint">登录后可添加好友</p>';
+          if (searchBtn) searchBtn.disabled = true;
+          return;
+        }
+
+        if (!reqEl.dataset.bound) {
+          reqEl.dataset.bound = '1';
+          reqEl.addEventListener('click', function (e) {
+            var b = e.target.closest('button[data-request]');
+            if (!b) return;
+            var uid = Number(b.getAttribute('data-request'));
+            var accept = b.getAttribute('data-accept') === '1';
+            b.disabled = true;
+            window.BioCloud.rpc('respond_friend_request', { p_from_uid: uid, p_accept: accept })
+              .then(function () {
+                toast(accept ? '已同意好友申请' : '已拒绝');
+                loadFriends();
+              })
+              .catch(function (err) {
+                b.disabled = false;
+                toast(err.message || '操作失败');
+              });
+          });
+        }
+
+        if (searchBtn && !searchBtn.dataset.bound) {
+          searchBtn.dataset.bound = '1';
+          var doSearch = function () {
+            var uid = parseInt(uidInput.value, 10);
+            if (!uid) { resultEl.innerHTML = '<p class="hint">请输入 UID</p>'; return; }
+            resultEl.innerHTML = '<p class="hint">查找中…</p>';
+            window.BioCloud.rpc('find_user_by_uid', { p_uid: uid }).then(function (p) {
+              if (!p) { resultEl.innerHTML = '<p class="hint">没有找到这个 UID</p>'; return; }
+              if (Number(p.uid) === Number(user.uid)) {
+                resultEl.innerHTML = '<p class="hint">这是你自己</p>';
+                return;
+              }
+              resultEl.innerHTML = '<div class="friend-row"><div><strong>' +
+                escapeHtml(p.name || '观察员') + '</strong><span>UID ' + p.uid + '</span></div>' +
+                '<button class="btn small" data-add-friend="' + p.uid + '">添加好友</button></div>';
+              resultEl.querySelector('[data-add-friend]').addEventListener('click', function (e) {
+                var btn = e.currentTarget;
+                btn.disabled = true;
+                window.BioCloud.rpc('send_friend_request', { p_uid: Number(p.uid) })
+                  .then(function (r) {
+                    var s = r && r.status;
+                    resultEl.innerHTML = '<p class="hint">' + (
+                      s === 'accepted' ? '已互相添加为好友' :
+                      s === 'already' ? '你们已经是好友' : '好友申请已发送'
+                    ) + '</p>';
+                    loadFriends();
+                  })
+                  .catch(function (err) {
+                    btn.disabled = false;
+                    toast(err.message || '发送失败');
+                  });
+              });
+            }).catch(function (err) {
+              resultEl.innerHTML = '<p class="hint">' + escapeHtml(err.message || '查找失败') + '</p>';
+            });
+          };
+          searchBtn.addEventListener('click', doSearch);
+          uidInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+          });
+        }
+
+        reqEl.innerHTML = '<p class="hint">加载中…</p>';
+        listEl.innerHTML = '<p class="hint">加载中…</p>';
+        window.BioCloud.rpc('friend_overview', {}).then(function (data) {
+          data = data || {};
+          var requests = data.requests || [];
+          var friends = data.friends || [];
+          reqEl.innerHTML = requests.length ? requests.map(function (r) {
+            return '<div class="friend-row"><div><strong>' + escapeHtml(r.name || '观察员') +
+              '</strong><span>UID ' + r.uid + '</span></div>' +
+              '<div class="friend-actions">' +
+              '<button class="btn small" data-request="' + r.uid + '" data-accept="1">同意</button>' +
+              '<button class="btn ghost small" data-request="' + r.uid + '" data-accept="0">拒绝</button>' +
+              '</div></div>';
+          }).join('') : '<p class="hint">暂无好友申请</p>';
+          listEl.innerHTML = friends.length ? friends.map(function (f) {
+            return '<div class="friend-row"><div><strong>' + escapeHtml(f.name || '观察员') +
+              '</strong><span>UID ' + f.uid + '</span></div></div>';
+          }).join('') : '<p class="hint">还没有好友</p>';
+        }).catch(function (err) {
+          reqEl.innerHTML = '<p class="hint">' + escapeHtml(err.message || '加载失败') + '</p>';
+          listEl.innerHTML = '<p class="hint">' + escapeHtml(err.message || '加载失败') + '</p>';
+        });
       }
 
       function wikiUrl(r) {
@@ -1560,7 +1685,6 @@
             '</div>' +
             '<div class="home-actions">' +
               adminBtn +
-              '<button class="btn block" id="historyBtn">对局记录</button>' +
               '<button class="btn ghost block" id="logoutBtn">退出登录</button>' +
             '</div>' +
           '</div>';
@@ -1586,6 +1710,24 @@
             '<div class="cards-foot"><button class="btn block" id="goGachaBtn">去抽卡</button></div>' +
           '</div>' +
           '<div class="codex-section">' + codexHTML() + '</div>';
+
+        var friendsPanel =
+          '<div class="friends">' +
+            '<h2>好友</h2>' +
+            '<div class="friend-search">' +
+              '<input id="friendUid" type="text" inputmode="numeric" placeholder="输入 UID 查找玩家" autocomplete="off">' +
+              '<button class="btn block" id="friendSearchBtn" type="button">查找</button>' +
+            '</div>' +
+            '<div class="friend-result" id="friendSearchResult"></div>' +
+            '<div class="friend-section">' +
+              '<h3>收到的好友申请</h3>' +
+              '<div class="friend-list" id="friendRequests"><p class="hint">加载中…</p></div>' +
+            '</div>' +
+            '<div class="friend-section">' +
+              '<h3>好友列表</h3>' +
+              '<div class="friend-list" id="friendList"><p class="hint">加载中…</p></div>' +
+            '</div>' +
+          '</div>';
 
         var editPanel =
           '<div class="edit">' +
@@ -1623,11 +1765,14 @@
             '<div class="tabbar" role="tablist" aria-label="个人中心分页">' +
               '<button class="tab" role="tab" data-tab="home" aria-controls="panel-home">主页</button>' +
               '<button class="tab" role="tab" data-tab="cards" aria-controls="panel-cards">卡牌仓库</button>' +
+              '<a class="tab" href="history.html">对局记录</a>' +
+              '<button class="tab" role="tab" data-tab="friends" aria-controls="panel-friends">好友</button>' +
               '<button class="tab" role="tab" data-tab="edit" aria-controls="panel-edit">编辑资料</button>' +
             '</div>' +
             '<div class="browser-panel">' +
               '<section class="tab-panel" id="panel-home" data-panel="home" role="tabpanel">' + homePanel + '</section>' +
               '<section class="tab-panel" id="panel-cards" data-panel="cards" role="tabpanel">' + cardsPanel + '</section>' +
+              '<section class="tab-panel" id="panel-friends" data-panel="friends" role="tabpanel">' + friendsPanel + '</section>' +
               '<section class="tab-panel" id="panel-edit" data-panel="edit" role="tabpanel">' + editPanel + '</section>' +
             '</div>' +
           '</div>' +
@@ -1654,7 +1799,8 @@
         var tabbar = view.querySelector('.tabbar');
         tabbar.addEventListener('click', function (e) {
           var btn = e.target.closest('.tab');
-          if (btn) activateTab(btn.getAttribute('data-tab'));
+          if (!btn || btn.tagName === 'A') return;
+          activateTab(btn.getAttribute('data-tab'));
         });
         tabbar.addEventListener('keydown', function (e) {
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -1672,10 +1818,6 @@
         if (adminBtn) {
           adminBtn.addEventListener('click', function () { location.href = 'admin.html'; });
         }
-
-        document.getElementById('historyBtn').addEventListener('click', function () {
-          location.href = 'history.html';
-        });
 
         document.getElementById('logoutBtn').addEventListener('click', function () {
           function done() {

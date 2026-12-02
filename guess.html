@@ -367,6 +367,16 @@
     color: var(--muted);
   }
 
+  .daily-rank { margin: 16px 0 4px; text-align: left; }
+  .daily-rank h3 { margin: 0 0 8px; font-size: 14px; text-align: center; }
+  .rank-row {
+    display: grid; grid-template-columns: 34px 1fr auto; gap: 8px;
+    padding: 6px 8px; border-bottom: 1px solid #e7e3d8; font-size: 13px;
+  }
+  .rank-row.me { background: #eef5ee; font-weight: 800; }
+  .rank-row .rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rank-row .score { font-weight: 800; font-variant-numeric: tabular-nums; }
+
   .result-card .submit { margin-top: 20px; }
 
   .result-back {
@@ -485,6 +495,7 @@
       <p class="result-kicker">本局结束</p>
       <div class="result-score" id="totalScore">0</div>
       <p class="result-line" id="totalDesc"></p>
+      <div class="daily-rank" id="dailyRank" hidden></div>
       <button class="submit" id="againBtn">再来一局</button>
       <button class="result-back" id="summaryMenuBtn">返回主菜单</button>
     </div>
@@ -625,6 +636,7 @@
         summary: document.getElementById('summary'),
         totalScore: document.getElementById('totalScore'),
         totalDesc: document.getElementById('totalDesc'),
+        dailyRank: document.getElementById('dailyRank'),
         againBtn: document.getElementById('againBtn'),
         summaryMenuBtn: document.getElementById('summaryMenuBtn'),
         lightbox: document.getElementById('lightbox'),
@@ -1218,6 +1230,43 @@
         maybeLoadGenera(id);
       }
 
+      function submitDailyRank() {
+        var el = els.dailyRank;
+        if (!el) return;
+        el.hidden = false;
+        if (!window.BioCloud || !window.BioCloud.hasSession()) {
+          el.innerHTML = '<p class="result-line">登录后可参与全服排名</p>';
+          return;
+        }
+        el.innerHTML = '<h3>全服排名 · 今日</h3><p class="result-line">加载中…</p>';
+        var myUid = null;
+        try { myUid = JSON.parse(localStorage.getItem('bioguessr_user_v1') || '{}').uid; } catch (e) {}
+        var day = todayKey();
+        window.BioCloud.rpc('submit_daily_score', { p_day: day, p_score: state.totalScore })
+          .then(function () {
+            return window.BioCloud.rpc('daily_leaderboard', { p_day: day });
+          })
+          .then(function (rows) {
+            rows = Array.isArray(rows) ? rows.slice(0, 10) : [];
+            if (!rows.length) {
+              el.innerHTML = '<h3>全服排名 · 今日</h3><p class="result-line">今天还没有人上榜</p>';
+              return;
+            }
+            el.innerHTML = '<h3>全服排名 · 今日</h3>' +
+              rows.map(function (r) {
+                var me = myUid != null && Number(r.uid) === Number(myUid);
+                return '<div class="rank-row' + (me ? ' me' : '') + '">' +
+                  '<span class="rank">#' + r.rank + '</span>' +
+                  '<span>' + escapeHtml(r.name || '观察员') + ' · UID ' + r.uid + '</span>' +
+                  '<span class="score">' + r.score + '</span>' +
+                '</div>';
+              }).join('');
+          })
+          .catch(function () {
+            el.innerHTML = '<h3>全服排名 · 今日</h3><p class="result-line">排名加载失败</p>';
+          });
+      }
+
       function showSummary() {
         if (MODE === 'daily') {
           var reward = Math.floor(state.totalScore * 0.1);
@@ -1249,6 +1298,7 @@
             total: state.totalScore, rounds: state.roundLog.slice()
           });
         }
+        if (MODE === 'daily') submitDailyRank();
       }
 
       function saveMatch(record) {
