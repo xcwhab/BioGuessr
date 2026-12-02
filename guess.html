@@ -501,6 +501,16 @@
     </div>
   </div>
 
+  <div class="result" id="dailyIntro">
+    <div class="result-card">
+      <p class="result-kicker">每日挑战</p>
+      <h2>今日全服排名</h2>
+      <div class="daily-rank" id="dailyIntroRank"><p class="result-line">加载中…</p></div>
+      <button class="submit" id="dailyStartBtn">开始挑战</button>
+      <button class="result-back" id="dailyIntroBack">返回主菜单</button>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox">
     <img id="lightboxImg" alt="">
   </div>
@@ -634,6 +644,10 @@
         nextBtn: document.getElementById('nextBtn'),
         menuBtn: document.getElementById('menuBtn'),
         summary: document.getElementById('summary'),
+        dailyIntro: document.getElementById('dailyIntro'),
+        dailyIntroRank: document.getElementById('dailyIntroRank'),
+        dailyStartBtn: document.getElementById('dailyStartBtn'),
+        dailyIntroBack: document.getElementById('dailyIntroBack'),
         totalScore: document.getElementById('totalScore'),
         totalDesc: document.getElementById('totalDesc'),
         dailyRank: document.getElementById('dailyRank'),
@@ -1230,6 +1244,44 @@
         maybeLoadGenera(id);
       }
 
+      function dailyRankRows(rows, myUid) {
+        rows = Array.isArray(rows) ? rows.slice(0, 10) : [];
+        if (!rows.length) return '<p class="result-line">今天还没有人上榜</p>';
+        return rows.map(function (r) {
+          var me = myUid != null && Number(r.uid) === Number(myUid);
+          return '<div class="rank-row' + (me ? ' me' : '') + '">' +
+            '<span class="rank">#' + r.rank + '</span>' +
+            '<span>' + escapeHtml(r.name || '观察员') + ' · UID ' + r.uid + '</span>' +
+            '<span class="score">' + r.score + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function loadDailyIntroRank() {
+        var el = els.dailyIntroRank;
+        if (!el) return;
+        if (!window.BioCloud) {
+          el.innerHTML = '<p class="result-line">排名暂不可用</p>';
+          return;
+        }
+        var myUid = null;
+        try { myUid = JSON.parse(localStorage.getItem('bioguessr_user_v1') || '{}').uid; } catch (e) {}
+        el.innerHTML = '<p class="result-line">加载中…</p>';
+        window.BioCloud.rpc('daily_leaderboard', { p_day: todayKey() })
+          .then(function (rows) {
+            el.innerHTML = dailyRankRows(rows, myUid);
+          })
+          .catch(function () {
+            el.innerHTML = '<p class="result-line">排名加载失败</p>';
+          });
+      }
+
+      function showDailyIntro() {
+        if (!els.dailyIntro) { startRound(); return; }
+        els.dailyIntro.classList.add('open');
+        loadDailyIntroRank();
+      }
+
       function submitDailyRank() {
         var el = els.dailyRank;
         if (!el) return;
@@ -1249,24 +1301,11 @@
             return window.BioCloud.rpc('daily_leaderboard', { p_day: day });
           })
           .then(function (rows) {
-            rows = Array.isArray(rows) ? rows.slice(0, 10) : [];
             var head = '<h3>全服排名 · 今日</h3>';
             if (firstScore != null && firstScore !== state.totalScore) {
               head += '<p class="result-line">今日只记录第一次成绩：' + firstScore + '</p>';
             }
-            if (!rows.length) {
-              el.innerHTML = head + '<p class="result-line">今天还没有人上榜</p>';
-              return;
-            }
-            el.innerHTML = head +
-              rows.map(function (r) {
-                var me = myUid != null && Number(r.uid) === Number(myUid);
-                return '<div class="rank-row' + (me ? ' me' : '') + '">' +
-                  '<span class="rank">#' + r.rank + '</span>' +
-                  '<span>' + escapeHtml(r.name || '观察员') + ' · UID ' + r.uid + '</span>' +
-                  '<span class="score">' + r.score + '</span>' +
-                '</div>';
-              }).join('');
+            el.innerHTML = head + dailyRankRows(rows, myUid);
           })
           .catch(function () {
             el.innerHTML = '<h3>全服排名 · 今日</h3><p class="result-line">排名加载失败</p>';
@@ -1395,6 +1434,15 @@
       els.againBtn.addEventListener('click', restart);
       els.menuBtn.addEventListener('click', function () { location.href = 'index.html'; });
       els.summaryMenuBtn.addEventListener('click', function () { location.href = 'index.html'; });
+      if (els.dailyStartBtn) {
+        els.dailyStartBtn.addEventListener('click', function () {
+          els.dailyIntro.classList.remove('open');
+          startRound();
+        });
+      }
+      if (els.dailyIntroBack) {
+        els.dailyIntroBack.addEventListener('click', function () { location.href = 'index.html'; });
+      }
 
       els.stage.addEventListener('click', function () {
         var img = els.stage.querySelector('img');
@@ -1410,7 +1458,8 @@
       });
 
       try {
-        startRound();
+        if (MODE === 'daily') showDailyIntro();
+        else startRound();
       } catch (err) {
         var box = document.createElement('div');
         box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;padding:12px 14px;background:#b3261e;color:#fff;border-radius:10px;font:13px/1.5 system-ui;white-space:pre-wrap;';
