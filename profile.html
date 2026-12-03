@@ -790,25 +790,23 @@
     border-color: #c9d0d6;
     background: #20262a;
     box-shadow: 0 0 0 1px rgba(235,241,246,.65), 0 0 16px rgba(205,216,226,.5);
+    overflow: visible;
   }
-  .codex-card.tier3::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: .7;
-    background-image:
-      radial-gradient(circle, rgba(255,255,255,.95) 0 1.2px, transparent 1.8px),
-      radial-gradient(circle, rgba(198,213,226,.75) 0 1px, transparent 1.6px),
-      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px);
-    background-size: 23px 29px, 37px 31px, 53px 47px;
-    animation: extinctParticles 7s linear infinite;
+  .codex-card.tier3 img { border-radius: 8px 8px 0 0; }
+  .codex-card.tier3 .codex-name { border-radius: 0 0 8px 8px; color: #eef4f7; background: #20262a; }
+  .codex-card.tier3 .particles { position: absolute; inset: -16px; z-index: 5; pointer-events: none; overflow: visible; }
+  .codex-card.tier3 .particles i {
+    position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s);
+    background: rgba(242,247,252,.9); box-shadow: 0 0 6px rgba(225,236,246,.8); opacity: 0;
+    animation: extinctParticleOut var(--d) linear infinite; animation-delay: var(--delay);
   }
-  @keyframes extinctParticles {
-    from { background-position: 0 0, 0 0, 0 0; }
-    to { background-position: 46px -58px, -40px 42px, 30px 54px; }
+  @keyframes extinctParticleOut {
+    0% { transform: translate(0,0) scale(.45); opacity: 0; }
+    12% { opacity: .95; }
+    72% { opacity: .55; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0; }
   }
+  .codex-grid.extinct-grid { grid-template-columns: repeat(4, 1fr); }
   .codex-card.locked img { filter: grayscale(1); opacity: .45; }
   .codex-card img {
     flex: 1;
@@ -1299,6 +1297,21 @@
         return cat.key === 'animal1' || cat.key === 'plant1' ? 1 : 2;
       }
 
+      function codexParticles() {
+        var seeds = [
+          [6, 18, -20, -10, 3, 4.2, 0], [32, 2, -7, -24, 2, 5.1, 1.1],
+          [67, 5, 10, -22, 3, 3.8, 2.2], [91, 27, 20, -7, 2, 4.8, .6],
+          [88, 64, 22, 10, 3, 5.4, 2.8], [72, 92, 12, 20, 2, 4.1, 1.7],
+          [38, 96, -7, 22, 3, 4.7, .2], [8, 81, -20, 12, 2, 5.6, 3.1],
+          [2, 48, -22, 2, 2, 4.4, 1.4], [48, 0, 2, -26, 2, 5.2, 2.5]
+        ];
+        return '<span class="particles">' + seeds.map(function (s) {
+          return '<i style="--x:' + s[0] + '%;--y:' + s[1] + '%;--tx:' + s[2] +
+            'px;--ty:' + s[3] + 'px;--s:' + s[4] + 'px;--d:' + s[5] +
+            's;--delay:' + s[6] + 's"></i>';
+        }).join('') + '</span>';
+      }
+
       function codexCardHTML(slot, tier) {
         if (!slot || !slot.name) {
           return '<div class="codex-card empty tier' + tier + '">?</div>';
@@ -1319,6 +1332,7 @@
           : '<div class="codex-noimg">?</div>';
         return '<div class="codex-card tier' + tier + (owned ? '' : ' locked') + '" title="' +
                escapeHtml(slot.sci || '') + '">' + media + badge +
+               (tier === 3 ? codexParticles() : '') +
                '<div class="codex-name">' + escapeHtml(slot.name) + '</div></div>';
       }
 
@@ -1349,7 +1363,7 @@
                           '" data-i="' + i + '">' + escapeHtml(c.label) + '</button>';
                  }).join('') +
                '</div>' +
-               '<div class="codex-grid">' +
+               '<div class="codex-grid' + (cat.key === 'extinct' ? ' extinct-grid' : '') + '">' +
                  slots.map(function (slot) { return codexCardHTML(slot, tier); }).join('') +
                '</div>' +
                '<a class="codex-more" href="codex.html">打开完整图鉴 ↗</a>';

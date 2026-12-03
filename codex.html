@@ -114,34 +114,36 @@
     border-color: #c9d0d6;
     box-shadow: 0 0 0 1px rgba(235, 241, 246, .65), 0 0 22px rgba(205, 216, 226, .55), 0 0 48px rgba(205, 216, 226, .25);
     background: #20262a;
+    overflow: visible;
   }
-  .card.tier3::before {
-    content: '';
+  .card.tier3 img { border-radius: 10px 10px 0 0; }
+  .card.tier3 .name { border-radius: 0 0 10px 10px; color: #eef4f7; border-top-color: #4b565d; background: #20262a; }
+  .card.tier3 .particles {
     position: absolute;
-    inset: 0;
-    z-index: 3;
+    inset: -20px;
+    z-index: 5;
     pointer-events: none;
-    opacity: .7;
-    background-image:
-      radial-gradient(circle, rgba(255,255,255,.95) 0 1.2px, transparent 1.8px),
-      radial-gradient(circle, rgba(198,213,226,.75) 0 1px, transparent 1.6px),
-      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px);
-    background-size: 23px 29px, 37px 31px, 53px 47px;
-    animation: extinctParticles 7s linear infinite;
+    overflow: visible;
   }
-  .card.tier3::after {
-    content: '';
+  .card.tier3 .particles i {
     position: absolute;
-    inset: 4px;
-    border: 1px solid rgba(241, 246, 250, .28);
-    border-radius: 8px;
-    pointer-events: none;
-    z-index: 2;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    background: rgba(242, 247, 252, .9);
+    box-shadow: 0 0 7px rgba(225, 236, 246, .8);
+    opacity: 0;
+    animation: extinctParticleOut var(--d) linear infinite;
+    animation-delay: var(--delay);
   }
-  @keyframes extinctParticles {
-    from { background-position: 0 0, 0 0, 0 0; }
-    to { background-position: 46px -58px, -40px 42px, 30px 54px; }
+  @keyframes extinctParticleOut {
+    0% { transform: translate(0, 0) scale(.45); opacity: 0; }
+    12% { opacity: .95; }
+    72% { opacity: .55; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.1); opacity: 0; }
   }
+  .grid.extinct-grid { grid-template-columns: repeat(4, 1fr); }
   .card.locked img,
   .card.locked .noimg { filter: grayscale(1); opacity: .5; }
 
@@ -261,6 +263,22 @@
         return (slot && slot.sci ? slot.sci : '').toLowerCase();
       }
 
+      function extinctParticles() {
+        var seeds = [
+          [6, 18, -24, -12, 3, 4.2, 0], [32, 2, -8, -28, 2, 5.1, 1.1],
+          [67, 5, 12, -26, 4, 3.8, 2.2], [91, 27, 24, -8, 2, 4.8, .6],
+          [88, 64, 26, 12, 3, 5.4, 2.8], [72, 92, 14, 24, 2, 4.1, 1.7],
+          [38, 96, -8, 26, 4, 4.7, .2], [8, 81, -24, 14, 2, 5.6, 3.1],
+          [2, 48, -26, 2, 3, 4.4, 1.4], [48, 0, 2, -30, 2, 5.2, 2.5],
+          [55, 100, 6, 28, 3, 4.0, .9], [96, 45, 28, 0, 2, 5.8, 3.4]
+        ];
+        return '<span class="particles">' + seeds.map(function (s) {
+          return '<i style="--x:' + s[0] + '%;--y:' + s[1] + '%;--tx:' + s[2] +
+            'px;--ty:' + s[3] + 'px;--s:' + s[4] + 'px;--d:' + s[5] +
+            's;--delay:' + s[6] + 's"></i>';
+        }).join('') + '</span>';
+      }
+
       function cardHTML(slot, tier) {
         if (!slot || !slot.name) {
           return '<div class="card empty tier' + tier + '">?</div>';
@@ -281,7 +299,7 @@
           : '<div class="noimg">?</div>';
         return '<div class="card tier' + tier + (owned ? '' : ' locked') +
                '" title="' + (slot.sci || '') + '">' + media +
-               badge +
+               badge + (tier === 3 ? extinctParticles() : '') +
                '<div class="name">' + slot.name + '</div></div>';
       }
 
@@ -292,6 +310,7 @@
         }).join('');
         var cat = CATEGORIES[active];
         var tier = tierOf(cat);
+        gridEl.classList.toggle('extinct-grid', cat.key === 'extinct');
         gridEl.innerHTML = slotsOf(cat).map(function (slot) {
           return cardHTML(slot, tier);
         }).join('');
