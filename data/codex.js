@@ -249,6 +249,126 @@ window.CODEX_DATA = {
           "sci": "Catopuma temminckii",
           "img": "assets/images/catopuma_temminckii__codex1.jpg",
           "credit": "Karen Stout · CC BY-SA"
+        },
+        {
+          "name": "毛冠鹿",
+          "sci": "Elaphodus cephalophus",
+          "img": "assets/images/elaphodus_cephalophus__pool1.jpg",
+          "credit": "Wang.QG"
+        },
+        {
+          "name": "水鹿",
+          "sci": "Rusa unicolor",
+          "img": "assets/images/rusa_unicolor__pool1.jpg",
+          "credit": "spacegecko"
+        },
+        {
+          "name": "斑羚",
+          "sci": "Naemorhedus goral",
+          "img": "assets/images/naemorhedus_goral__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "红腹角雉",
+          "sci": "Tragopan temminckii",
+          "img": "assets/images/tragopan_temminckii__pool1.jpg",
+          "credit": "Oleksandr Shynder"
+        },
+        {
+          "name": "大鲵",
+          "sci": "Andrias davidianus",
+          "img": "assets/images/andrias_davidianus__pool1.jpg",
+          "credit": "Stefano Menchetti"
+        },
+        {
+          "name": "胭脂鱼",
+          "sci": "Myxocyprinus asiaticus",
+          "img": "assets/images/myxocyprinus_asiaticus__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "白腹锦鸡",
+          "sci": "Chrysolophus amherstiae",
+          "img": "assets/images/chrysolophus_amherstiae__pool1.jpg",
+          "credit": "Sunny Joseph"
+        },
+        {
+          "name": "红腹锦鸡",
+          "sci": "Chrysolophus pictus",
+          "img": "assets/images/chrysolophus_pictus__pool1.jpg",
+          "credit": "zebedeugalinha"
+        },
+        {
+          "name": "勺鸡",
+          "sci": "Pucrasia macrolopha",
+          "img": "assets/images/pucrasia_macrolopha__pool1.jpg",
+          "credit": "Morten Ross"
+        },
+        {
+          "name": "血雉",
+          "sci": "Ithaginis cruentus",
+          "img": "assets/images/ithaginis_cruentus__pool1.jpg",
+          "credit": "Morten Ross"
+        },
+        {
+          "name": "蓝马鸡",
+          "sci": "Crossoptilon auritum",
+          "img": "assets/images/crossoptilon_auritum__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "白马鸡",
+          "sci": "Crossoptilon crossoptilon",
+          "img": "assets/images/crossoptilon_crossoptilon__pool1.jpg",
+          "credit": "desertnaturalist"
+        },
+        {
+          "name": "褐翅鸦鹃",
+          "sci": "Centropus sinensis",
+          "img": "assets/images/centropus_sinensis__pool1.jpg",
+          "credit": "sam-rajnikant"
+        },
+        {
+          "name": "小鸦鹃",
+          "sci": "Centropus bengalensis",
+          "img": "assets/images/centropus_bengalensis__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "领角鸮",
+          "sci": "Otus lettia",
+          "img": "assets/images/otus_lettia__pool1.jpg",
+          "credit": "張家瑜"
+        },
+        {
+          "name": "雕鸮",
+          "sci": "Bubo bubo",
+          "img": "assets/images/bubo_bubo__pool1.jpg",
+          "credit": "Andrey Gulivanov"
+        },
+        {
+          "name": "红隼",
+          "sci": "Falco tinnunculus",
+          "img": "assets/images/falco_tinnunculus__pool1.jpg",
+          "credit": "Дмитрий Кошелев"
+        },
+        {
+          "name": "普通鵟",
+          "sci": "Buteo japonicus",
+          "img": "assets/images/buteo_japonicus__pool1.jpg",
+          "credit": "Jan Ebr &amp; Ivana Ebrová"
+        },
+        {
+          "name": "黑鸢",
+          "sci": "Milvus migrans",
+          "img": "assets/images/milvus_migrans__pool1.jpg",
+          "credit": "Laura Sewell"
+        },
+        {
+          "name": "蛇雕",
+          "sci": "Spilornis cheela",
+          "img": "assets/images/spilornis_cheela__pool1.jpg",
+          "credit": "Seema Merchant"
         }
       ]
     },
@@ -501,6 +621,126 @@ window.CODEX_DATA = {
           "sci": "Picea brachytyla",
           "img": "assets/images/picea_brachytyla__codex1.jpg",
           "credit": "Syrio · CC BY-SA"
+        },
+        {
+          "name": "大果青杄",
+          "sci": "Picea neoveitchii",
+          "img": "assets/images/picea_neoveitchii__pool1.jpg",
+          "credit": "Gardeners' Chronicle, no known copyright restrictions (public domain)"
+        },
+        {
+          "name": "秦岭冷杉",
+          "sci": "Abies chensiensis",
+          "img": "assets/images/abies_chensiensis__pool1.jpg",
+          "credit": "Murray NZ"
+        },
+        {
+          "name": "闽楠",
+          "sci": "Phoebe bournei",
+          "img": "assets/images/phoebe_bournei__pool1.jpg",
+          "credit": "Yi CHEN"
+        },
+        {
+          "name": "红豆树",
+          "sci": "Ormosia hosiei",
+          "img": "assets/images/ormosia_hosiei__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "金钱槭",
+          "sci": "Dipteronia sinensis",
+          "img": "assets/images/dipteronia_sinensis__pool1.jpg",
+          "credit": "Grzegorz Grzejszczak"
+        },
+        {
+          "name": "云南拟单性木兰",
+          "sci": "Parakmeria yunnanensis",
+          "img": "assets/images/parakmeria_yunnanensis__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "野菱",
+          "sci": "Trapa incisa",
+          "img": "assets/images/trapa_incisa__pool1.jpg",
+          "credit": "Yi CHEN"
+        },
+        {
+          "name": "紫荆木",
+          "sci": "Madhuca pasquieri",
+          "img": "assets/images/madhuca_pasquieri__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "黄檗",
+          "sci": "Phellodendron amurense",
+          "img": "assets/images/phellodendron_amurense__pool1.jpg",
+          "credit": "Taro Ietaka"
+        },
+        {
+          "name": "楠木",
+          "sci": "Phoebe zhennan",
+          "img": "assets/images/phoebe_zhennan__pool1.jpg",
+          "credit": "Colin Meurk"
+        },
+        {
+          "name": "香果树",
+          "sci": "Emmenopterys henryi",
+          "img": "assets/images/emmenopterys_henryi__pool1.jpg",
+          "credit": "Andrew Conboy"
+        },
+        {
+          "name": "野大豆",
+          "sci": "Glycine soja",
+          "img": "assets/images/glycine_soja__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "普通野生稻",
+          "sci": "Oryza rufipogon",
+          "img": "assets/images/oryza_rufipogon__pool1.jpg",
+          "credit": "Nguyen-Khanh-Trinh Tram"
+        },
+        {
+          "name": "中华结缕草",
+          "sci": "Zoysia sinica",
+          "img": "assets/images/zoysia_sinica__pool1.jpg",
+          "credit": "Cheng-Tao Lin"
+        },
+        {
+          "name": "珊瑚菜",
+          "sci": "Glehnia littoralis",
+          "img": "assets/images/glehnia_littoralis__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "肉苁蓉",
+          "sci": "Cistanche deserticola",
+          "img": "assets/images/cistanche_deserticola__pool1.jpg",
+          "credit": "Duncan Brooks"
+        },
+        {
+          "name": "甘草",
+          "sci": "Glycyrrhiza uralensis",
+          "img": "assets/images/glycyrrhiza_uralensis__pool1.jpg",
+          "credit": "Виктория Билоус"
+        },
+        {
+          "name": "黄芪",
+          "sci": "Astragalus membranaceus",
+          "img": "assets/images/astragalus_membranaceus__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "青檀",
+          "sci": "Pteroceltis tatarinowii",
+          "img": "assets/images/pteroceltis_tatarinowii__pool1.jpg",
+          "credit": "Jens-Christian Svenning"
+        },
+        {
+          "name": "秤锤树",
+          "sci": "Sinojackia xylocarpa",
+          "img": "assets/images/sinojackia_xylocarpa__pool1.jpg",
+          "credit": "no rights reserved"
         }
       ]
     }

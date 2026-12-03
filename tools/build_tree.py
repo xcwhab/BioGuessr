@@ -40,6 +40,12 @@ def _abs(path):
     return path if os.path.isabs(path) else os.path.join(REPO_ROOT, path)
 
 MAIN_RANKS = ["kingdom", "phylum", "class", "order", "family", "genus"]
+CJK = re.compile(r"[\u3400-\u9fff]")
+
+
+def has_chinese_name(item):
+    return bool(CJK.search((item.get("name") or "").strip()))
+
 RANK_ZH = {
     "kingdom": "界",
     "phylum": "门",
@@ -230,7 +236,7 @@ def make_entry(item, genus_id, manifest, img_prefix):
 
 
 def build(species_path, images_dir, out_js, img_prefix="assets/images/", delay=1.2,
-          backbone_path=None, incremental=True):
+          backbone_path=None, incremental=True, chinese_only=True):
     """Build tree.js.
 
     incremental=True loads the existing tree.js and only processes species that
@@ -269,6 +275,7 @@ def build(species_path, images_dir, out_js, img_prefix="assets/images/", delay=1
     entries = []
     added = 0
     kept = 0
+    skipped = 0
     genus_done = {}
 
     # Incremental builds keep the old tree, which may have been created before
@@ -289,6 +296,9 @@ def build(species_path, images_dir, out_js, img_prefix="assets/images/", delay=1
     for item in species:
         sid = item["id"]
         sci = item["sci"]
+        if chinese_only and not has_chinese_name(item):
+            skipped += 1
+            continue
         old = old_entries.get(sid) or old_entries.get("sci:" + sci.lower())
         if old and (not old.get("genus") or str(old["genus"]) in tree):
             if not old.get("imgs"):
@@ -351,7 +361,7 @@ def build(species_path, images_dir, out_js, img_prefix="assets/images/", delay=1
         json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write(";\n")
 
-    log(f"tree -> {out_js}: {len(tree)} nodes, {len(entries)} species (+{added} new, {kept} kept)")
+    log(f"tree -> {out_js}: {len(tree)} nodes, {len(entries)} species (+{added} new, {kept} kept, {skipped} skipped without Chinese name)")
     return data
 
 
@@ -364,11 +374,13 @@ def main():
     ap.add_argument("--backbone", default="", help="taxonomy.json (default: data/taxonomy.json)")
     ap.add_argument("--delay", type=float, default=1.2)
     ap.add_argument("--full", action="store_true", help="rebuild from the backbone instead of updating the existing tree")
+    ap.add_argument("--allow-latin", action="store_true", help="keep species without a Chinese name")
     args = ap.parse_args()
 
     backbone = _abs(args.backbone) if args.backbone else None
     data = build(_abs(args.species), _abs(args.images), _abs(args.out),
-                 args.img_prefix, args.delay, backbone, incremental=not args.full)
+                 args.img_prefix, args.delay, backbone, incremental=not args.full,
+                 chinese_only=not args.allow_latin)
     if not data["species"]:
         log("!! no species were built")
         return 1

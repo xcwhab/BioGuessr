@@ -293,3 +293,8 @@ python tools/sync_tree_images.py
 - `data/taxonomy_cache.json` 约 3.7MB，只是 backbone 的断点缓存；不打算重建 backbone 时可以删
 - 大批量下载前建议先 `--dry-run` 看选题
 - 改动数据前可先备份 `data/` 和 `assets/`
+
+## 题库与保护物种
+
+- 游戏题库默认只保留有中文名的物种；	ools/build_tree.py 默认跳过无中文名条目，可用 --allow-latin 关闭过滤。
+- 图鉴二级保护动物/植物各 40 种，全部已进入匹配题库。

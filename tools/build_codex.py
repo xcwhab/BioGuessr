@@ -26,7 +26,7 @@ CATEGORIES = [
     ("plant1", "国家一级保护植物"),
     ("plant2", "国家二级保护植物"),
 ]
-SLOTS = 20
+SLOTS = 40
 IMG_URL_PREFIX = "assets/codex/"
 
 

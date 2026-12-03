@@ -1303,8 +1303,8 @@
         if (codexCat >= CODEX_CATS.length) codexCat = 0;
         var cat = CODEX_CATS[codexCat];
         var tier = codexTier(cat);
-        var slots = (cat.slots || []).slice(0, 20);
-        while (slots.length < 20) slots.push(null);
+        var slots = (cat.slots || []).slice(0, 40);
+        while (slots.length < 40) slots.push(null);
 
         var total = Object.keys(CARD_MAP).length;
         var unlocked = Object.keys(CARD_MAP).filter(function (k) {
