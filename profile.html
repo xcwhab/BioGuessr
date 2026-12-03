@@ -787,10 +787,20 @@
     box-shadow: 0 0 0 1.5px #3a7d5c, 0 0 12px rgba(58,125,92,.3);
   }
   .codex-card.tier3 {
-    border-color: #c9d0d6;
+    border-color: transparent;
     background: #20262a;
     box-shadow: 0 0 0 1px rgba(235,241,246,.65), 0 0 16px rgba(205,216,226,.5);
     overflow: visible;
+    isolation: isolate;
+  }
+  .codex-card.tier3::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    z-index: -1;
+    background: #e8eef3;
+    clip-path: polygon(2% 1%, 11% 2%, 22% 0%, 34% 2%, 46% 0%, 58% 1%, 70% 0%, 82% 2%, 94% 0%, 99% 2%, 100% 12%, 98% 24%, 100% 37%, 98% 50%, 100% 63%, 98% 76%, 100% 88%, 98% 98%, 87% 99%, 75% 97%, 63% 100%, 51% 98%, 39% 100%, 27% 98%, 15% 100%, 2% 99%, 1% 87%, 3% 75%, 0% 62%, 2% 49%, 0% 36%, 2% 23%, 0% 10%);
+    filter: drop-shadow(0 0 4px rgba(225,235,244,.65));
   }
   .codex-card.tier3 img { border-radius: 8px 8px 0 0; }
   .codex-card.tier3 .codex-name { border-radius: 0 0 8px 8px; color: #eef4f7; background: #20262a; }
