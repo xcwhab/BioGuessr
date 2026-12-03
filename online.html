@@ -679,8 +679,10 @@
 
       function protectedWeight(sp) {
         try {
-          return (window.BioProtected && typeof window.BioProtected.get === 'function' &&
-            window.BioProtected.get(sp.sci)) ? 8 : 1;
+          var card = window.BioProtected && typeof window.BioProtected.get === 'function'
+            ? window.BioProtected.get(sp.sci) : null;
+          if (!card) return 1;
+          return card.tier === 1 ? 2 : 1;
         } catch (e) { return 1; }
       }
 
