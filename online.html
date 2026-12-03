@@ -54,6 +54,23 @@
     pointer-events: none;
   }
   .hp-card.opp .hp-fill { background: #5b6fb0; }
+  .mult-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .mult-badge {
+    display: inline-block; padding: 1px 5px; border: 1.5px solid #c9c4b7;
+    border-radius: 5px; font-size: 9px; font-weight: 900; line-height: 1.35;
+    white-space: nowrap; color: var(--muted); background: #f2efe6;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .mult-badge.heat1 { color: #2f5d3a; border-color: #9fba9f; background: #eaf2e6; }
+  .mult-badge.heat2 { color: #8a5a00; border-color: #d9b45e; background: #fbefd0; }
+  .mult-badge.heat3 { color: #9b3b1f; border-color: #d9875e; background: #f9dccb; box-shadow: 0 0 7px rgba(217,135,94,.45); }
+  .mult-badge.heat4 { color: #fff; border-color: #c44735; background: #c44735; box-shadow: 0 0 11px rgba(196,71,53,.7); }
+  .mult-badge.heat5 { color: #fff; border-color: #8c221d; background: #8c221d; box-shadow: 0 0 16px rgba(140,34,29,.85); }
+  .settle-hp { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .settle-hp-row { display: grid; grid-template-columns: 64px 1fr 54px; gap: 10px; align-items: center; font-size: 12px; font-weight: 800; }
+  .settle-track { height: 18px; border: 2px solid var(--line); border-radius: 999px; background: #e9e5d9; overflow: hidden; }
+  .settle-track > div { height: 100%; width: 100%; background: #4b8b57; }
+  .settle-hp-row strong { text-align: right; font-variant-numeric: tabular-nums; }
   .vs { font-size: 12px; font-weight: 800; color: var(--muted); }
 
   .board { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -133,6 +150,9 @@
     .options { max-height: 34vh; }
   }
 </style>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
 </head>
 <body>
   <div class="app">
@@ -158,11 +178,19 @@
         <div class="hp-card me">
           <div class="name"><span id="meName">我</span></div>
           <div class="hp-track"><div class="hp-fill" id="meFill"></div><span class="hp-val" id="meHp">1500</span></div>
+          <div class="mult-row">
+            <span class="mult-badge" id="meDmgMult">伤害 +1.0x</span>
+            <span class="mult-badge" id="meCardMult" hidden>卡牌 +0.0x</span>
+          </div>
         </div>
         <div class="vs">VS</div>
         <div class="hp-card opp">
           <div class="name"><span id="oppName">对手</span></div>
           <div class="hp-track"><div class="hp-fill" id="oppFill"></div><span class="hp-val" id="oppHp">1500</span></div>
+          <div class="mult-row">
+            <span class="mult-badge" id="oppDmgMult">伤害 +1.0x</span>
+            <span class="mult-badge" id="oppCardMult" hidden>卡牌 +0.0x</span>
+          </div>
         </div>
       </div>
 
@@ -214,6 +242,22 @@
     </div>
   </div>
 
+  <div class="overlay" id="settle">
+    <div class="sheet">
+      <h2 id="settleTitle">对局结算</h2>
+      <div class="settle-hp">
+        <div class="settle-hp-row"><span>我</span><div class="settle-track"><div id="settleMeFill"></div></div><strong id="settleMeHp">0</strong></div>
+        <div class="settle-hp-row"><span>对手</span><div class="settle-track"><div id="settleOppFill"></div></div><strong id="settleOppHp">0</strong></div>
+      </div>
+      <p class="paths" id="settleCoinLine"></p>
+      <p class="paths" id="settleEloLine"></p>
+      <div class="actions">
+        <button class="btn" id="settleLobby">返回大厅</button>
+        <button class="btn ghost" id="settleReplay">查看复盘</button>
+      </div>
+    </div>
+  </div>
+
   <script src="data/tree.js"></script>
   <script src="data/tree_ext.js"></script>
   <script src="data/collection.js"></script>
@@ -254,9 +298,13 @@
         meName: document.getElementById('meName'),
         meHp: document.getElementById('meHp'),
         meFill: document.getElementById('meFill'),
+        meDmgMult: document.getElementById('meDmgMult'),
+        meCardMult: document.getElementById('meCardMult'),
         oppName: document.getElementById('oppName'),
         oppHp: document.getElementById('oppHp'),
         oppFill: document.getElementById('oppFill'),
+        oppDmgMult: document.getElementById('oppDmgMult'),
+        oppCardMult: document.getElementById('oppCardMult'),
         selector: document.querySelector('.selector'),
         crumb: document.getElementById('crumb'),
         searchInput: document.getElementById('searchInput'),
@@ -282,7 +330,17 @@
         resTree: document.getElementById('resTree'),
         hpLine: document.getElementById('hpLine'),
         autoText: document.getElementById('autoText'),
-        nextBtn: document.getElementById('nextBtn')
+        nextBtn: document.getElementById('nextBtn'),
+        settle: document.getElementById('settle'),
+        settleTitle: document.getElementById('settleTitle'),
+        settleMeFill: document.getElementById('settleMeFill'),
+        settleOppFill: document.getElementById('settleOppFill'),
+        settleMeHp: document.getElementById('settleMeHp'),
+        settleOppHp: document.getElementById('settleOppHp'),
+        settleCoinLine: document.getElementById('settleCoinLine'),
+        settleEloLine: document.getElementById('settleEloLine'),
+        settleLobby: document.getElementById('settleLobby'),
+        settleReplay: document.getElementById('settleReplay')
       };
 
       var S = {
@@ -828,6 +886,22 @@
         return 'hsl(' + Math.round(ratio * 120) + ', 68%, 40%)';
       }
 
+      function heatFor(value) {
+        if (value >= 3.5) return 'heat5';
+        if (value >= 2.5) return 'heat4';
+        if (value >= 2) return 'heat3';
+        if (value >= 1.5) return 'heat2';
+        return 'heat1';
+      }
+
+      function setMultBadge(el, label, value, show) {
+        if (!el) return;
+        el.hidden = !show;
+        if (!show) return;
+        el.textContent = label + ' +' + value.toFixed(1) + 'x';
+        el.className = 'mult-badge ' + heatFor(value);
+      }
+
       function renderHp(data) {
         var me = S.role === 'p1' ? data.p1 : data.p2;
         var opp = S.role === 'p1' ? data.p2 : data.p1;
@@ -841,6 +915,14 @@
         els.oppFill.style.width = Math.max(0, Math.min(100, oppRatio * 100)) + '%';
         els.meFill.style.background = hpColor(meRatio);
         els.oppFill.style.background = hpColor(oppRatio);
+
+        var dmgMult = 1 + Math.max(0, (data.round || S.round || 1) - 3) * 0.5;
+        var meCard = Math.max(0, (Number(me.mult) || 1) - 1);
+        var oppCard = Math.max(0, (Number(opp.mult) || 1) - 1);
+        setMultBadge(els.meDmgMult, '伤害', dmgMult, true);
+        setMultBadge(els.oppDmgMult, '伤害', dmgMult, true);
+        setMultBadge(els.meCardMult, '卡牌', meCard, meCard > 0);
+        setMultBadge(els.oppCardMult, '卡牌', oppCard, oppCard > 0);
       }
 
       function clearSubmitCountdown() {
@@ -1039,19 +1121,25 @@
           S.reward = reward;
         }
 
-        els.resTitle.textContent = win;
-        els.resSci.textContent = '最终血量 ' + me.hp + ' : ' + opp.hp;
-        els.leftScore.textContent = me.total;
-        els.rightScore.textContent = opp.total;
-        els.myPath.innerHTML = '<b>我的总分：</b>' + me.total;
-        els.oppPath.innerHTML = '<b>对手总分：</b>' + opp.total;
-
-        var delta = typeof me.delta === 'number' ? me.delta : 0;
+        var delta = Number(me.delta) || 0;
         var sign = delta >= 0 ? '+' : '';
-        els.hpLine.textContent = '积分 ' + sign + delta + ' · 生态币 +' + (S.reward || (isWin ? 100 : 50));
-        els.nextBtn.hidden = false;
-        els.nextBtn.textContent = '返回大厅';
-        els.result.classList.add('open');
+        var baseRating = (S.profile && Number(S.profile.score)) || 1000;
+        var currentRating = Math.max(800, Math.min(2400, baseRating + delta));
+        var meHp = Math.max(0, Number(me.hp) || 0);
+        var oppHp = Math.max(0, Number(opp.hp) || 0);
+
+        els.settleTitle.textContent = win;
+        els.settleMeHp.textContent = meHp;
+        els.settleOppHp.textContent = oppHp;
+        els.settleMeFill.style.width = Math.max(0, Math.min(100, meHp / MAX_HP * 100)) + '%';
+        els.settleOppFill.style.width = Math.max(0, Math.min(100, oppHp / MAX_HP * 100)) + '%';
+        els.settleMeFill.style.background = hpColor(meHp / MAX_HP);
+        els.settleOppFill.style.background = hpColor(oppHp / MAX_HP);
+        els.settleCoinLine.textContent = '本局生态币 +' + (S.reward || 0) +
+          ' · 当前 ' + (window.BioCoins ? window.BioCoins.load() : 0);
+        els.settleEloLine.textContent = '本局积分 ' + sign + delta + ' · 当前 ' + currentRating;
+        els.result.classList.remove('open');
+        els.settle.classList.add('open');
         saveHistory(data);
 
         if (window.BioCloud && window.BioCloud.getProfile) {
@@ -1302,6 +1390,8 @@
 
       els.submitBtn.addEventListener('click', submitGuess);
       els.nextBtn.addEventListener('click', readyNext);
+      els.settleLobby.addEventListener('click', function () { location.reload(); });
+      els.settleReplay.addEventListener('click', function () { location.href = 'profile.html#history'; });
       els.matchBtn.addEventListener('click', startMatching);
       els.joinBtn.addEventListener('click', enterPendingMatch);
       els.cancelBtn.addEventListener('click', cancelMatching);

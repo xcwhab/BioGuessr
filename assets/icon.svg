@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#244d37"/>
+      <stop offset="1" stop-color="#152f23"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d48d"/>
+      <stop offset="1" stop-color="#6f9f57"/>
+    </linearGradient>
+    <linearGradient id="tri" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9dc4cc"/>
+      <stop offset="1" stop-color="#568696"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6df9d"/>
+      <stop offset="1" stop-color="#d2a844"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="28" y="28" width="456" height="456" rx="98" fill="none" stroke="#f5efdc" stroke-opacity=".22" stroke-width="2"/>
+
+  <!-- roots: the three symbols grow from the same base -->
+  <g fill="none" stroke="#d9c99b" stroke-linecap="round" stroke-opacity=".75">
+    <path d="M256 432 C208 456 164 466 116 470" stroke-width="7"/>
+    <path d="M256 432 C304 456 348 466 396 470" stroke-width="7"/>
+    <path d="M256 432 C248 464 238 482 224 496" stroke-width="4"/>
+    <path d="M256 432 C264 464 274 482 288 496" stroke-width="4"/>
+  </g>
+
+  <!-- left: leaf, fanned left -->
+  <g transform="rotate(-29 256 432)">
+    <path d="M256 432 C208 368 188 292 202 216 C212 160 240 116 282 86 C310 124 318 190 302 266 C291 330 276 390 256 432Z"
+          fill="url(#leaf)" stroke="#e8f1d8" stroke-width="3"/>
+    <path d="M258 418 C244 342 249 260 278 178" fill="none" stroke="#3e6236" stroke-width="5" stroke-linecap="round"/>
+    <path d="M256 356 C228 330 214 300 211 266" fill="none" stroke="#4e7444" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M265 298 C292 274 305 246 309 216" fill="none" stroke="#4e7444" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M272 246 C294 228 305 207 307 186" fill="none" stroke="#4e7444" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- right: trilobite, fanned right -->
+  <g transform="rotate(29 256 432)">
+    <path d="M256 432 C219 386 204 318 209 238 C213 186 232 150 256 132 C280 150 299 186 303 238 C308 318 293 386 256 432Z"
+          fill="url(#tri)" stroke="#e1ebe6" stroke-width="3"/>
+    <path d="M256 154 C240 204 236 282 246 378" fill="none" stroke="#2d5865" stroke-width="3" stroke-opacity=".8"/>
+    <path d="M219 208 C232 218 280 218 293 208" fill="none" stroke="#eaf3ef" stroke-width="3" stroke-linecap="round"/>
+    <path d="M211 260 C230 272 282 272 301 260" fill="none" stroke="#eaf3ef" stroke-width="3" stroke-linecap="round"/>
+    <path d="M211 312 C231 324 281 324 301 312" fill="none" stroke="#eaf3ef" stroke-width="3" stroke-linecap="round"/>
+    <path d="M217 362 C234 374 278 374 295 362" fill="none" stroke="#eaf3ef" stroke-width="3" stroke-linecap="round"/>
+    <g fill="none" stroke="#c9ded9" stroke-width="3" stroke-linecap="round">
+      <path d="M211 226 L190 210 M211 278 L184 270 M214 330 L188 334 M221 376 L200 392"/>
+      <path d="M301 226 L322 210 M301 278 L328 270 M298 330 L324 334 M291 376 L312 392"/>
+    </g>
+    <circle cx="240" cy="168" r="4.5" fill="#f2f7f1"/>
+    <circle cx="272" cy="168" r="4.5" fill="#f2f7f1"/>
+    <path d="M250 144 C244 126 234 116 222 108 M262 144 C268 126 278 116 290 108" fill="none" stroke="#c9ded9" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- center: location pin, upright on the shared root -->
+  <g>
+    <path d="M256 96 C201 96 160 138 160 191 C160 268 256 424 256 424 C256 424 352 268 352 191 C352 138 311 96 256 96Z"
+          fill="url(#pin)" stroke="#f8f1dd" stroke-width="4"/>
+    <circle cx="256" cy="190" r="33" fill="#1d422e" stroke="#f8f1dd" stroke-width="3"/>
+    <circle cx="256" cy="190" r="12" fill="#f5efdc"/>
+  </g>
+</svg>

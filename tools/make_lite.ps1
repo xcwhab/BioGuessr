@@ -26,6 +26,9 @@ foreach ($f in $dataFiles) {
 
 Copy-Item (Join-Path $Root "assets\css\protected.css") (Join-Path $Dest "assets\css\protected.css") -Force
 Copy-Item (Join-Path $Root "assets\codex\*") (Join-Path $Dest "assets\codex") -Force -ErrorAction SilentlyContinue
+Copy-Item (Join-Path  "assets\icon.svg") (Join-Path  "assets\icon.svg") -Force
+Copy-Item (Join-Path  "assets\icon-192.png") (Join-Path  "assets\icon-192.png") -Force
+Copy-Item (Join-Path  "assets\favicon.ico") (Join-Path  "assets\favicon.ico") -Force
 Copy-Item (Join-Path $Root "assets\images") (Join-Path $Dest "assets\images") -Recurse -Force
 Copy-Item (Join-Path $Root "local_grant.html") (Join-Path $Dest "local_grant.html") -Force
 
