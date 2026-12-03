@@ -3376,5 +3376,65 @@
     "name": "黄檗",
     "sci": "Phellodendron amurense",
     "genus": "156609"
+  },
+  {
+    "id": "raphus_cucullatus",
+    "name": "渡渡鸟",
+    "sci": "Raphus cucullatus",
+    "genus": "2712"
+  },
+  {
+    "id": "ectopistes_migratorius",
+    "name": "旅鸽",
+    "sci": "Ectopistes migratorius",
+    "genus": "3664"
+  },
+  {
+    "id": "pinguinus_impennis",
+    "name": "大海雀",
+    "sci": "Pinguinus impennis",
+    "genus": "4539"
+  },
+  {
+    "id": "thylacinus_cynocephalus",
+    "name": "袋狼",
+    "sci": "Thylacinus cynocephalus",
+    "genus": "40266"
+  },
+  {
+    "id": "conuropsis_carolinensis",
+    "name": "卡罗莱纳长尾鹦鹉",
+    "sci": "Conuropsis carolinensis",
+    "genus": "19203"
+  },
+  {
+    "id": "hydrodamalis_gigas",
+    "name": "斯特拉海牛",
+    "sci": "Hydrodamalis gigas",
+    "genus": "46308"
+  },
+  {
+    "id": "chelonoidis_abingdonii",
+    "name": "平塔岛象龟",
+    "sci": "Chelonoidis abingdonii",
+    "genus": "57388"
+  },
+  {
+    "id": "capra_pyrenaica",
+    "name": "比利牛斯山羊",
+    "sci": "Capra pyrenaica",
+    "genus": "42348"
+  },
+  {
+    "id": "diceros_bicornis_longipes",
+    "name": "西部黑犀",
+    "sci": "Diceros bicornis longipes",
+    "genus": "43349"
+  },
+  {
+    "id": "incilius_periglenes",
+    "name": "金蟾蜍",
+    "sci": "Incilius periglenes",
+    "genus": "64787"
   }
 ]

@@ -87967,6 +87967,48 @@ window.BIOGUESSR_DATA = {
       "rank": "属",
       "parent": "61874",
       "obs": 197
+    },
+    "2712": {
+      "name": "Raphus",
+      "rank": "属",
+      "parent": "2715",
+      "obs": 21
+    },
+    "3664": {
+      "name": "旅鸽属",
+      "rank": "属",
+      "parent": "2715",
+      "obs": 92
+    },
+    "4539": {
+      "name": "Pinguinus",
+      "rank": "属",
+      "parent": "71295",
+      "obs": 26
+    },
+    "40265": {
+      "name": "袋狼科",
+      "rank": "科",
+      "parent": "40152",
+      "obs": 51
+    },
+    "40266": {
+      "name": "袋狼属",
+      "rank": "属",
+      "parent": "40265",
+      "obs": 48
+    },
+    "19203": {
+      "name": "Conuropsis",
+      "rank": "属",
+      "parent": "18875",
+      "obs": 23
+    },
+    "46308": {
+      "name": "无齿海牛属",
+      "rank": "属",
+      "parent": "46307",
+      "obs": 15
     }
   },
   "species": [
@@ -94615,6 +94657,116 @@ window.BIOGUESSR_DATA = {
       "credit": "Taro Ietaka",
       "imgs": [
         "assets/images/phellodendron_amurense__pool1.jpg"
+      ]
+    },
+    {
+      "id": "raphus_cucullatus",
+      "name": "渡渡鸟",
+      "sci": "Raphus cucullatus",
+      "genus": "2712",
+      "img": "assets/images/ex_raphus_cucullatus__pool1.jpg",
+      "credit": "Jebulon · CC0",
+      "imgs": [
+        "assets/images/ex_raphus_cucullatus__pool1.jpg"
+      ]
+    },
+    {
+      "id": "ectopistes_migratorius",
+      "name": "旅鸽",
+      "sci": "Ectopistes migratorius",
+      "genus": "3664",
+      "img": "assets/images/ex_ectopistes_migratorius__pool1.jpg",
+      "credit": "no rights reserved",
+      "imgs": [
+        "assets/images/ex_ectopistes_migratorius__pool1.jpg"
+      ]
+    },
+    {
+      "id": "pinguinus_impennis",
+      "name": "大海雀",
+      "sci": "Pinguinus impennis",
+      "genus": "4539",
+      "img": "assets/images/ex_pinguinus_impennis__pool1.jpg",
+      "credit": "no rights reserved",
+      "imgs": [
+        "assets/images/ex_pinguinus_impennis__pool1.jpg"
+      ]
+    },
+    {
+      "id": "thylacinus_cynocephalus",
+      "name": "袋狼",
+      "sci": "Thylacinus cynocephalus",
+      "genus": "40266",
+      "img": "assets/images/ex_thylacinus_cynocephalus__pool1.jpg",
+      "credit": "no rights reserved",
+      "imgs": [
+        "assets/images/ex_thylacinus_cynocephalus__pool1.jpg"
+      ]
+    },
+    {
+      "id": "conuropsis_carolinensis",
+      "name": "卡罗莱纳长尾鹦鹉",
+      "sci": "Conuropsis carolinensis",
+      "genus": "19203",
+      "img": "assets/images/ex_conuropsis_carolinensis__pool1.jpg",
+      "credit": "no rights reserved",
+      "imgs": [
+        "assets/images/ex_conuropsis_carolinensis__pool1.jpg"
+      ]
+    },
+    {
+      "id": "hydrodamalis_gigas",
+      "name": "斯特拉海牛",
+      "sci": "Hydrodamalis gigas",
+      "genus": "46308",
+      "img": "assets/images/ex_hydrodamalis_gigas__pool1.jpg",
+      "credit": "Duarte Frade",
+      "imgs": [
+        "assets/images/ex_hydrodamalis_gigas__pool1.jpg"
+      ]
+    },
+    {
+      "id": "chelonoidis_abingdonii",
+      "name": "平塔岛象龟",
+      "sci": "Chelonoidis abingdonii",
+      "genus": "57388",
+      "img": "assets/images/ex_chelonoidis_abingdonii__pool1.jpg",
+      "credit": "Annika Lindqvist",
+      "imgs": [
+        "assets/images/ex_chelonoidis_abingdonii__pool1.jpg"
+      ]
+    },
+    {
+      "id": "capra_pyrenaica",
+      "name": "比利牛斯山羊",
+      "sci": "Capra pyrenaica",
+      "genus": "42348",
+      "img": "assets/images/ex_capra_pyrenaica__pool1.jpg",
+      "credit": "Jan Ebr &amp; Ivana Ebrová",
+      "imgs": [
+        "assets/images/ex_capra_pyrenaica__pool1.jpg"
+      ]
+    },
+    {
+      "id": "diceros_bicornis_longipes",
+      "name": "西部黑犀",
+      "sci": "Diceros bicornis longipes",
+      "genus": "43349",
+      "img": "assets/images/ex_diceros_bicornis_longipes__pool1.jpg",
+      "credit": "Senckenberg Museum, no known copyright restrictions (public domain)",
+      "imgs": [
+        "assets/images/ex_diceros_bicornis_longipes__pool1.jpg"
+      ]
+    },
+    {
+      "id": "incilius_periglenes",
+      "name": "金蟾蜍",
+      "sci": "Incilius periglenes",
+      "genus": "64787",
+      "img": "assets/images/ex_incilius_periglenes__pool1.jpg",
+      "credit": "Zac Peterson",
+      "imgs": [
+        "assets/images/ex_incilius_periglenes__pool1.jpg"
       ]
     }
   ]

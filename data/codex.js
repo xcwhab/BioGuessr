@@ -743,6 +743,72 @@ window.CODEX_DATA = {
           "credit": "no rights reserved"
         }
       ]
+    },
+    {
+      "key": "extinct",
+      "label": "IUCN-灭绝",
+      "slots": [
+        {
+          "name": "渡渡鸟",
+          "sci": "Raphus cucullatus",
+          "img": "assets/images/ex_raphus_cucullatus__pool1.jpg",
+          "credit": "Jebulon · CC0"
+        },
+        {
+          "name": "旅鸽",
+          "sci": "Ectopistes migratorius",
+          "img": "assets/images/ex_ectopistes_migratorius__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "大海雀",
+          "sci": "Pinguinus impennis",
+          "img": "assets/images/ex_pinguinus_impennis__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "袋狼",
+          "sci": "Thylacinus cynocephalus",
+          "img": "assets/images/ex_thylacinus_cynocephalus__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "卡罗莱纳长尾鹦鹉",
+          "sci": "Conuropsis carolinensis",
+          "img": "assets/images/ex_conuropsis_carolinensis__pool1.jpg",
+          "credit": "no rights reserved"
+        },
+        {
+          "name": "斯特拉海牛",
+          "sci": "Hydrodamalis gigas",
+          "img": "assets/images/ex_hydrodamalis_gigas__pool1.jpg",
+          "credit": "Duarte Frade"
+        },
+        {
+          "name": "平塔岛象龟",
+          "sci": "Chelonoidis abingdonii",
+          "img": "assets/images/ex_chelonoidis_abingdonii__pool1.jpg",
+          "credit": "Annika Lindqvist"
+        },
+        {
+          "name": "比利牛斯山羊",
+          "sci": "Capra pyrenaica",
+          "img": "assets/images/ex_capra_pyrenaica__pool1.jpg",
+          "credit": "Jan Ebr &amp; Ivana Ebrová"
+        },
+        {
+          "name": "西部黑犀",
+          "sci": "Diceros bicornis longipes",
+          "img": "assets/images/ex_diceros_bicornis_longipes__pool1.jpg",
+          "credit": "Senckenberg Museum, no known copyright restrictions (public domain)"
+        },
+        {
+          "name": "金蟾蜍",
+          "sci": "Incilius periglenes",
+          "img": "assets/images/ex_incilius_periglenes__pool1.jpg",
+          "credit": "Zac Peterson"
+        }
+      ]
     }
   ]
 };

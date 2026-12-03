@@ -10,7 +10,8 @@
     var cats = (data && data.categories) || [];
     cats.forEach(function (cat) {
       if (!cat || !cat.slots) return;
-      var tier = (cat.key === 'animal1' || cat.key === 'plant1') ? 1 : 2;
+      var tier = cat.key === 'extinct' ? 3 :
+        (cat.key === 'animal1' || cat.key === 'plant1') ? 1 : 2;
       cat.slots.forEach(function (slot) {
         if (!slot || !slot.sci) return;
         var key = String(slot.sci).trim().toLowerCase();

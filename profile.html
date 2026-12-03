@@ -786,6 +786,29 @@
     border-color: #3a7d5c;
     box-shadow: 0 0 0 1.5px #3a7d5c, 0 0 12px rgba(58,125,92,.3);
   }
+  .codex-card.tier3 {
+    border-color: #c9d0d6;
+    background: #20262a;
+    box-shadow: 0 0 0 1px rgba(235,241,246,.65), 0 0 16px rgba(205,216,226,.5);
+  }
+  .codex-card.tier3::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: .7;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.95) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle, rgba(198,213,226,.75) 0 1px, transparent 1.6px),
+      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px);
+    background-size: 23px 29px, 37px 31px, 53px 47px;
+    animation: extinctParticles 7s linear infinite;
+  }
+  @keyframes extinctParticles {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to { background-position: 46px -58px, -40px 42px, 30px 54px; }
+  }
   .codex-card.locked img { filter: grayscale(1); opacity: .45; }
   .codex-card img {
     flex: 1;
@@ -1272,6 +1295,7 @@
       }
 
       function codexTier(cat) {
+        if (cat.key === 'extinct') return 3;
         return cat.key === 'animal1' || cat.key === 'plant1' ? 1 : 2;
       }
 
@@ -1306,8 +1330,9 @@
         if (codexCat >= CODEX_CATS.length) codexCat = 0;
         var cat = CODEX_CATS[codexCat];
         var tier = codexTier(cat);
-        var slots = (cat.slots || []).slice(0, 40);
-        while (slots.length < 40) slots.push(null);
+        var count = cat.key === 'extinct' ? 10 : 40;
+        var slots = (cat.slots || []).slice(0, count);
+        while (slots.length < count) slots.push(null);
 
         var total = Object.keys(CARD_MAP).length;
         var unlocked = Object.keys(CARD_MAP).filter(function (k) {

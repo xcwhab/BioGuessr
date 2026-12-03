@@ -18462,6 +18462,146 @@
           "size": "large"
         }
       ]
+    },
+    "raphus_cucullatus": {
+      "name": "渡渡鸟",
+      "sci": "Raphus cucullatus",
+      "images": [
+        {
+          "file": "ex_raphus_cucullatus__pool1.jpg",
+          "license": "cc0",
+          "attribution": "Jebulon · CC0",
+          "url": "",
+          "source": "Wikimedia Commons",
+          "size": "large"
+        }
+      ]
+    },
+    "ectopistes_migratorius": {
+      "name": "旅鸽",
+      "sci": "Ectopistes migratorius",
+      "images": [
+        {
+          "file": "ex_ectopistes_migratorius__pool1.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "pinguinus_impennis": {
+      "name": "大海雀",
+      "sci": "Pinguinus impennis",
+      "images": [
+        {
+          "file": "ex_pinguinus_impennis__pool1.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "thylacinus_cynocephalus": {
+      "name": "袋狼",
+      "sci": "Thylacinus cynocephalus",
+      "images": [
+        {
+          "file": "ex_thylacinus_cynocephalus__pool1.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "conuropsis_carolinensis": {
+      "name": "卡罗莱纳长尾鹦鹉",
+      "sci": "Conuropsis carolinensis",
+      "images": [
+        {
+          "file": "ex_conuropsis_carolinensis__pool1.jpg",
+          "license": "cc0",
+          "attribution": "no rights reserved",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "hydrodamalis_gigas": {
+      "name": "斯特拉海牛",
+      "sci": "Hydrodamalis gigas",
+      "images": [
+        {
+          "file": "ex_hydrodamalis_gigas__pool1.jpg",
+          "license": "cc-by",
+          "attribution": "Duarte Frade",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "chelonoidis_abingdonii": {
+      "name": "平塔岛象龟",
+      "sci": "Chelonoidis abingdonii",
+      "images": [
+        {
+          "file": "ex_chelonoidis_abingdonii__pool1.jpg",
+          "license": "cc-by",
+          "attribution": "Annika Lindqvist",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "capra_pyrenaica": {
+      "name": "比利牛斯山羊",
+      "sci": "Capra pyrenaica",
+      "images": [
+        {
+          "file": "ex_capra_pyrenaica__pool1.jpg",
+          "license": "cc-by",
+          "attribution": "Jan Ebr &amp; Ivana Ebrová",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "diceros_bicornis_longipes": {
+      "name": "西部黑犀",
+      "sci": "Diceros bicornis longipes",
+      "images": [
+        {
+          "file": "ex_diceros_bicornis_longipes__pool1.jpg",
+          "license": "pd",
+          "attribution": "Senckenberg Museum, no known copyright restrictions (public domain)",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
+    },
+    "incilius_periglenes": {
+      "name": "金蟾蜍",
+      "sci": "Incilius periglenes",
+      "images": [
+        {
+          "file": "ex_incilius_periglenes__pool1.jpg",
+          "license": "cc-by",
+          "attribution": "Zac Peterson",
+          "url": "",
+          "source": "iNaturalist",
+          "size": "large"
+        }
+      ]
     }
   }
 }

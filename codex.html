@@ -110,6 +110,38 @@
     border-color: #3a7d5c;
     box-shadow: 0 0 0 2px #3a7d5c, 0 0 22px rgba(58, 125, 92, .65), 0 0 44px rgba(58, 125, 92, .3);
   }
+  .card.tier3 {
+    border-color: #c9d0d6;
+    box-shadow: 0 0 0 1px rgba(235, 241, 246, .65), 0 0 22px rgba(205, 216, 226, .55), 0 0 48px rgba(205, 216, 226, .25);
+    background: #20262a;
+  }
+  .card.tier3::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: .7;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.95) 0 1.2px, transparent 1.8px),
+      radial-gradient(circle, rgba(198,213,226,.75) 0 1px, transparent 1.6px),
+      radial-gradient(circle, rgba(255,255,255,.45) 0 1.6px, transparent 2.2px);
+    background-size: 23px 29px, 37px 31px, 53px 47px;
+    animation: extinctParticles 7s linear infinite;
+  }
+  .card.tier3::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(241, 246, 250, .28);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes extinctParticles {
+    from { background-position: 0 0, 0 0, 0 0; }
+    to { background-position: 46px -58px, -40px 42px, 30px 54px; }
+  }
   .card.locked img,
   .card.locked .noimg { filter: grayscale(1); opacity: .5; }
 
@@ -166,6 +198,7 @@
   }
   .card.empty.tier1 { border-color: #3f6fb5; box-shadow: 0 0 18px rgba(63,111,181,.35); }
   .card.empty.tier2 { border-color: #3a7d5c; box-shadow: 0 0 16px rgba(58,125,92,.3); }
+  .card.empty.tier3 { border-color: #c9d0d6; box-shadow: 0 0 16px rgba(205,216,226,.35); }
 
   @media (max-width: 700px) {
     .app { padding: 16px 14px 28px; }
@@ -201,7 +234,8 @@
         { key: 'animal1', label: '国家一级保护动物', slots: [] },
         { key: 'animal2', label: '国家二级保护动物', slots: [] },
         { key: 'plant1', label: '国家一级保护植物', slots: [] },
-        { key: 'plant2', label: '国家二级保护植物', slots: [] }
+        { key: 'plant2', label: '国家二级保护植物', slots: [] },
+        { key: 'extinct', label: 'IUCN-灭绝', slots: [] }
       ];
       var CATEGORIES = (window.CODEX_DATA && window.CODEX_DATA.categories) || FALLBACK;
       var SLOTS = 40;
@@ -212,12 +246,14 @@
       var gridEl = document.getElementById('grid');
 
       function slotsOf(cat) {
-        var arr = (cat.slots || []).slice(0, SLOTS);
-        while (arr.length < SLOTS) arr.push(null);
+        var max = cat.key === 'extinct' ? 10 : SLOTS;
+        var arr = (cat.slots || []).slice(0, max);
+        while (arr.length < max) arr.push(null);
         return arr;
       }
 
       function tierOf(cat) {
+        if (cat.key === 'extinct') return 3;
         return cat.key === 'animal1' || cat.key === 'plant1' ? 1 : 2;
       }
 
