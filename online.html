@@ -740,7 +740,7 @@
           var card = window.BioProtected && typeof window.BioProtected.get === 'function'
             ? window.BioProtected.get(sp.sci) : null;
           if (!card) return 1;
-          return card.tier === 1 ? 2 : 1;
+          return (card.tier === 1 || card.tier === 3) ? 2 : 1;
         } catch (e) { return 1; }
       }
 
