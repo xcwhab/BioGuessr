@@ -72,7 +72,7 @@ def main():
     # text
     d = ImageDraw.Draw(img)
     d.text((W // 2, 70), "IUCN-灭绝 · 整卡获得", font=font(42, True), fill=(43, 50, 55), anchor="mm")
-    d.text((W // 2, 122), "全屏灰白渐变 · 大型方块粒子 · 持续 8 秒", font=font(21), fill=(83, 92, 99), anchor="mm")
+    d.text((W // 2, 122), "全屏黑白滤镜 · 大型方块粒子 · 持续 8 秒", font=font(21), fill=(83, 92, 99), anchor="mm")
     d.text((W // 2, 775), "抽卡效果预览", font=font(18), fill=(113, 123, 130), anchor="mm")
 
     # large square particles around the edges
@@ -97,7 +97,8 @@ def main():
     for x, y, s, a in seeds:
         d.rectangle([x, y, x + s, y + s], fill=(251, 254, 255, min(235, a * 3)))
 
-    img.convert("RGB").save(OUT, quality=90)
+    img = ImageOps.grayscale(img).convert("RGB")
+    img.save(OUT, quality=90)
     print(OUT)
 
 
