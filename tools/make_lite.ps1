@@ -30,7 +30,8 @@ $dataFiles = @(
   "codex.js",
   "gacha_rates.js",
   "name_sort.js",
-  "protected.js"
+  "protected.js",
+  "extinct_effect.js"
 )
 
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
@@ -47,6 +48,7 @@ foreach ($f in $dataFiles) {
 
 # Shared assets: protection styles, codex fallback images, favicon and all species photos.
 Copy-Item (Join-Path $Root "assets\css\protected.css") (Join-Path $Dest "assets\css\protected.css") -Force
+Copy-Item (Join-Path $Root "assets\css\extinct-encounter.css") (Join-Path $Dest "assets\css\extinct-encounter.css") -Force
 Copy-Item (Join-Path $Root "assets\codex\*") (Join-Path $Dest "assets\codex") -Force -ErrorAction SilentlyContinue
 Copy-Item (Join-Path $Root "assets\icon.svg") (Join-Path $Dest "assets\icon.svg") -Force
 Copy-Item (Join-Path $Root "assets\icon-192.png") (Join-Path $Dest "assets\icon-192.png") -Force

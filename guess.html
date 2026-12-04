@@ -439,6 +439,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/css/extinct-encounter.css">
 </head>
 <body>
   <div class="game">
@@ -527,6 +528,7 @@
   <script src="data/name_sort.js"></script>
   <script src="data/codex.js"></script>
   <script src="data/protected.js"></script>
+  <script src="data/extinct_effect.js"></script>
   <script>
     (function () {
       'use strict';
@@ -831,6 +833,10 @@
 
       /* ---------------- 渲染：图片 ---------------- */
       function renderStage(sp) {
+        if (window.BioExtinctEffect && window.BioProtected && window.BioProtected.get) {
+          var card = window.BioProtected.get(sp.sci);
+          if (card && card.tier === 3) window.BioExtinctEffect.play(sp.id || sp.sci);
+        }
         var src = state.roundImage || sp.img;
         if (window.BioProtected) window.BioProtected.applyStage(els.stage, sp.sci);
         var html = '<img alt="待识别物种" src="' + src + '">' +

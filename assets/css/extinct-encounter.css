@@ -1,0 +1,40 @@
+.extinct-encounter {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(12, 16, 18, 0) 20%, rgba(12, 16, 18, .28) 58%, rgba(5, 8, 9, .72) 100%);
+  -webkit-backdrop-filter: grayscale(1);
+  backdrop-filter: grayscale(1);
+}
+.extinct-encounter.on { animation: extinctEncounterVeil 4s ease forwards; }
+@keyframes extinctEncounterVeil {
+  0% { opacity: 0; }
+  9% { opacity: 1; }
+  80% { opacity: .9; }
+  100% { opacity: 0; }
+}
+.extinct-encounter i {
+  display: block;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  z-index: 2;
+  background: #f8fbfd;
+  box-shadow: 0 0 0 1px rgba(25, 31, 36, .4), 0 0 12px rgba(245, 250, 253, .95);
+  opacity: 0;
+  animation: extinctEncounterParticle var(--d) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+@keyframes extinctEncounterParticle {
+  0% { transform: translate(0, 0) scale(.5); opacity: 0; }
+  12% { opacity: 1; }
+  74% { opacity: .7; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.15); opacity: 0; }
+}
