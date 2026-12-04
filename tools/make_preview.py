@@ -97,6 +97,11 @@ def main():
     for x, y, s, a in seeds:
         d.rectangle([x, y, x + s, y + s], fill=(251, 254, 255, min(235, a * 3)))
 
+    vignette = Image.radial_gradient("L").resize((W, H))
+    dark = Image.new("RGBA", (W, H), (7, 9, 11, 255))
+    dark.putalpha(vignette.point(lambda v: int(v * 0.78)))
+    img = Image.alpha_composite(img.convert("RGBA"), dark).convert("RGB")
+
     img = ImageOps.grayscale(img).convert("RGB")
     img.save(OUT, quality=90)
     print(OUT)
