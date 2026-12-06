@@ -200,6 +200,27 @@
 
   .menu-card.wide { grid-column: 1 / -1; min-height: 120px; }
 
+  /* 派对卡上的待接受邀请数 */
+  .card-badge {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #a8455e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    display: none;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(20,20,15,.25);
+  }
+  .card-badge.show { display: grid; }
+  .menu-card:hover .card-badge { background: #d4667f; }
+
   /* ---------- 提示条 ---------- */
   .toast {
     position: fixed;
@@ -323,6 +344,19 @@
         <span class="card-title">在线匹配</span>
       </button>
 
+      <button class="menu-card" data-action="party">
+        <span class="card-badge" id="partyBadge"></span>
+        <span class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="8.6" r="3.2"/>
+            <path d="M2.9 20c0-3.1 2.7-5.2 6.1-5.2s6.1 2.1 6.1 5.2"/>
+            <path d="M17.7 4.6l.85 1.75 1.95.28-1.4 1.38.33 1.94-1.73-.91-1.73.91.33-1.94-1.4-1.38 1.95-.28z"/>
+            <path d="M18.8 14.4c1.9.5 3.2 2.1 3.2 4.3"/>
+          </svg>
+        </span>
+        <span class="card-title">派对</span>
+      </button>
+
       <button class="menu-card" data-action="single">
         <span class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -344,7 +378,7 @@
         <span class="card-title">抽卡</span>
       </button>
 
-      <button class="menu-card" data-action="duo">
+      <button class="menu-card wide" data-action="duo">
         <span class="card-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="8" r="3.2"/>
@@ -465,10 +499,14 @@
       });
 
       var diffModal = document.getElementById('diffModal');
+      var diffTitleEl = diffModal.querySelector('h2');
       var pendingAction = null;
 
       function openDiff(action) {
         pendingAction = action;
+        if (diffTitleEl) {
+          diffTitleEl.textContent = action === 'party' ? '派对对战 · 选择难度' : '选择难度';
+        }
         diffModal.hidden = false;
       }
 
@@ -485,6 +523,7 @@
           if (action === 'single') location.href = 'guess.html?mode=single&diff=' + diff;
           else if (action === 'duo') location.href = 'duo.html?diff=' + diff;
           else if (action === 'online') location.href = 'online.html?diff=' + diff;
+          else if (action === 'party') location.href = 'party.html?diff=' + diff;
         });
       });
 
@@ -530,6 +569,39 @@
         window.BioCloud.onChange(function () { refreshCheckin(); });
       }
       refreshCheckin();
+
+      /* ---------- 派对邀请提醒 ---------- */
+      var partyBadge = document.getElementById('partyBadge');
+      var partyPollTimer = null;
+
+      function refreshPartyBadge() {
+        if (!partyBadge) return;
+        var canPoll = window.BioCloud && window.BioCloud.enabled &&
+          typeof window.BioCloud.rpc === 'function' && window.BioCloud.hasSession();
+        if (!canPoll) {
+          partyBadge.classList.remove('show');
+          partyBadge.textContent = '';
+          return;
+        }
+        window.BioCloud.rpc('party_incoming', {}).then(function (list) {
+          var n = Array.isArray(list) ? list.length : 0;
+          partyBadge.textContent = n > 9 ? '9+' : String(n);
+          partyBadge.classList.toggle('show', n > 0);
+          partyBadge.title = n > 0 ? '有 ' + n + ' 个派对邀请' : '';
+        }).catch(function () {
+          // supabase/party.sql 尚未执行时静默忽略
+          partyBadge.classList.remove('show');
+        });
+      }
+
+      function startPartyPoll() {
+        if (partyPollTimer) return;
+        partyPollTimer = setInterval(refreshPartyBadge, 20000);
+        window.addEventListener('focus', refreshPartyBadge);
+      }
+
+      refreshPartyBadge();
+      startPartyPoll();
 
       /* ---------- 初始化 ---------- */
       user = loadUser();

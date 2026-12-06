@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BioGuessr · 派对</title>
+<style>
+  :root {
+    --bg: #f4f2ec; --paper: #fff; --ink: #16160f; --muted: #6f6d63;
+    --line: #16160f; --accent: #3a7d5c; --soft: #e2ded2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC",
+                 system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { max-width: 1040px; margin: 0 auto; padding: 20px 24px 40px; min-height: 100vh; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .back {
+    border: 2.5px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+  }
+  .back:hover { background: var(--ink); color: #f4f2ec; }
+  .round { font-size: 16px; font-weight: 800; letter-spacing: 1px; }
+
+  .card {
+    background: var(--paper); border: 2.5px solid var(--line);
+    border-radius: 16px; padding: 22px 24px;
+  }
+  .card h1 { margin: 0 0 6px; font-size: 22px; }
+  .card h2 { margin: 0 0 6px; font-size: 18px; }
+  .hint { margin: 0 0 12px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+  .hint a { color: var(--accent); font-weight: 800; }
+
+  .btn {
+    border: 2.5px solid var(--line); background: var(--ink); color: #f4f2ec;
+    border-radius: 10px; padding: 10px 16px; font-family: inherit;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn.ghost { background: var(--paper); color: var(--ink); }
+  .btn.small { padding: 5px 10px; font-size: 12px; border-width: 2px; border-radius: 8px; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 20px; align-items: start; }
+  .gate { width: min(520px, 100%); margin: 8vh auto 0; text-align: center; }
+  .gate h1 { font-size: 24px; }
+  .gate .btn { margin-top: 6px; text-decoration: none; display: inline-block; }
+
+  .seg-row { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; flex-wrap: wrap; }
+  .seg-row .lbl { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: var(--muted); }
+  .seg {
+    border: 2px solid var(--line); background: var(--paper); color: var(--ink);
+    border-radius: 999px; padding: 5px 12px; font-family: inherit;
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .seg.active { background: var(--ink); color: #f4f2ec; }
+  .seg:disabled { opacity: .45; cursor: not-allowed; }
+
+  .friend-list { border-top: 1.5px solid var(--soft); margin-top: 4px; }
+  .friend-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 0; border-bottom: 1.5px solid var(--soft);
+  }
+  .friend-row .who strong { display: block; font-size: 14px; }
+  .friend-row .who span { font-size: 11px; color: var(--muted); }
+  .friend-row.friend-empty { border-bottom: 0; }
+
+  .uid-row { display: flex; gap: 8px; margin-top: 14px; }
+  .uid-row input {
+    flex: 1; min-width: 0; padding: 8px 10px; border: 2px solid var(--line);
+    border-radius: 8px; font-family: inherit; font-size: 13px; background: #fff; color: var(--ink);
+  }
+  .uid-row input::placeholder { color: #a9a698; }
+
+  .invite-card {
+    border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    margin-bottom: 10px; background: #fbfaf6;
+  }
+  .invite-card .line1 { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .invite-card .who strong { display: block; font-size: 14px; }
+  .invite-card .who span { font-size: 11px; color: var(--muted); }
+  .invite-card .acts { display: flex; gap: 6px; margin-top: 8px; }
+  .tag {
+    display: inline-block; padding: 1px 8px; border: 1.5px solid var(--soft);
+    border-radius: 999px; font-size: 10.5px; font-weight: 800; color: var(--muted); background: #f2efe6;
+  }
+  .empty { font-size: 12.5px; color: var(--muted); padding: 12px 0; }
+
+  .status { min-height: 20px; margin: 12px 0 0; font-size: 12.5px; color: var(--muted); }
+  .status.err { color: #a8455e; font-weight: 700; }
+
+  .overlay {
+    position: fixed; inset: 0; z-index: 90; background: rgba(12,12,9,.72);
+    display: none; place-items: center; padding: 18px;
+  }
+  .overlay.open { display: grid; }
+  .sheet {
+    width: min(420px, 100%); background: #fbfaf6; border: 2.5px solid var(--line);
+    border-radius: 16px; padding: 22px; text-align: center;
+  }
+  .sheet h2 { margin: 0 0 8px; font-size: 20px; }
+  .sheet p { margin: 0 0 14px; font-size: 13px; line-height: 1.8; color: var(--muted); }
+  .sheet .clock { font-size: 26px; font-weight: 800; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+  .sheet .actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .spin {
+    width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%;
+    border: 3px solid var(--soft); border-top-color: var(--ink);
+    animation: spin .9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 820px) {
+    .app { padding: 16px 16px 32px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="back" href="index.html">← 返回</a>
+      <div class="round">派对</div>
+    </header>
+
+    <section class="card gate" id="gate" hidden>
+      <h1>派对对战</h1>
+      <p class="hint" id="gateText">请先登录后再邀请好友。</p>
+      <a class="btn" href="profile.html">去登录</a>
+    </section>
+
+    <main class="grid" id="main" hidden>
+      <section class="card">
+        <h1>邀请好友</h1>
+        <p class="hint">选一位好友发出邀请，对方在「收到邀请」里接受后即开始对战，规则与在线匹配一致。</p>
+        <div class="seg-row" id="diffRow">
+          <span class="lbl">难度</span>
+          <button class="seg" type="button" data-diff="simple">简单版</button>
+          <button class="seg" type="button" data-diff="hard">困难版</button>
+        </div>
+        <div class="friend-list" id="friendList"><div class="empty">加载好友…</div></div>
+        <div class="uid-row">
+          <input id="uidInput" type="text" inputmode="numeric" placeholder="或输入好友 UID 邀请" autocomplete="off">
+          <button class="btn small" type="button" id="uidBtn">邀请</button>
+        </div>
+        <p class="status" id="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>收到邀请</h2>
+        <p class="hint">邀请 5 分钟内有效，刷新页面也不会丢。</p>
+        <div id="incoming"><div class="empty">暂无邀请</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="waitOverlay">
+    <div class="sheet">
+      <div class="spin" id="waitSpin"></div>
+      <h2 id="waitTitle">已发出邀请</h2>
+      <p id="waitText">等待好友接受…</p>
+      <div class="clock" id="waitClock">5:00</div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="waitCancel">取消邀请</button>
+        <button class="btn" type="button" id="waitEnter" hidden>进入对局</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/cloud_config.js"></script>
+  <script src="data/cloud.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(location.search || '');
+      var S = {
+        profile: null,
+        diff: params.get('diff') === 'simple' ? 'simple' : 'hard',
+        friends: [],
+        room: null,          /* { room_id, guest_name, diff } */
+        expiresAt: 0,
+        statePoll: null,
+        incomingPoll: null,
+        clockTimer: null,
+        going: false,
+        accepting: false,
+        incomingIds: ''
+      };
+
+      var els = {
+        gate: document.getElementById('gate'),
+        gateText: document.getElementById('gateText'),
+        main: document.getElementById('main'),
+        diffRow: document.getElementById('diffRow'),
+        friendList: document.getElementById('friendList'),
+        uidInput: document.getElementById('uidInput'),
+        uidBtn: document.getElementById('uidBtn'),
+        status: document.getElementById('status'),
+        incoming: document.getElementById('incoming'),
+        waitOverlay: document.getElementById('waitOverlay'),
+        waitSpin: document.getElementById('waitSpin'),
+        waitTitle: document.getElementById('waitTitle'),
+        waitText: document.getElementById('waitText'),
+        waitClock: document.getElementById('waitClock'),
+        waitCancel: document.getElementById('waitCancel'),
+        waitEnter: document.getElementById('waitEnter')
+      };
+
+      var originalTitle = document.title;
+      var titleTimer = null;
+
+      function esc(s) {
+        return String(s === null || s === undefined ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function diffLabel(d) { return d === 'simple' ? '简单版' : '困难版'; }
+
+      function say(msg, isError) {
+        els.status.textContent = msg || '';
+        els.status.classList.toggle('err', !!isError);
+      }
+
+      function toast(msg, isError) {
+        say(msg, isError);
+        if (!isError) {
+          setTimeout(function () {
+            if (els.status.textContent === msg) say('');
+          }, 2600);
+        }
+      }
+
+      function flashTitle() {
+        if (titleTimer) return;
+        var on = false;
+        titleTimer = setInterval(function () {
+          on = !on;
+          document.title = on ? '【派对邀请】BioGuessr' : originalTitle;
+        }, 900);
+      }
+
+      function stopFlash() {
+        if (titleTimer) { clearInterval(titleTimer); titleTimer = null; }
+        document.title = originalTitle;
+      }
+
+      window.addEventListener('focus', stopFlash);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) stopFlash();
+      });
+
+      /* ---------- 难度 ---------- */
+      function renderDiff() {
+        Array.prototype.forEach.call(els.diffRow.querySelectorAll('[data-diff]'), function (b) {
+          b.classList.toggle('active', b.getAttribute('data-diff') === S.diff);
+          b.disabled = !!S.room;
+        });
+      }
+
+      els.diffRow.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-diff]');
+        if (!b || S.room) return;
+        S.diff = b.getAttribute('data-diff');
+        renderDiff();
+      });
+
+      /* ---------- 好友列表 ---------- */
+      function renderFriends() {
+        if (!S.friends.length) {
+          els.friendList.innerHTML = '<div class="empty">还没有好友，先去『个人中心 → 好友』加一个。</div>';
+          return;
+        }
+        els.friendList.innerHTML = S.friends.map(function (f) {
+          return '<div class="friend-row">' +
+            '<div class="who"><strong>' + esc(f.name || '观察员') + '</strong>' +
+            '<span>UID ' + esc(f.uid) + '</span></div>' +
+            '<button class="btn small" type="button" data-invite="' + esc(f.uid) + '"' +
+            ' data-name="' + esc(f.name || '观察员') + '">邀请</button>' +
+            '</div>';
+        }).join('');
+      }
+
+      function loadFriends() {
+        window.BioCloud.rpc('friend_overview', {}).then(function (data) {
+          S.friends = (data && data.friends) || [];
+          renderFriends();
+        }).catch(function (err) {
+          els.friendList.innerHTML = '<div class="empty">好友列表加载失败：' +
+            esc(err.message || '未知错误') + '</div>';
+        });
+      }
+
+      els.friendList.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-invite]');
+        if (!b) return;
+        b.disabled = true;
+        invite(Number(b.getAttribute('data-invite')), b.getAttribute('data-name'));
+        setTimeout(function () { b.disabled = false; }, 1500);
+      });
+
+      els.uidBtn.addEventListener('click', function () {
+        var uid = parseInt(els.uidInput.value, 10);
+        if (!uid) { say('请输入对方的 UID', true); return; }
+        invite(uid, '');
+      });
+
+      els.uidInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); els.uidBtn.click(); }
+      });
+
+      /* ---------- 发出邀请 ---------- */
+      function invite(uid, name) {
+        if (S.room) { say('已有待接受的邀请，先取消它', true); return; }
+        if (S.going) return;
+        say('正在发送邀请…');
+        window.BioCloud.rpc('party_invite', { p_uid: uid, p_diff: S.diff })
+          .then(function (res) {
+            if (!res || !res.room_id) throw new Error('邀请失败');
+            startWaiting(res);
+          })
+          .catch(function (err) {
+            say(err.message || '邀请失败', true);
+          });
+      }
+
+      /* ---------- 等待对方接受 ---------- */
+      function startWaiting(res) {
+        S.room = { room_id: res.room_id, diff: res.diff || S.diff };
+        S.expiresAt = Date.now() + (Number(res.expires_in) || 300) * 1000;
+        say('');
+        els.waitOverlay.classList.add('open');
+        els.waitSpin.hidden = false;
+        els.waitEnter.hidden = true;
+        els.waitCancel.hidden = false;
+        els.waitTitle.textContent = '已发出邀请';
+        els.waitText.textContent = '等待 ' + ((res.guest && res.guest.name) || '好友') +
+          ' 接受…（' + diffLabel(S.room.diff) + '）';
+        renderClock();
+        renderDiff();
+        stopWaitingPoll();
+        S.statePoll = setInterval(pollState, 1200);
+        S.clockTimer = setInterval(renderClock, 250);
+        pollState();
+      }
+
+      function renderClock() {
+        var left = Math.max(0, Math.round((S.expiresAt - Date.now()) / 1000));
+        var m = Math.floor(left / 60);
+        var s = left % 60;
+        els.waitClock.textContent = m + ':' + (s < 10 ? '0' + s : s);
+        if (left <= 0) {
+          els.waitClock.textContent = '0:00';
+        }
+      }
+
+      function stopWaitingPoll() {
+        if (S.statePoll) { clearInterval(S.statePoll); S.statePoll = null; }
+        if (S.clockTimer) { clearInterval(S.clockTimer); S.clockTimer = null; }
+      }
+
+      function closeWaiting() {
+        stopWaitingPoll();
+        els.waitOverlay.classList.remove('open');
+        S.room = null;
+        renderDiff();
+      }
+
+      function pollState() {
+        if (!S.room) return;
+        window.BioCloud.rpc('party_state', { p_room: S.room.room_id }).then(function (st) {
+          if (!st) return;
+          if (typeof st.expires_in === 'number' && st.expires_in > 0) {
+            S.expiresAt = Date.now() + st.expires_in * 1000;
+          }
+          var status = st.status;
+          if (status === 'matched' && st.match_id) {
+            enterMatch(st.match_id, st.diff || S.room.diff);
+            return;
+          }
+          if (status === 'declined') {
+            closeWaiting();
+            toast('对方拒绝了邀请');
+            return;
+          }
+          if (status === 'cancelled') {
+            closeWaiting();
+            toast('邀请已取消');
+            return;
+          }
+          if (status === 'expired') {
+            closeWaiting();
+            toast('邀请已过期，可以重新邀请', true);
+          }
+        }).catch(function () { /* 网络抖动，下一次轮询继续 */ });
+      }
+
+      els.waitCancel.addEventListener('click', function () {
+        if (!S.room) { closeWaiting(); return; }
+        var roomId = S.room.room_id;
+        els.waitCancel.disabled = true;
+        window.BioCloud.rpc('party_cancel', { p_room: roomId })
+          .catch(function () {})
+          .then(function () {
+            els.waitCancel.disabled = false;
+            closeWaiting();
+            say('已取消邀请');
+          });
+      });
+
+      els.waitEnter.addEventListener('click', function () {
+        if (!S.room || !S.room.match_id) return;
+        enterMatch(S.room.match_id, S.room.diff);
+      });
+
+      /* ---------- 进入对局 ---------- */
+      function matchUrl(matchId, diff) {
+        return 'online.html?match=' + encodeURIComponent(matchId) +
+               '&diff=' + (diff === 'simple' ? 'simple' : 'hard') + '&party=1';
+      }
+
+      function enterMatch(matchId, diff) {
+        if (S.going) return;
+        S.going = true;
+        stopWaitingPoll();
+        if (S.room) S.room.match_id = matchId;
+        var url = matchUrl(matchId, diff);
+        els.waitOverlay.classList.add('open');
+        els.waitSpin.hidden = true;
+        els.waitCancel.hidden = true;
+        els.waitEnter.hidden = false;
+        els.waitClock.hidden = true;
+        els.waitTitle.textContent = '对局开始';
+        els.waitText.textContent = '正在打开对局…若没有自动打开，点击下面的按钮。';
+        els.waitEnter.onclick = function () { location.href = url; };
+
+        var w = null;
+        try { w = window.open(url, '_blank'); } catch (e) { /* 被拦截 */ }
+        if (w) {
+          els.waitText.textContent = '已在新标签页打开对局。没有看到？点下面的按钮。';
+        } else {
+          location.href = url;
+        }
+      }
+
+      /* ---------- 收到邀请 ---------- */
+      function renderIncoming(list) {
+        if (!list.length) {
+          els.incoming.innerHTML = '<div class="empty">暂无邀请</div>';
+          return;
+        }
+        els.incoming.innerHTML = list.map(function (r) {
+          return '<div class="invite-card">' +
+            '<div class="line1">' +
+              '<div class="who"><strong>' + esc(r.host_name || '观察员') + '</strong>' +
+              '<span>UID ' + esc(r.host_uid) + ' · ' + Math.max(0, Math.round(r.expires_in / 60)) + ' 分钟内有效</span></div>' +
+              '<span class="tag">' + diffLabel(r.diff) + '</span>' +
+            '</div>' +
+            '<div class="acts">' +
+              '<button class="btn small" type="button" data-accept="' + esc(r.room_id) + '"' +
+              ' data-diff="' + esc(r.diff) + '">接受</button>' +
+              '<button class="btn small ghost" type="button" data-decline="' + esc(r.room_id) + '">拒绝</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function pollIncoming() {
+        window.BioCloud.rpc('party_incoming', {}).then(function (list) {
+          list = Array.isArray(list) ? list : [];
+          var ids = list.map(function (r) { return r.room_id; }).join(',');
+          if (ids !== S.incomingIds) {
+            if (S.incomingIds && ids) flashTitle();
+            S.incomingIds = ids;
+            renderIncoming(list);
+          } else if (!list.length && S.incomingIds !== '') {
+            S.incomingIds = '';
+            renderIncoming(list);
+          }
+        }).catch(function () { /* 忽略，下一轮继续 */ });
+      }
+
+      els.incoming.addEventListener('click', function (e) {
+        var acc = e.target.closest('[data-accept]');
+        var dec = e.target.closest('[data-decline]');
+        if (acc) {
+          if (S.accepting || S.going) return;
+          S.accepting = true;
+          acc.disabled = true;
+          acceptRoom(acc.getAttribute('data-accept'), acc.getAttribute('data-diff'));
+          return;
+        }
+        if (dec) {
+          dec.disabled = true;
+          window.BioCloud.rpc('party_decline', { p_room: dec.getAttribute('data-decline') })
+            .catch(function () {})
+            .then(function () { pollIncoming(); });
+        }
+      });
+
+      function acceptRoom(roomId, diff) {
+        stopFlash();
+        say('正在接受邀请…');
+        window.BioCloud.rpc('party_accept', { p_room: roomId }).then(function (res) {
+          if (!res || !res.match_id) throw new Error('对局创建失败');
+          if (S.room) closeWaiting();
+          S.going = true;
+          stopWaitingPoll();
+          // 接受邀请是自己点的，直接在当前标签页进对局，避免被拦截新窗口。
+          location.href = matchUrl(res.match_id, res.diff || diff);
+        }).catch(function (err) {
+          S.accepting = false;
+          say(err.message || '接受失败', true);
+          pollIncoming();
+        });
+      }
+
+      /* ---------- 恢复上一次的邀请 ---------- */
+      function resumeOutgoing() {
+        window.BioCloud.rpc('party_outgoing', {}).then(function (list) {
+          if (!Array.isArray(list) || !list.length) return;
+          var latest = list[0];
+          if (latest.status === 'matched' && latest.match_id) {
+            S.room = {
+              room_id: latest.room_id, diff: latest.diff, match_id: latest.match_id
+            };
+            els.waitOverlay.classList.add('open');
+            els.waitSpin.hidden = true;
+            els.waitCancel.hidden = true;
+            els.waitClock.hidden = true;
+            els.waitEnter.hidden = false;
+            els.waitTitle.textContent = '对局已开始';
+            els.waitText.textContent = '与 ' + (latest.guest_name || '好友') + ' 的对局已经在进行。';
+            els.waitEnter.onclick = function () {
+              enterMatch(latest.match_id, latest.diff);
+            };
+            return;
+          }
+          if (latest.status === 'open') {
+            startWaiting({
+              room_id: latest.room_id,
+              diff: latest.diff,
+              guest: { name: latest.guest_name },
+              expires_in: latest.expires_in
+            });
+          }
+        }).catch(function () { /* 没有历史邀请 */ });
+      }
+
+      /* ---------- 启动 ---------- */
+      function boot() {
+        if (!window.BioCloud || !window.BioCloud.enabled) {
+          els.gate.hidden = false;
+          els.gateText.textContent = '云同步未配置，派对对战不可用。';
+          return;
+        }
+        if (!window.BioCloud.hasSession()) {
+          els.gate.hidden = false;
+          els.gateText.textContent = '请先登录后再邀请好友。';
+          return;
+        }
+        window.BioCloud.init().then(function (profile) {
+          if (!profile) {
+            els.gate.hidden = false;
+            els.gateText.textContent = '请先登录后再邀请好友。';
+            return;
+          }
+          S.profile = profile;
+          els.gate.hidden = true;
+          els.main.hidden = false;
+          renderDiff();
+          loadFriends();
+          resumeOutgoing();
+          pollIncoming();
+          S.incomingPoll = setInterval(pollIncoming, 2000);
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) { pollIncoming(); loadFriends(); }
+          });
+        }).catch(function () {
+          els.gate.hidden = false;
+          els.gateText.textContent = '读取账号失败，请重新登录。';
+        });
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

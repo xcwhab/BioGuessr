@@ -287,6 +287,9 @@
       var params = new URLSearchParams(location.search || '');
       var DIRECT_MATCH = params.get('match');
       var DIFF = params.get('diff') === 'simple' ? 'simple' : 'hard';
+      // party=1 只是界面文案（派对对战），对局逻辑与在线匹配完全共用。
+      var PARTY_MODE = params.get('party') === '1';
+      var MODE_LABEL = PARTY_MODE ? '派对对战' : '在线匹配';
 
       var els = {
         lobby: document.getElementById('lobby'),
@@ -388,6 +391,12 @@
 
       var originalTitle = document.title;
       var titleTimer = null;
+
+      if (PARTY_MODE) {
+        document.title = 'BioGuessr · 派对对战';
+        originalTitle = document.title;
+        els.roundLabel.textContent = '派对对战';
+      }
 
       function requestNotify() {
         if ('Notification' in window && Notification.permission === 'default') {
@@ -981,7 +990,7 @@
         S.role = data.role;
         S.round = data.round;
         S.diff = data.diff || S.diff;
-        els.roundLabel.textContent = '在线匹配 · 第 ' + data.round + ' 题';
+        els.roundLabel.textContent = MODE_LABEL + ' · 第 ' + data.round + ' 题';
         renderHp(data);
 
         if (data.status === 'finished') {
@@ -1060,7 +1069,9 @@
 
         if (rd.revealed) {
           clearSubmitCountdown();
-          if (!S.revealed) {
+          // 兜底：服务端已结算但面板没开（例如上面 ready_next 的时序问题），
+          // 也要把结算面板补出来，避免对局卡住。
+          if (!S.revealed || !els.result.classList.contains('open')) {
             S.revealed = true;
             S.locked = true;
             els.submitBtn.disabled = true;
@@ -1145,7 +1156,12 @@
         els.settleOppFill.style.background = hpColor(oppHp / MAX_HP);
         els.settleCoinLine.textContent = '本局生态币 +' + (S.reward || 0) +
           ' · 当前 ' + (window.BioCoins ? window.BioCoins.load() : 0);
-        els.settleEloLine.textContent = '本局积分 ' + sign + delta + ' · 当前 ' + currentRating;
+        // Party / friendly matches are unrated: the server keeps both ratings.
+        if (data.rated === false) {
+          els.settleEloLine.textContent = '好友对局 · 不计积分（当前 ' + currentRating + '）';
+        } else {
+          els.settleEloLine.textContent = '本局积分 ' + sign + delta + ' · 当前 ' + currentRating;
+        }
         els.result.classList.remove('open');
         els.settle.classList.add('open');
         saveHistory(data);
@@ -1341,17 +1357,22 @@
           return;
         }
         if (S.nextRequested) return;
+        var roundAtRequest = S.round;
         S.nextRequested = true;
         clearAutoNext();
         els.nextBtn.disabled = true;
         window.BioCloud.rpc('ready_next', { p_match: S.matchId, p_round: S.round })
           .then(function () {
             els.nextBtn.disabled = false;
-            S.revealed = true;
-            S.locked = false;
             S.nextRequested = false;
-            els.autoText.hidden = false;
-            els.autoText.textContent = '已准备，等待对手…';
+            // 轮询可能已经切到下一题并重置了状态；只有还停在同一轮时才标记
+            // 已结算，否则下一题永远不会弹出结算面板。
+            if (S.round === roundAtRequest) {
+              S.revealed = true;
+              S.locked = false;
+              els.autoText.hidden = false;
+              els.autoText.textContent = '已准备，等待对手…';
+            }
             pollMatch();
           })
           .catch(function () {

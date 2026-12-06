@@ -41,6 +41,8 @@ create table if not exists public.matches (
 alter table public.matches add column if not exists p1_delta int not null default 0;
 alter table public.matches add column if not exists p2_delta int not null default 0;
 alter table public.matches add column if not exists diff text not null default 'hard';
+-- false = friendly match (party rooms): no ELO change for either side.
+alter table public.matches add column if not exists rated boolean not null default true;
 
 create table if not exists public.match_rounds (
   match_id uuid references public.matches (id) on delete cascade,
@@ -247,6 +249,7 @@ begin
     'role', case when me = m.p1 then 'p1' else 'p2' end,
     'status', m.status,
     'diff', m.diff,
+    'rated', coalesce(m.rated, true),
     'round', m.round,
     'p1', jsonb_build_object(
       'name', m.p1_name, 'uid', m.p1_uid, 'hp', m.p1_hp, 'total', m.p1_total, 'mult', m.p1_mult,
@@ -454,24 +457,36 @@ begin
         when m.p2_hp > m.p1_hp then 'p2'
         else 'draw' end;
 
-      select coalesce(score, 1000) into r1 from public.profiles where id = m.p1;
-      select coalesce(score, 1000) into r2 from public.profiles where id = m.p2;
-      r1 := coalesce(r1, 1000);
-      r2 := coalesce(r2, 1000);
+      if not coalesce(m.rated, true) then
+        -- Friendly matches (party rooms) never move the rating.
+        update public.matches
+           set status = 'finished',
+               p1_delta = 0,
+               p2_delta = 0,
+               updated_at = now()
+         where id = p_match;
+      else
+        -- Qualify the column: this block also declares a `score` variable, so a
+        -- bare `score` here is an ambiguous reference at runtime.
+        select coalesce(p.score, 1000) into r1 from public.profiles p where p.id = m.p1;
+        select coalesce(p.score, 1000) into r2 from public.profiles p where p.id = m.p2;
+        r1 := coalesce(r1, 1000);
+        r2 := coalesce(r2, 1000);
 
-      e1 := 1.0 / (1.0 + power(10, (r2 - r1) / 400.0));
-      s1 := case winner when 'p1' then 1 when 'p2' then 0 else 0.5 end;
-      n1 := greatest(800, least(2400, (round(r1 + 32 * (s1 - e1)))::int));
-      n2 := greatest(800, least(2400, (round(r2 + 32 * ((1 - s1) - (1 - e1))))::int));
+        e1 := 1.0 / (1.0 + power(10, (r2 - r1) / 400.0));
+        s1 := case winner when 'p1' then 1 when 'p2' then 0 else 0.5 end;
+        n1 := greatest(800, least(2400, (round(r1 + 32 * (s1 - e1)))::int));
+        n2 := greatest(800, least(2400, (round(r2 + 32 * ((1 - s1) - (1 - e1))))::int));
 
-      update public.profiles set score = n1 where id = m.p1;
-      update public.profiles set score = n2 where id = m.p2;
-      update public.matches
-         set status = 'finished',
-             p1_delta = n1 - r1,
+        update public.profiles set score = n1 where id = m.p1;
+        update public.profiles set score = n2 where id = m.p2;
+        update public.matches
+           set status = 'finished',
+               p1_delta = n1 - r1,
              p2_delta = n2 - r2,
              updated_at = now()
        where id = p_match;
+      end if;
     end if;
   end if;
 end;

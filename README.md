@@ -20,6 +20,7 @@ index.html          主菜单
 guess.html          单人 / 每日挑战 / 通用答题页
 duo.html            双人同屏（血量、结算树、大图）
 online.html         在线匹配（大厅 + 对局）
+party.html          派对（邀请好友对战的大厅）
 gacha.html          抽卡（生态币、整卡金光）
 codex.html          图鉴（等级、边框、解锁进度）
 profile.html        个人中心（积分、生态币、签到、装备）
@@ -30,6 +31,7 @@ export.html         导出动态新增的属
 supabase/
   schema.sql        云存档 + 用户表 + 生态币 RPC
   online.sql        在线匹配表与 RPC
+  party.sql         派对邀请房间表与 RPC
 
 data/
   tree.js           游戏用分类树 + 物种（构建产物）
@@ -286,6 +288,22 @@ python tools/sync_tree_images.py
 - **生态币**：在线失败/平局 +50，胜利 +100
 - **匹配池**：优先匹配分数接近的对手；可接受分差从 ±80 开始，每等待 10 秒增加 20，最高 ±600
 - **后台提醒**：匹配成功时如果页面不在前台，会尝试系统通知、闪烁标题和任务栏角标（取决于浏览器/系统权限）
+
+## 派对对战
+
+派对是「指定对手」的在线对局：主页点「派对」→ 选难度 → 在 `party.html` 里挑一个好友发出邀请，对方接受后直接进入和在线匹配同一套对局。
+
+1. 先跑完 `schema.sql`、`online.sql`、`friends_daily.sql`，再在 **SQL Editor** 运行 [supabase/party.sql](supabase/party.sql)
+2. 双方都需要先登录，并且**已经是好友**（个人中心 → 好友，按 UID 互加）
+3. 一方打开 `party.html`（或主页「派对」），选难度，点好友后面的「邀请」
+4. 另一方在同一页面「收到邀请」里点「接受」，浏览器会打开 `online.html?match=<对局ID>&party=1`
+
+- 房间只是一层大厅对象：`party_invite` → `party_accept` 时由服务端建 `matches` 行，之后的选答案、算分、扣血、倍率、结算、ELO、生态币全部沿用在线匹配的 RPC，服务端权威
+- 邀请 5 分钟有效，可随时取消；刷新页面会从 `party_outgoing` 恢复等待状态
+- 派对对局和在线匹配共用对局记录（`mode: online`）与最近 5 局复盘
+- 主页「派对」卡右上角会显示待接受的邀请数量（执行过 `party.sql` 才会出现）
+- 只能邀请好友；对方或自己还有未结束的对局时，邀请/接受会被拒绝
+- 新增 RPC：`party_invite` / `party_state` / `party_accept` / `party_decline` / `party_cancel` / `party_incoming` / `party_outgoing`
 
 ## 注意
 
